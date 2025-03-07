@@ -1,4 +1,4 @@
-# EtherChannel
+
 Aka _Port Channel_ or _Link Aggregation Croup (LAG)_  
 Class |Full-name |Property |Up to Interfaces|
 ---|---|---|---|
