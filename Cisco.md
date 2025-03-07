@@ -29,6 +29,7 @@ rommon1>reset
 ```
 
 
+
 # Error Disabled Ports
 
 ### Causes of Errdisable
@@ -55,6 +56,10 @@ Troubleshoot | Check ports status for errdisable | `show interfaces status` |
 Troubleshoot | Check the reason caused the errdiable on a port | `show interfaces g1/0/1 status err-disabled` |
 Configure | Display errdisable settings | `show errdisable detect` |
 Configure | Disable error-disable detection | `no errdisable detect cause` |
+
+
+
+
 
 # Reset Configurations
 Erase all custom seetings or reset forgotten passwords.
@@ -109,7 +114,9 @@ rommon>reset
 
 
 
-# Recovering IOS Image from ROMMON Mode
+
+
+# Recover IOS Image from ROMMON Mode
 The commands available in ROMMON mode are vary in different Cisco devices.  Normally, switches has less than routers.  
 
 ### Boot to ROMMON mode
