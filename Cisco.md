@@ -31,7 +31,7 @@ rommon1>reset
 
 # Error Disabled Ports
 
-## Causes of Errdisable
+### Causes of Errdisable
 Possible Reasons | Practical Examples |
 -----------------|--------------------|
 Duplex mismatch
@@ -48,7 +48,7 @@ Incorrect GBIC / Small Form-Factor Pluggable (SFP) module or cable
 Address Resolution Protocol (ARP) inspection
 Inline power
 
-## Commands for Errdisable
+### Commands for Errdisable
 Categories | Usages | Commands Example |
 -----------|-------|------------------|
 Troubleshoot | Check ports status for errdisable | `show interfaces status` |
@@ -59,7 +59,7 @@ Configure | Disable error-disable detection | `no errdisable detect cause` |
 # Reset Configurations
 Erase all custom seetings or reset forgotten passwords.
 
-## Factory Configuration Reset
+### Factory Configuration Reset
 Approach: Delete configuration files and VLAN infomation.
 1. Under Global Execution mode, issue `write erase` to delete both start-configuration and running-configuration.
 2. Issuing `delete flash:vlan.dat` to delete/reset vlan configuration. 
@@ -71,8 +71,8 @@ switch#delete falsh:vlan.dat        //reset vlan configuration
 switch#reload                       //reboot devices without save
 ```
 
-## Password Recovery - Bypass loading *start-config*
-### Approach #1 - Rename *start-config* file
+### Password Recovery - Bypass loading *start-config*
+#### Approach #1 - Rename *start-config* file
 By accessing ROM mode, you may bypass existing start-config file being loaded at the next boot. Then you can get into switch/router without custom configurations and do whatever you need.
 1. Connect to console port of the switch/router.
 2. Power off the device, then power on and bring it into `switch:` or `rommon>` prompt by breaking normal boot-up process. There are two ways: 
@@ -100,9 +100,70 @@ S1(config)# copy flash:config.text system:running-config
 ```
 5. Overwrite the any existing password as you need.
 
-### Approach #2 - Set Register code 0x2142
+#### Approach #2 - Set Register code 0x2142
 ```
 rommon>confreg 0x2142
 rommon>reset
 ```
 > Don't forget to set config-register back `0x2102`, the default value, after erasing configuration.
+
+
+
+# Recovering IOS Image from ROMMON Mode
+The commands available in ROMMON mode are vary in different Cisco devices.  Normally, switches has less than routers.  
+
+### Boot to ROMMON mode
+Connect a switch/router at console port through a terminal app, like *Tera Term*.  
+For old model switchs:  
+- Press and hold the "mode" button while powering on or reloading the switch.
+- Keep holding the "mode" button untill seeing `switch:` prompt appeared on your terminal, or the `SYST` light on front panel is stable/off. It is roughly about 10-15 seconds.
+For routers:
+- Power on or reload the router and keep pressing `break` button of keyboard till `rommon:` prompt appears.
+
+### Uploading File over Console Port via `xmodem/ymodem`
+The commands using `xmodem` in a switch is different from router. To use `xmodem`, you need levarage `copy` command in a switch, while a router is able to use `xmodem` as a command directly.  
+> Notes: It is not always the case, above experience is based on old Cisco switches and routers manufacturing around 2010s.
+
+Below steps are tested on a switch c2960 series:  
+
+  1️⃣ Initiate/Mount flash drive under ROMMON mode so that you can access it.
+  ```
+  switch: flash_init
+  switch: dir flash:
+  ```
+  2️⃣ Increase the speed rates of serial connection. It needs to be done on both sides, switch and TeraTerm.
+  ```
+  switch: set BAUD 115200
+  ```
+  Edit the searial-rate of the current terminal connection to 115200 as well. Otherwise, you can not type commands on terminal screen properly.  
+  3️⃣ Set the switch to be ready to recive the file transsion that costs time as the speed limitation.
+  ```
+  switch: copy xmodem: flash:c2960-lanbasek9-150-2.ie10.bin
+  Begin the Xmodem or Xmodem-1K transfer now...
+  CCC
+  ```
+  4️⃣ From the terminal (TeraTerm) main manu select **File > Transfer > XMODEM > Send**, then chose your .bin file to start transission.
+
+  5️⃣ Check results, reverse the searial-rate and re-boot switch.
+  ```
+  File "xmodem:" successfully copied to "Flash:c2960-lanbasek9-150-2.ie10.bin"
+  switch: dir flash:
+  switch: set BAUD 9600
+  switch: boot flash:c2960-lanbasek9-150-2.ie10.bin
+  Loading "flash:c2960-lanbasek9-150-2.ie10.bin"...@@@@@@@@@@@@@@@@@@@@@@@@@
+  ```
+  6️⃣ Enter config mode and set the system boot image.
+  ```
+  switch>enable
+  switch#configure terminal
+  switch(config)#boot system flash:c2960-lanbasek9-150-2.ie10.bin
+  switch(config)#show boot
+  ........
+  switch(config)#exit
+  switch#write
+  ........
+  switch#reload
+  ........
+  ```
+### Recovering the System Image via `tftpdnld`
+This method is only available on routers.  
