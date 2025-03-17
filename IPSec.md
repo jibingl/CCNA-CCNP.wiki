@@ -77,3 +77,111 @@ GRE-over-IPSec combines the GRE's flexibility and IPSec's security.
 DMVPN is a Cisco invention for dynamically creating a full mesh of IPSec tunnels (_hub-and-spoke_ topologies) with ease, without having to manually configure every single tunnel.
 
 ## FlexVPN
+
+
+## Configuring Stateful Failover for IPsec on Cisco ASA
+
+Configuring **stateful failover for IPsec VPN** on a **Cisco ASA (Adaptive Security Appliance)** ensures that VPN connections remain active when a failover occurs between primary and secondary ASAs in an **Active/Standby High Availability (HA) setup**.
+
+---
+
+### **Step 1: Configure ASA Failover**
+
+Before enabling stateful IPsec failover, you must have a working **Active/Standby failover** setup. If you haven’t configured failover yet, follow these steps:
+
+#### **1. Enable Failover on Both ASAs**
+
+On the **Primary ASA**:
+
+```cisco
+failover
+failover lan unit primary
+failover lan interface FAILOVER GigabitEthernet0/1
+failover link STATE GigabitEthernet0/2
+failover interface ip FAILOVER 192.168.1.1 255.255.255.0 standby 192.168.1.2
+failover interface ip STATE 192.168.2.1 255.255.255.0 standby 192.168.2.2
+```
+
+On the **Secondary ASA**:
+
+```cisco
+failover
+failover lan unit secondary
+failover lan interface FAILOVER GigabitEthernet0/1
+failover link STATE GigabitEthernet0/2
+failover interface ip FAILOVER 192.168.1.2 255.255.255.0 standby 192.168.1.1
+failover interface ip STATE 192.168.2.2 255.255.255.0 standby 192.168.2.1
+```
+
+Make sure to **connect** the failover and stateful failover interfaces.
+
+#### **2. Enable Stateful Failover**
+
+To ensure VPN session persistence, enable stateful failover:
+
+```cisco
+failover replication http
+failover replication enable
+failover stateful failover
+```
+
+---
+
+### **Step 2: Enable Stateful IPsec VPN Failover**
+
+To ensure that **IPsec SAs, ISAKMP SAs, and IKEv2 sessions** fail over seamlessly:
+
+#### **1. Enable IPsec Stateful Failover**
+
+```cisco
+crypto ikev1 enable failover
+crypto ikev2 enable failover
+failover stateful-sync enable
+```
+
+> **Explanation**:  
+> - `crypto ikev1 enable failover` → Synchronizes IKEv1 sessions  
+> - `crypto ikev2 enable failover` → Synchronizes IKEv2 sessions  
+> - `failover stateful-sync enable` → Enables replication of VPN state information  
+
+#### **2. Verify Stateful IPsec Failover Configuration**
+
+To check if VPN sessions and failover settings are synchronized:
+
+```cisco
+show failover state
+show failover
+show vpn-sessiondb detail
+show crypto isakmp sa
+show crypto ikev2 sa
+```
+
+---
+
+### **Step 3: Test Failover**
+
+1. **Establish a VPN connection** (e.g., from a remote site or AnyConnect client).
+2. **Manually trigger a failover**:
+   
+   ```cisco
+   failover active
+   ```
+
+3. **Verify that the VPN session remains active**:
+   
+   ```cisco
+   show vpn-sessiondb
+   ```
+
+If configured correctly, IPsec VPN sessions should persist without disconnecting when failover occurs.
+
+---
+
+### **Summary**
+
+- **Failover must be stateful** (`failover stateful failover`).
+- **Enable replication for IKEv1 and IKEv2 sessions** (`crypto ikev1 enable failover` and `crypto ikev2 enable failover`).
+- **Test failover to ensure VPN session persistence**.
+
+Would you like help with any specific failover troubleshooting?
+
