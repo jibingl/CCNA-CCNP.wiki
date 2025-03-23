@@ -39,3 +39,19 @@ Create VPNs over MPLS infrastructure.
                     \   L2-MPLS-VPN-tunnel    /
                      `-----------------------`
 ```
+
+## DMVPN, FlexVPN, and GETVPN
+| Feature        | **DMVPN** | **FlexVPN** | **GETVPN** |
+|--------------|----------|----------|---------|
+| **Encryption** | IPsec | IPsec (IKEv2) | IPsec (GDOI) |
+| **Tunneling** | GRE/mGRE | GRE, IPsec | No tunnels (uses native IP forwarding) |
+| **Topology** | Hub-and-Spoke, Full-Mesh | Any (Point-to-Point, Hub-Spoke, Full-Mesh) | Full-Mesh |
+| **Scalability** | High (Dynamic Tunnels) | High (Modular Design) | Very High (No Tunnel Overhead) |
+| **Dynamic Spoke-to-Spoke** | ✅ Yes (NHRP) | ✅ Yes | ❌ No |
+| **Key Feature** | Dynamic VPN with NHRP | Unified IKEv2 VPN framework | Group Encryption |
+| **Interoperability** | Cisco-centric | ✅ Better interoperability | Cisco-centric |
+| **Best for** | Branch Networks, Remote Offices | Flexible VPN needs, Mobile Users | MPLS Encryption, Large-Scale WANs |
+| **Advantages** | ✅ Dynamic tunnels <br> ✅ Reduces config overhead <br> ✅ Works over the internet | ✅ IKEv2 support <br> ✅ Modular & unified <br> ✅ Better security & mobility | ✅ No tunnel overhead <br> ✅ Consistent security policy <br> ✅ Scales well over MPLS |
+| **Disadvantages** | ❌ Hub dependency <br> ❌ NHRP complexity | ❌ More complex than DMVPN <br> ❌ Requires IKEv2 knowledge | ❌ Needs private backbone (MPLS) <br> ❌ Not for public internet |
+
+
