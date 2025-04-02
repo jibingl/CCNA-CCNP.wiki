@@ -17,4 +17,4 @@ Stratum 16| clock is unsynchronized (no-NTP)| |
 ## Configuration
 `ntp master [stratum-number<1-15>]` set a device as an internal NTP server. By defualt, the stratum-number of NTP master is 8.
 
-`ntp server {ntp-server-ip/hostname}` set a device as a NTP client.
+`ntp server {ntp-server-ip/hostname}` set a NTP server for the localhost (client).
