@@ -1,4 +1,4 @@
-# Register Code of Cisco Switches
+# Register Codes of Cisco Switches
 The register code of a Cisco switch is an 16-bit value used to control the switch behavior during booting process.
 
 ### Common Values
@@ -110,7 +110,7 @@ S1(config)# copy flash:config.text system:running-config
 rommon>confreg 0x2142
 rommon>reset
 ```
-> Don't forget to set config-register back `0x2102`, the default value, after erasing configuration.
+> Don't forget to set config-register back to `0x2102` after erasing configuration.
 
 
 
