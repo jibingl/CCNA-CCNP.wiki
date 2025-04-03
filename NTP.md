@@ -23,13 +23,20 @@ Stratum 16| clock is unsynchronized (no-NTP)| |
 ip name-server 172.31.11.254
 clock timezone cst -5
 
-ntp server time.google.com                   //Set the primary NTP server
-ntp server time2.google.com                  //The secondary NTP server
+ntp server time.google.com                            //Set the primary NTP server (time source)
+ntp server time2.google.com                           //The secondary NTP server
 
-ntp master [stratum-number<1-15>]            //Act as an internal NTP server. The stratum-number is 8 by default.
-interface l0                                 //Use Lookback 0 interface's IP as the router's identity
+ntp master [stratum-number<1-15>]                     //Act as an internal NTP server. The stratum-number is 8 by default.
+ntp source lookback0                                  //(Optional) Use Lookback 0 interface as the NTP server's time source
+interface l0
 ip address 172.16.0.1 255.255.255.0
 
+interface e0/3
+ntp disable                                           //Prevent the router from serving NTP requests on interface e0/3
+
+ntp authentication-key 10 hmac-sha2-256 Cisco123      //Set a password for NTP authentication
+ntp trusted-key 10                                    //Enable the auth key
+ntp authenticate                                      //Enable NTP authentication between server and client
 ```
 
 #### R1
@@ -37,8 +44,11 @@ ip address 172.16.0.1 255.255.255.0
 ip name-server 172.31.11.254
 clock timezone cst -5
 
-ntp server 172.16.0.1 source e0/0            //Send/Receive NTP packages via interface e0/0
+ntp authentication-key 10 hmac-sha2-256 Cisco123      //Set a password for NTP authentication
+ntp trusted-key 10                                    //Enable the auth key
+ntp authenticate                                      //Enable NTP authentication between client and server
 
+ntp server 172.16.0.1 key 10 source e0/0              //Send & Receive NTP packages via interface e0/0
 ```
 
 #### R2
@@ -47,5 +57,4 @@ ip name-server 172.31.11.254
 clock timezone cst -5
 
 ntp server 172.16.0.1
-
 ```
