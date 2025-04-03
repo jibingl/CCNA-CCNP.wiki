@@ -32,7 +32,7 @@ Commands             | For C/S Security | Config on
 
 #### NTP-Master
 - The NTP-Master syncs its time from two Google public time sources and serves as a time source for internal network.
-![image](https://github.com/user-attachments/assets/4848af63-b0cc-4b88-9a07-f6598c81e162)
+![image](https://github.com/user-attachments/assets/5c8c2200-696b-45a6-bc5b-15d0e2e03872)
 - Restricts time sync to certain clients via ACLs.
 
 ```shell
