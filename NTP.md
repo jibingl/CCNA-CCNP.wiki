@@ -29,7 +29,7 @@ ntp server time.google.com                        //Set the primary NTP server (
 ntp server time2.google.com                       //The secondary NTP server
 
 ntp master [stratum-number<1-15>]                 //Act as an internal NTP server. The stratum-number is 8 by default.
-ntp source lookback0                              //(Optional) Use Lookback 0 interface as the NTP server's time source
+ntp source lookback0                              //(Optional) Use Lookback 0 as the NTP server's time source
 interface l0
 ip address 172.16.0.1 255.255.255.0
 
