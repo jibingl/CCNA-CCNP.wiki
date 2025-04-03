@@ -14,6 +14,17 @@ Stratum 16| clock is unsynchronized (no-NTP)| |
 
 > Notes: **Stratum 0** is reserved for atomic clocks. NTP servers cannot advertise themselves as **stratum 0**. A stratum field set to 0 in NTP packet indicates an unspecified stratum.  **Stratum 16** means no NTP configured.
 
+
+
+## Commands of Security
+Commands             | For C/S Security | Config on 
+---------------------|------------------|----------
+`ntp access-group`   | Server side      | Server only
+`ntp authentication` | Client side      | Client and server
+
+
+
+
 ## Configuration Example
 
 ![image](https://github.com/user-attachments/assets/baa21790-67fc-4676-8699-6ce3bf52740d)
