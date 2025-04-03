@@ -16,9 +16,11 @@ Stratum 16| clock is unsynchronized (no-NTP)| |
 
 ## Configuration Example
 
-![image](https://github.com/user-attachments/assets/cfe5dace-9067-4b2e-b7a9-4f98372a6dfe)
+![image](https://github.com/user-attachments/assets/baa21790-67fc-4676-8699-6ce3bf52740d)
 
 #### NTP-Master
+- The NTP-Master syncs its time from two Google public time sources and serves as a time source for internal network.
+- Restricts time sync to certain clients via ACLs.
 ```shell
 ip name-server 172.31.11.254
 clock timezone cst -5
@@ -40,6 +42,7 @@ ntp access-group peer 12                          //NTP ACLs restrict only authe
 ```
 
 #### R1
+- R1 is failed to sync time with NTP-Master. Because it requires the NTP server's identity auth which is not configured in the server.
 ```shell
 ip name-server 172.31.11.254
 clock timezone cst -5
@@ -51,6 +54,7 @@ ntp server 172.16.0.1 key 10                      //Require a key-auth against t
 ```
 
 #### R2
+- R2 can sync time with NTP-Master.
 ```shell
 ip name-server 172.31.11.254
 clock timezone cst -5
@@ -59,6 +63,7 @@ ntp server 172.16.0.1 source e0/1                 //Send & receive NTP packages 
 ```
 
 #### R3
+- R3 failed to sync time with NTP-Master. Because it is out of the server's ACL permit lists.
 ```shell
 ip name-server 172.31.11.254
 clock timezone cst -5
