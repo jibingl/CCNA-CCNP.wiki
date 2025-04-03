@@ -44,18 +44,18 @@ ntp server time.google.com                        //Set the primary NTP server (
 ntp server time2.google.com                       //The secondary NTP server
 
 ntp master [stratum-number<1-15>]                 //Act as an internal NTP server. The stratum-number is 8 by default.
-ntp source lookback0                              //(Optional) Use Lookback 0 as the NTP server's time source
-interface l0
-ip address 172.16.0.1 255.255.255.0
+ntp source loopback0                              //(Optional) Use Loopback 0 as source of NTP traffic
+interface loopback0
+ ip address 172.16.0.1 255.255.255.0
 
-interface e0/3
-ntp disable                                       //Prevent the router from serving NTP requests on interface e0/3
-
-access-list 12 10 permit 10.0.1.0 0.0.0.255
-access-list 12 20 permit 10.0.2.0 0.0.0.255
-ntp access-group peer 12                          //NTP ACLs restrict only authenticated clients can sync time
+ip access-list standard 12
+ permit host time.google.com
+ permit host time1.google.com
+ permit 10.0.1.0 0.0.0.255
+ permit 10.0.2.0 0.0.0.255
+ntp access-group peer 12                          //ACLs restrict only certain peers allowed to sync time
+ntp access-group serve-only 12                    //ACLs restrict only certain clients allowed to sync time
 ```
-
 
 #### R1
 - R1 is failed to sync time with NTP-Master. Because it requires the NTP server's identity auth which is not configured in the server.  
@@ -79,7 +79,7 @@ ntp server 172.16.0.1 key 10                      //Require a key-auth against t
 ip name-server 172.31.11.254
 clock timezone cst -5
 
-ntp server 172.16.0.1 source e0/1                 //Send & receive NTP packages on interface e0/1 only
+ntp server 172.16.0.1
 ```
 
 #### R3
@@ -91,4 +91,7 @@ ip name-server 172.31.11.254
 clock timezone cst -5
 
 ntp server 172.16.0.1
+
+interface e0/0
+ ntp disable                                      //Prevent NTP packages on interface e0/0
 ```
