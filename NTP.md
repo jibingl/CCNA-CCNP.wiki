@@ -23,20 +23,20 @@ Stratum 16| clock is unsynchronized (no-NTP)| |
 ip name-server 172.31.11.254
 clock timezone cst -5
 
-ntp server time.google.com                            //Set the primary NTP server (time source)
-ntp server time2.google.com                           //The secondary NTP server
+ntp server time.google.com                        //Set the primary NTP server (time source)
+ntp server time2.google.com                       //The secondary NTP server
 
-ntp master [stratum-number<1-15>]                     //Act as an internal NTP server. The stratum-number is 8 by default.
-ntp source lookback0                                  //(Optional) Use Lookback 0 interface as the NTP server's time source
+ntp master [stratum-number<1-15>]                 //Act as an internal NTP server. The stratum-number is 8 by default.
+ntp source lookback0                              //(Optional) Use Lookback 0 interface as the NTP server's time source
 interface l0
 ip address 172.16.0.1 255.255.255.0
 
 interface e0/3
-ntp disable                                           //Prevent the router from serving NTP requests on interface e0/3
+ntp disable                                       //Prevent the router from serving NTP requests on interface e0/3
 
-ntp authentication-key 10 hmac-sha2-256 Cisco123      //Set a password for NTP authentication
-ntp trusted-key 10                                    //Enable the auth key
-ntp authenticate                                      //Enable NTP authentication between server and client
+access-list 12 10 permit 10.0.1.0 0.0.0.255
+access-list 12 20 permit 10.0.2.0 0.0.0.255
+ntp access-group peer 12                          //NTP ACLs restrict only authenticated clients can sync time
 ```
 
 #### R1
@@ -44,14 +44,21 @@ ntp authenticate                                      //Enable NTP authenticatio
 ip name-server 172.31.11.254
 clock timezone cst -5
 
-ntp authentication-key 10 hmac-sha2-256 Cisco123      //Set a password for NTP authentication
-ntp trusted-key 10                                    //Enable the auth key
-ntp authenticate                                      //Enable NTP authentication between client and server
-
-ntp server 172.16.0.1 key 10 source e0/0              //Send & Receive NTP packages via interface e0/0
+ntp authentication-key 10 sha2 Cisco123           //Set a key/password for NTP server's identity authentication
+ntp trusted-key 10                                //Enable the auth key
+ntp authenticate                                  //Enable NTP server's identity authentication
+ntp server 172.16.0.1 key 10                      //Require a key-auth against the NTP server
 ```
 
 #### R2
+```shell
+ip name-server 172.31.11.254
+clock timezone cst -5
+
+ntp server 172.16.0.1 source e0/1                 //Send & receive NTP packages on interface e0/1 only
+```
+
+#### R3
 ```shell
 ip name-server 172.31.11.254
 clock timezone cst -5
