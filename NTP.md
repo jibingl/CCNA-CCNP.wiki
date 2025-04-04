@@ -43,7 +43,7 @@ clock timezone cst -5
 ntp server time.google.com                        //Set the primary NTP server (time source)
 ntp server time2.google.com                       //The secondary NTP server
 
-ntp master [stratum-number<1-15>]                 //Act as an internal NTP server. The stratum-number is 8 by default.
+ntp master [stratum-number<1-15>]                 //Act as an NTP server whatever. The default stratum-number is 8.
 ntp source loopback0                              //(Optional) Use Loopback 0 as source of NTP traffic
 interface loopback0
  ip address 172.16.0.1 255.255.255.0
