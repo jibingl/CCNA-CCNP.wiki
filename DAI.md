@@ -28,7 +28,7 @@ Use the `arp access-list [acl-name]` command from the global configuration mode 
 
 Example below shows how to configure an ARP ACL to permit ARP packets from host IP address 10.1.1.11 with MAC address 0011.0011.0011 and how to apply this ACL to VLAN 5 with the interface configured as untrusted.
 
-Example:DAI in a Non-DHCP Environment Configuration
+Example: DAI in a Non-DHCP Environment Configuration
 ```
 Switch(config)# arp access-list arpacl
 Switch(config-arp-acl)# permit ip host 10.1.1.11 mac host 0011.0011.0011
