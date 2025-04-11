@@ -41,3 +41,6 @@ Switch(config-if)# no ip arp inspection trust
 ## Rate Limiting Incoming ARP Packets
 - Against an ARP flooding denial-of-service (DoS) attack.
 - By default, 15 pps (packets per second) is allowed on untrusted interfaces.
+
+#### Reference
+https://www.ciscopress.com/articles/article.asp?p=1181682&seqNum=8
