@@ -18,10 +18,11 @@ Type               | ESP | AH |
 
 Mode | ESP Encapsulation |
 -----|-------------------|
-Transport | `ip-header`:`ESP-header`:`Payload`:`ESP-tail`:`ESP-AUTH` |
-Tunnel | `new-ip-header`:`ESP-header`:`ip-header`:`Payload`:`ESP-tail`:`ESP-AUTH` |
+Transport | `ip-header`:`ESP-header`:`Payload`:`ESP-tail`:`ESP-auth` |
+Tunnel | `new-ip-header`:`ESP-header`:`ip-header`:`Payload`:`ESP-tail`:`ESP-auth` |
 
-> Notes: Only when `new-ip-header` and `ip-header` are the same, ***transport mode*** is avialable.
+> 1. Only when `new-ip-header` and `ip-header` are the same, ***transport mode*** is available.  
+> 2. `ESP-authn` is HMAC hash algorithm against the part from `ESP-header` to `ESP-tail`.
 
 ## Site-to-Site IPSec VPN
 ![image](https://github.com/user-attachments/assets/17f73dff-d3a1-4697-992f-32e4269f68b1)
