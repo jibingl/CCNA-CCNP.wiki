@@ -19,7 +19,7 @@ Type               | ESP | AH |
 Mode | Tunnel | Transport |
 -----|--------|-----------|
 **Encrypting** | (Initial) IP Header & Payload | Payload |
-**Encapsulation Structure** | `new-ip-header`:`ESP`:`ip-header`:`Payload`:`ESP-tail` | `ip-header`:`ESP`:`Payload`:`ESP-tail` |
+**Encapsulation Structure** | `new-ip-header`:`ESP`:`ip-header`:`Payload`:`ESP-tail`:`ESP-AUTH` | `ip-header`:`ESP`:`Payload`:`ESP-tail`:`ESP-AUTH` |
 
 > Notes: Only when `new-ip-header` and `ip-header` are the same, ***transport mode*** is avialable.
 
