@@ -16,10 +16,10 @@ Type               | ESP | AH |
 **Cryptopgrahy**   | Encryption, Integrity, and Authentication | Integrity and Authentication |
 **Hashing Packet** | exclude new IP header | include new IP header (Whole IP packet) |
 
-Mode | Tunnel | Transport |
------|--------|-----------|
-**Encrypting** | (Initial) IP Header & Payload | Payload |
-**Encapsulation Structure** | `new-ip-header`:`ESP`:`ip-header`:`Payload`:`ESP-tail`:`ESP-AUTH` | `ip-header`:`ESP`:`Payload`:`ESP-tail`:`ESP-AUTH` |
+Mode | ESP Encapsulation |
+-----|-------------------|
+Transport | `ip-header`:`ESP-header`:`Payload`:`ESP-tail`:`ESP-AUTH` |
+Tunnel | `new-ip-header`:`ESP-header`:`ip-header`:`Payload`:`ESP-tail`:`ESP-AUTH` |
 
 > Notes: Only when `new-ip-header` and `ip-header` are the same, ***transport mode*** is avialable.
 
