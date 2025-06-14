@@ -13,10 +13,10 @@ SDN Architecture & Network Automation
                                 +------+-----+-----+
                                 |     Controller   |
                                 | .--------------. |
-                                | |Controll Plane| |
+                                | |Control Plane | |
                                 | `--------------` |
                                 +------------------+
-   Controll Layer                  |    SBI     |                   Controll Plane
+   Control Layer                   |    SBI     |                    Control Plane
    --------------------------------|--( API )---|---------------------------------
    Infrastructure Layer           /              \                      Data Plane
                          +---(+)---+            +---(+)---+
@@ -27,12 +27,12 @@ SDN Architecture & Network Automation
                          | `-----` |            | `-----` |
                          +---------+            +---------+
 ```
-> NBI (Northbound Interface) - human/apps-to-contoller;
+> NBI (Northbound Interface) - human/apps-to-controller;
 > SBI (Southbound Interface) - controller-to-devices.  
 > **SBI** traffics can be OpenFlow, onePK, OpFlex, NETCONF, RESTCONF.
 
- Notes | Data Plane | Controll PLane | Management Plane |
+ Notes | Data Plane | Control Plane | Management Plane |
 -------|------------|----------------|------------------|
 Functions | Data forwarding | How to forward data | Manage Devices |
 If effect forwarding? | Yes | Yes | No |
-Examples | routing (match to routing-table), forwarding (match to MAC-table), de- & re-encapsulation, add & remove 802.1q tags, VPN (add new IP), NAT (changing IPs), dropping due to ACLs or port-security| matain routing table, ARP table, MAC address table, STP | SSH, Telnet, Syslog, SNMP, NTP |
+Examples | routing (match to routing-table), forwarding (match to MAC-table), de- & re-encapsulation, add & remove 802.1q tags, VPN (add new IP), NAT (changing IPs), dropping due to ACLs or port-security| maintain routing table, ARP table, MAC address table, STP | SSH, Telnet, Syslog, SNMP, NTP |
