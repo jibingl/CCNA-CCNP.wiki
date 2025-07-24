@@ -179,5 +179,3 @@ If configured correctly, IPsec VPN sessions should persist without disconnecting
 - **Enable replication for IKEv1 and IKEv2 sessions** (`crypto ikev1 enable failover` and `crypto ikev2 enable failover`).
 - **Test failover to ensure VPN session persistence**.
 
-Would you like help with any specific failover troubleshooting?
-
