@@ -83,7 +83,7 @@ Global-local         | ff0e   | No boundaries                             |
 
 
 ## IPv6 DHCP
-1. SLACC (Stateless)
+1. SLAAC (Stateless)
 2. Stateless DHCPv6 (No prefix)
       - In the DHCP server, define a DHCPv6 pool;
       - On the gateway port facing the DHCP clients, set other-config-flag;
