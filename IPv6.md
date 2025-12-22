@@ -6,11 +6,11 @@
       Number of bit       48 bits                 16 bits             64 bits
 
 ## EUI-64 Based Interface Identifier Conversion
-                                         0     7                  24                      47
+                                         0     6                  24                      47
       MAC/Ethernet/Link-layer Address   +------------------------+-------------------------+
         (built in MAC address)          |      b    OUI          |          NIC id         |
         34-56-78-9A-BC-DE               +------------------------+-------------------------+ 
-                                         0     7                  24               40                      64
+                                         0     6                  24               40                      64
       IPv6 Interface Identifier         +------------------------+----------------+-------------------------+
         (revert U/L bit)                |      b    OUI          |1111111111111110|         NIC id          |
         3656:78ff:fe9a:bcde             +------------------------+----------------+-------------------------+ 
