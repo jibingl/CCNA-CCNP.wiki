@@ -103,11 +103,11 @@ ISP1------(+)-----[=]------[=]----PC_vlan20            [=]-d--r-[=]             
            |       |   \/                               |   \/                           |   \/
            |       |   /\                               |   /\                           |   /\
            |       | /    \                            r| /d   \r                       d| /d   \al
-ISP2------(+)-----[=]------[=]----PC_vlan10            [=]-d--al[=]----PC_vlan10        [=]-d---r[=]
-                  SW2       |                          SW2                              SW2       |
-                            PC_vlan20                                                  root-B     PC_vlan20
+ISP2------(+)-----[=]------[=]----PC_vlan20            [=]-d--al[=]                     [=]-d---r[=]----PC_vlan20
+                  SW2       |                          SW2       |                       SW2
+                            PC_vlan10                            PC_vlan10              root-B
 
-SW1(config)#spanning-tree vlan 10 root primary              //Set switch's BID as 24576 by default, or less than current-lowest_BID by 4096.
+SW1(config)#spanning-tree vlan 10 root primary              //Set switch's BID as 24576 by default, or less than current-lowest BID by 4096.
 SW1(config)#spanning-tree vlan 20 root secondary            //Set switch's BID as 28672 by default.
 
 SW2(config)#spanning-tree vlan 20 root primary
