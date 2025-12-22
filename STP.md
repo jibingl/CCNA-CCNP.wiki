@@ -63,12 +63,12 @@ Timer             | N/A      | 15s             | 15s            | N/A |
        d   |                                        |   d               al: alternate port
            |                                        |                   b: backup prot
        r   |                                        |   r                           
-      f1/1 |   d                               al   | g0/0              UplinkFast: al-port move to forwarding immediately.
+      f1/1 |   al                               d   | g0/0              UplinkFast: al-port move to forwarding immediately.
     ------[=]-f1/2------------[Hub]-----------f1/1-[=]------            
-          b| f2/2               |                 SW4-BID_32769
-           `--------------------`                 MAC_d.d.d
-         SW3-BID_32769
-         MAC_c.c.c
+         al| f2/2              | |             f1/2 | b
+           `-------------------` `------------------`   
+         SW3-BID_32769                           SW4-BID_32769
+         MAC_c.c.c                               MAC_d.d.d
 ```
 ### Interfaces States
 Interfaces States | discarding | learning | forwarding |
