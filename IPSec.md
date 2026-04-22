@@ -24,12 +24,16 @@ Tunnel | `new-ip-header`:`ESP-header`:`ip-header`:`Payload`:`ESP-tail`:`ESP-auth
 > 1. Only when `new-ip-header` and `ip-header` are the same, ***transport mode*** is available.  
 > 2. `ESP-authn` is HMAC hash algorithm against the part from `ESP-header` to `ESP-tail`.
 
+--------
+
 ## Site-to-Site IPSec VPN
 ![image](https://github.com/user-attachments/assets/17f73dff-d3a1-4697-992f-32e4269f68b1)
 
-### Configuration Stages
-Configurations on the router Site-A:  
-1. IKE/ISAKMP SA (Encryption, authentication, key-exchange algorithms, respectively)
+### The 5-Step Configuration
+Below configurations are on both routers:  
+
+1. IKE Phase 1 - ISAKMP SA   
+   ISAKMP policy: Encryption, authentication, key-exchange algorithms, and hash/integrity.
    ```
    crypto isakmp policy 10                                         //"10" is a policy number that smaller is preferred
     encryption aes                                                 //Encryption algorithm
@@ -38,30 +42,40 @@ Configurations on the router Site-A:
 
    crypto isakmp key cisco123 address 61.232.0.2                          //Set the pre-shared key (password)
    ```
-2. IPsec SA (Transform Set: ESP or AH mode alongwith encryption & authentication algorithms)
+
+2. IKE Phase 2 - IPsec SA  
+   IPsec Transform Set: ESP or AH mode alongwith encryption & authentication algorithms.
    ```
    crypto ipsec transform VPN-ESP-TS esp-aes 256 esp-sha256-hmac
    ```
-3. Crypto Map (Mapping isakmp with ipsec, transform set, interresting traffic, and setting peers.)
+
+3. Define "Interesting Traffic"  
+   Create an Access Control List (ACL) to specify which local and remote subnets should be encrypted.
    ```
-   ip access-list extend VPN permit ip 172.16.0.0 0.0.0.255 192.168.2.0 0.0.0.255       //The traffic needs VPN
-   
-   crypto map IPSec-SIteA_to_SiteB isakmp-ipsec
+   ip access-list extend VPN permit ip 172.16.0.0 0.0.0.255 192.168.2.0 0.0.0.255       //The traffic meant to VPN
+   ```
+   > **Crucial**: These ACLs must be mirrored on each side (Site B’s is permit 192.168.2.0 to 172.16.0.0).
+
+4. Crypto Map  
+   Combine all previous elements (ACL, peer IP address, and transform set) into a single Crypto Map.
+   ```
+   crypto map IPSec-SiteA_to_SiteB isakmp-ipsec
     set transform VPN-ESP-TS
     match address list VPN
     set peer 61.232.0.2
    ```
-4. Apply crypto map to interface (If applicable)
-### IPSec VPN + NAT
-**Exclude the VPN traffic from the NAT traffic.**  
-- As NAT is happened before IPSec, the source IP of the traffic iniated from internal subnet will be translated to the outbound public IP, which causes a mismatch with the configured _match address_ (VPN interested traffic) and no IPSec encryption will happen. 
+   Apply this crypto map to the outside (public-facing) interface.
 
-- Exclude VPN traffic from the NAT translation in the router Site-A;
-![image](https://github.com/user-attachments/assets/93ba0e54-f4b7-444d-9a7e-58205ab89f4e)
+5. Exempt VPN Traffic from NAT  
+   - As NAT is happened before IPSec, the source IP of the traffic iniated from internal subnet will be translated to the outbound public IP, which causes a mismatch with the configured _match address_ (VPN interested traffic) and no IPSec encryption will happen. 
 
-- Also, exclude VPN traffic from the router Site-B;
-![image](https://github.com/user-attachments/assets/16eabbb5-75ec-47c1-86e7-26f21e6279e4)
+   - Exclude VPN traffic from the NAT translation in the router Site-A;  
+   ![image](https://github.com/user-attachments/assets/93ba0e54-f4b7-444d-9a7e-58205ab89f4e)
 
+   - Also, exclude VPN traffic from the router Site-B;  
+   ![image](https://github.com/user-attachments/assets/16eabbb5-75ec-47c1-86e7-26f21e6279e4)
+
+---------
 
 ## GRE over IPSec
 IPSec doesn't support multicast and broadcast, so it can't be used on some protocols (like OSPF) to create VPN tunnel.
@@ -75,11 +89,11 @@ GRE-over-IPSec combines the GRE's flexibility and IPSec's security.
      +---------------+------------+---------------------------------------+
 ```
 
+---------
+
 ## Configuring Stateful Failover for IPsec on Cisco ASA
 
 Configuring **stateful failover for IPsec VPN** on a **Cisco ASA (Adaptive Security Appliance)** ensures that VPN connections remain active when a failover occurs between primary and secondary ASAs in an **Active/Standby High Availability (HA) setup**.
-
----
 
 ### **Step 1: Configure ASA Failover**
 
@@ -121,8 +135,6 @@ failover replication enable
 failover stateful failover
 ```
 
----
-
 ### **Step 2: Enable Stateful IPsec VPN Failover**
 
 To ensure that **IPsec SAs, ISAKMP SAs, and IKEv2 sessions** fail over seamlessly:
@@ -152,8 +164,6 @@ show crypto isakmp sa
 show crypto ikev2 sa
 ```
 
----
-
 ### **Step 3: Test Failover**
 
 1. **Establish a VPN connection** (e.g., from a remote site or AnyConnect client).
@@ -170,8 +180,6 @@ show crypto ikev2 sa
    ```
 
 If configured correctly, IPsec VPN sessions should persist without disconnecting when failover occurs.
-
----
 
 ### **Summary**
 
