@@ -33,7 +33,11 @@ Tunnel | `new-ip-header`:`ESP-header`:`ip-header`:`Payload`:`ESP-tail`:`ESP-auth
 Below configurations are on both routers:  
 
 1. IKE Phase 1 - ISAKMP SA   
-   ISAKMP policy: Encryption, authentication, key-exchange algorithms, and hash/integrity.
+   Establish a management tunnel by choosing matching algorithms (ISAKMP policy) for both peers.  
+   - Encryption.
+   - Authentication: a Pre-Shared Key (PSK) or digital certificates.
+   - Diffie-Hellman Group: for secure key exchange. 
+   - Hash/integrity.
    ```
    crypto isakmp policy 10                                         //"10" is a policy number that smaller is preferred
     encryption aes                                                 //Encryption algorithm
@@ -44,7 +48,7 @@ Below configurations are on both routers:
    ```
 
 2. IKE Phase 2 - IPsec SA  
-   IPsec Transform Set: ESP or AH mode alongwith encryption & authentication algorithms.
+   Define how the actual data traffic will be protected within the tunnel. IPsec Transform Set: ESP or AH mode along with encryption & hash algorithms.
    ```
    crypto ipsec transform VPN-ESP-TS esp-aes 256 esp-sha256-hmac
    ```
