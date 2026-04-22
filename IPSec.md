@@ -26,18 +26,18 @@ Tunnel | `new-ip-header`:`ESP-header`:`ip-header`:`Payload`:`ESP-tail`:`ESP-auth
 
 --------
 
-## Site-to-Site IPSec VPN
+## Site-to-Site IPsec VPN
 ![image](https://github.com/user-attachments/assets/17f73dff-d3a1-4697-992f-32e4269f68b1)
 
 ### The 5-Step Configuration
 Below configurations are on both routers:  
 
 1. IKE Phase 1 - ISAKMP SA   
-   Establish a management tunnel by choosing matching algorithms (ISAKMP policy) for both peers.  
-   - Encryption.
-   - Authentication: a Pre-Shared Key (PSK) or digital certificates.
-   - Diffie-Hellman Group: for secure key exchange. 
-   - Hash/integrity.
+   Establish a management tunnel by choosing matching parameters (HAGLE) to define a **ISAKMP Policy** for both peers.  
+   - **E**ncryption.
+   - **A**uthentication: a Pre-Shared Key (PSK) or digital certificates.
+   - Diffie-Hellman **G**roup: for secure key exchange. 
+   - **H**ash/integrity.
    ```
    crypto isakmp policy 10                                         //"10" is a policy number that smaller is preferred
     encryption aes                                                 //Encryption algorithm
@@ -47,8 +47,8 @@ Below configurations are on both routers:
    crypto isakmp key cisco123 address 61.232.0.2                          //Set the pre-shared key (password)
    ```
 
-2. IKE Phase 2 - IPsec SA  
-   Define how the actual data traffic will be protected within the tunnel. IPsec Transform Set: ESP or AH mode along with encryption & hash algorithms.
+2. IKE Phase 2 - IPsec SA   
+   Define how the actual data traffic will be protected within the tunnel by setting **IPsec Transform Set**: ESP or AH mode along with encryption & hash algorithms.
    ```
    crypto ipsec transform VPN-ESP-TS esp-aes 256 esp-sha256-hmac
    ```
