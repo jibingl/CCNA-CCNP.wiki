@@ -71,7 +71,7 @@ Below configurations are on both routers:
    Apply this crypto map to the outside (public-facing) interface.
 
 5. Exempt VPN traffic from NAT  
-   As NAT is happened before IPSec, the source IP of the traffic iniated from internal subnet will be translated to the outbound public IP, which causes a mismatch with the configured _match address_ (VPN interested traffic) and no IPSec encryption will happen. 
+   As NAT is happened before IPsec, the source IP of the traffic initiated from internal subnet will be translated to the outbound public IP, which causes a mismatch with the configured _match address_ (VPN interested traffic) and no IPsec encryption will happen. 
 
    - Exclude VPN traffic from the NAT translation in the router Site-A;  
    ![image](https://github.com/user-attachments/assets/93ba0e54-f4b7-444d-9a7e-58205ab89f4e)
@@ -81,10 +81,10 @@ Below configurations are on both routers:
 
 ---------
 
-## GRE over IPSec
-IPSec doesn't support multicast and broadcast, so it can't be used on some protocols (like OSPF) to create VPN tunnel.
-GRE creates tunnels like IPSec, but not encryp the original packets. However, it supports multicast/broadcast.
-GRE-over-IPSec combines the GRE's flexibility and IPSec's security.
+## GRE over IPsec
+IPsec doesn't support multicast and broadcast, so it can't be used on some protocols (like OSPF) to create VPN tunnel.
+GRE creates tunnels like IPsec, but not encrypt the original packets. However, it supports multicast/broadcast.
+GRE-over-IPsec combines the GRE's flexibility and IPsec's security.
 ```
      +---------------+------------+---Encrypted---------------------------+
      |               |            |+-----------+------------+------------+|
