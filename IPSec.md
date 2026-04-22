@@ -32,7 +32,7 @@ Tunnel | `new-ip-header`:`ESP-header`:`ip-header`:`Payload`:`ESP-tail`:`ESP-auth
 ### The 5-Step Configuration
 Below configurations are on both routers:  
 
-1. IKE Phase 1 - ISAKMP SA   
+1. Configure IKE Phase 1 for ISAKMP SA   
    Establish a management tunnel by choosing matching parameters (HAGLE) to define a **ISAKMP Policy** for both peers.  
    - **E**ncryption.
    - **A**uthentication: a Pre-Shared Key (PSK) or digital certificates.
@@ -47,7 +47,7 @@ Below configurations are on both routers:
    crypto isakmp key cisco123 address 61.232.0.2                          //Set the pre-shared key (password)
    ```
 
-2. IKE Phase 2 - IPsec SA   
+2. Configure IKE Phase 2 for IPsec SA   
    Define how the actual data traffic will be protected within the tunnel by setting **IPsec Transform Set**: ESP or AH mode along with encryption & hash algorithms.
    ```
    crypto ipsec transform VPN-ESP-TS esp-aes 256 esp-sha256-hmac
@@ -60,7 +60,7 @@ Below configurations are on both routers:
    ```
    > **Crucial**: These ACLs must be mirrored on each side (Site B’s is permit 192.168.2.0 to 172.16.0.0).
 
-4. Crypto Map  
+4. Create and bind Crypto Map  
    Combine all previous elements (ACL, peer IP address, and transform set) into a single Crypto Map.
    ```
    crypto map IPSec-SiteA_to_SiteB isakmp-ipsec
@@ -70,7 +70,7 @@ Below configurations are on both routers:
    ```
    Apply this crypto map to the outside (public-facing) interface.
 
-5. Exempt VPN Traffic from NAT  
+5. Exempt VPN traffic from NAT  
    As NAT is happened before IPSec, the source IP of the traffic iniated from internal subnet will be translated to the outbound public IP, which causes a mismatch with the configured _match address_ (VPN interested traffic) and no IPSec encryption will happen. 
 
    - Exclude VPN traffic from the NAT translation in the router Site-A;  
