@@ -67,7 +67,7 @@ Below configurations are on both routers:
    Apply this crypto map to the outside (public-facing) interface.
 
 5. Exempt VPN Traffic from NAT  
-   - As NAT is happened before IPSec, the source IP of the traffic iniated from internal subnet will be translated to the outbound public IP, which causes a mismatch with the configured _match address_ (VPN interested traffic) and no IPSec encryption will happen. 
+   As NAT is happened before IPSec, the source IP of the traffic iniated from internal subnet will be translated to the outbound public IP, which causes a mismatch with the configured _match address_ (VPN interested traffic) and no IPSec encryption will happen. 
 
    - Exclude VPN traffic from the NAT translation in the router Site-A;  
    ![image](https://github.com/user-attachments/assets/93ba0e54-f4b7-444d-9a7e-58205ab89f4e)
