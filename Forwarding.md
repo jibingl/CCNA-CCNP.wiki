@@ -114,7 +114,7 @@ Using `show ip cef` to display **FIB** table information
 #### 2. Adjacency Table
 Using `show adjacency detail` to display the **Adjacency Table** detailed information
 
-![image](https://github.com/user-attachments/assets/9971d610-5632-4a43-9ebe-1aaf5d066719)
+<img width="658" height="461" alt="L2_L3_forwarding-CEF-show_adjacency_detail" src="https://github.com/user-attachments/assets/e078d609-659f-4b20-b064-09fda32e38ca" /> 
 
 > `AABBCC000200` `AABBCC000100` `0800` represents `DES-MAC` `SRC-MAC` `type`, in our case, it is `R2's E0/0 MAC` `R1's E0/0 MAC` `IPv4`.
 
