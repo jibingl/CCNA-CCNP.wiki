@@ -40,7 +40,7 @@ Tunnel | `new-ip-header`:`ESP-header`:`ip-header`:`Payload`:`ESP-tail`:`ESP-auth
  5 | Apply | to interfaces | Apply crypto map to interface or IPsec profile to VTI
 
 
-**Example**: Configurations on R1.
+#### Example Configurations on R1
 
 1. Configure IKE Phase 1 for ISAKMP SA to establish a management tunnel for both peers.
    ```
