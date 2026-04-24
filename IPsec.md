@@ -30,47 +30,56 @@ Tunnel | `new-ip-header`:`ESP-header`:`ip-header`:`Payload`:`ESP-tail`:`ESP-auth
 ![image](https://github.com/user-attachments/assets/17f73dff-d3a1-4697-992f-32e4269f68b1)
 
 ### The 5-Step Configuration
-Below configurations are on both routers:  
 
-1. Configure IKE Phase 1 for ISAKMP SA   
-   Establish a management tunnel by choosing matching parameters (HAGLE) to define a **ISAKMP Policy** for both peers.  
-   - **E**ncryption.
-   - **A**uthentication: a Pre-Shared Key (PSK) or digital certificates.
-   - Diffie-Hellman **G**roup: for secure key exchange. 
-   - **H**ash/integrity.
+ Step | Name | Configurations | Notes 
+------|------|----------------|------
+ 1 | IKE Phase 1 | ISAKMP Policy | HAGLE - Hash, authentication (PSK/Certificate), DH group, lifetime, encryption
+ 2 | IKE Phase 2 | Transform Set | ESP/AH with encryption & hash; transport or tunnel mode
+ 3 | Interesting Traffic | Extend ACL | An ACL to specify which local and remote subnets should be encrypted
+ 4 | Combination | Crypto Map or IPsec Profile | Combine all previous elements and set VPN peer. <br> For virtual tunnel interface (VTI), configure an IPsec profile.
+ 5 | Apply | to interfaces | Apply crypto map to interface or IPsec profile to VTI
+
+
+**Example**: Configurations on R1.
+
+1. Configure IKE Phase 1 for ISAKMP SA to establish a management tunnel for both peers.
    ```
    crypto isakmp policy 10                                         //"10" is a policy number that smaller is preferred
     encryption aes                                                 //Encryption algorithm
-    authentication pre-share                                       //Authentication method
+    authentication pre-share                                       //Authentication based on PSK or cert
     group 16                                                       //Key-exchange algorithm
+    exit
 
-   crypto isakmp key cisco123 address 61.232.0.2                          //Set the pre-shared key (password)
+   crypto isakmp key cisco123 address 61.232.0.2                   //Set a pre-shared key (password)
    ```
 
-2. Configure IKE Phase 2 for IPsec SA   
-   Define how the actual data traffic will be protected within the tunnel by setting **IPsec Transform Set**: ESP or AH mode along with encryption & hash algorithms.
+2. Configure IKE Phase 2 for IPsec SA to define how the actual data traffic will be protected.
    ```
    crypto ipsec transform VPN-ESP-TS esp-aes 256 esp-sha256-hmac
+    tunnel mode                                                    //Or set to transport mode
    ```
 
-3. Define "Interesting Traffic"  
-   Create an Access Control List (ACL) to specify which local and remote subnets should be encrypted.
+3. Define "Interesting Traffic".
    ```
    ip access-list extend VPN permit ip 172.16.0.0 0.0.0.255 192.168.2.0 0.0.0.255       //The traffic meant to VPN
    ```
    > **Crucial**: These ACLs must be mirrored on each side (Site B’s is permit 192.168.2.0 to 172.16.0.0).
 
-4. Create and bind Crypto Map  
-   Combine all previous elements (ACL, peer IP address, and transform set) into a single Crypto Map.
+4. Create and bind Crypto Map. (If use VTI, configure an IPsec Profile instead.)
    ```
    crypto map IPSec-SiteA_to_SiteB isakmp-ipsec
     set transform VPN-ESP-TS
     match address list VPN
     set peer 61.232.0.2
    ```
-   Apply this crypto map to the outside (public-facing) interface.
 
-5. Exempt VPN traffic from NAT  
+5. Apply crypto map to the outside (public-facing) interface.
+   ```
+   interface Ethernet0/0
+    crypto map CMAP
+   ```
+
+6. (Optional) Exempt VPN traffic from NAT  
    As NAT is happened before IPsec, the source IP of the traffic initiated from internal subnet will be translated to the outbound public IP, which causes a mismatch with the configured _match address_ (VPN interested traffic) and no IPsec encryption will happen. 
 
    - Exclude VPN traffic from the NAT translation in the router Site-A;  
