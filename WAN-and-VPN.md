@@ -40,7 +40,7 @@ Create VPNs over MPLS infrastructure.
                      `-----------------------`
 ```
 
-## DMVPN, FlexVPN, and GETVPN
+## IPsec VPN
 | Feature        | **DMVPN** | **FlexVPN** | **GETVPN** |
 |--------------|----------|----------|---------|
 | **Encryption** | IPsec | IPsec (IKEv2) | IPsec (GDOI) |
