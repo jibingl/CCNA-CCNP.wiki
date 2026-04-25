@@ -4,12 +4,12 @@
 
 Step | Essential? | IKEv1 | IKEv2 |
 ---|---|---|---
-IKE (Phase 1) | Yes | ISAKMP policy | IKEv2 proposal, policy and profile
-IPsec (Phase 2) | Yes | Transform set | Transform set
-Set auth details | Yes | Set values for PSK or PKI | Set values for PSK, PKI or AAA
-Define interesting traffic | Policy-based Only | Extended ACL | Extended ACL
-Consolidate previous elements | Yes | Crypto map for policy-based;<br>IPsec profile for route-Based (VTI) | Crypto map for policy-based;<br>IPsec profile for route-Based (VTI)
-Apply to interface | Yes | Physical interface or virtual tunnel interface (VTI) | Physical interface or virtual tunnel interface (VTI)
+**IKE (Phase 1)** | Yes | ISAKMP policy | IKEv2 proposal, policy and profile
+**IPsec (Phase 2)** | Yes | Transform set | Transform set
+**Set auth details** | Yes | Set values for PSK or PKI | Set values for PSK, PKI or AAA
+**Define interesting traffic** | Policy-based Only | Extended ACL | Extended ACL
+**Consolidate previous elements** | Yes | Crypto map for policy-based;<br>IPsec profile for route-Based (VTI) | Crypto map for policy-based;<br>IPsec profile for route-Based (VTI)
+**Apply to interface** | Yes | Physical interface or virtual tunnel interface (VTI) | Physical interface or virtual tunnel interface (VTI)
 
 
 ## Configuration Examples
