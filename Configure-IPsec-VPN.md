@@ -1,48 +1,24 @@
-# Site-to-Site VPN
+# Configuration of IPsec VPN
 
-# IPsec VPN
+## Steps of Configuration
 
-### Protocols
-Terms | RFC Doc | Full Names |
-------|---------|------------|
-**IKEv1** | [RFC 2409](https://datatracker.ietf.org/doc/html/rfc2409) | Internet Key Exchange |
-**IKEv2** | [RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296) | Internet Key Exchange Version 2 |
-**ISAKMP**| [RFC 2408](https://datatracker.ietf.org/doc/html/rfc2408) | Internet Security Association and Key Management Protocol |
+Step | Essential? | IKEv1 | IKEv2 |
+---|---|---|---
+IKE (Phase 1) | Yes | ISAKMP policy | IKEv2 proposal, policy and profile
+IPsec (Phase 2) | Yes | Transform set | Transform set
+Set auth details | Yes | Set values for PSK or PKI | Set values for PSK, PKI or AAA
+Define interesting traffic | Policy-based Only | Extended ACL | Extended ACL
+Consolidate previous elements | Yes | Crypto map for policy-based;<br>IPsec profile for route-Based (VTI) | Crypto map for policy-based;<br>IPsec profile for route-Based (VTI)
+Apply to interface | Yes | Physical interface or virtual tunnel interface (VTI) | Physical interface or virtual tunnel interface (VTI)
 
-IKE protocol formerly is referred to as ISAKMP/Oakley. It negotiates IPsec parameters (aka. security associations (SAs)) between devices.  
- 
-### Operation Modes
-Type               | ESP | AH |
--------------------|-----|----|
-**Best Practice**  | Acceptable | Avoid |
-**Cryptopgrahy**   | Encryption, Integrity, and Authentication | Integrity and Authentication |
-**Hashing Packet** | exclude new IP header | include new IP header (Whole IP packet) |
 
-Mode | ESP Encapsulation |
------|-------------------|
-Transport | `ip-header`:`ESP-header`:`Payload`:`ESP-tail`:`ESP-auth` |
-Tunnel | `new-ip-header`:`ESP-header`:`ip-header`:`Payload`:`ESP-tail`:`ESP-auth` |
+## Configuration Examples
 
-> 1. Only when `new-ip-header` and `ip-header` are the same, ***transport mode*** is available.  
-> 2. `ESP-authn` is HMAC hash algorithm against the part from `ESP-header` to `ESP-tail`.
+A site-to-site topology
 
---------
-
-## Site-to-Site IPsec VPN
 ![image](https://github.com/user-attachments/assets/17f73dff-d3a1-4697-992f-32e4269f68b1)
 
-### The 5-Step Configuration
-
- Step | Name | Configurations | Notes 
-------|------|----------------|------
- 1 | IKE Phase 1 | ISAKMP Policy | HAGLE - Hash, authentication (PSK/Certificate), DH group, lifetime, encryption
- 2 | IKE Phase 2 | Transform Set | ESP/AH with encryption & hash; transport or tunnel mode
- 3 | Interesting Traffic | Extend ACL | An ACL to specify which local and remote subnets should be encrypted
- 4 | Combination | Crypto Map or IPsec Profile | Combine all previous elements and set VPN peer. <br> For virtual tunnel interface (VTI), configure an IPsec profile.
- 5 | Apply | to interfaces | Apply crypto map to interface or IPsec profile to VTI
-
-
-#### Example Configurations on R1
+#### Configurations on R1
 
 1. Configure IKE Phase 1 for ISAKMP SA to establish a management tunnel for both peers.
    ```
@@ -89,20 +65,6 @@ Tunnel | `new-ip-header`:`ESP-header`:`ip-header`:`Payload`:`ESP-tail`:`ESP-auth
 
    - Also, exclude VPN traffic from the router Site-B;  
    ![image](https://github.com/user-attachments/assets/16eabbb5-75ec-47c1-86e7-26f21e6279e4)
-
----------
-
-## GRE over IPsec
-IPsec doesn't support multicast and broadcast, so it can't be used on some protocols (like OSPF) to create VPN tunnel.
-GRE creates tunnels like IPsec, but not encrypt the original packets. However, it supports multicast/broadcast.
-GRE-over-IPsec combines the GRE's flexibility and IPsec's security.
-```
-     +---------------+------------+---Encrypted---------------------------+
-     |               |            |+-----------+------------+------------+|
-     | New Ip Header |IPSec Header|| IP Header | GRE Header |  IP Packet ||
-     |               |            |+-----------+------------+------------+|
-     +---------------+------------+---------------------------------------+
-```
 
 ---------
 
