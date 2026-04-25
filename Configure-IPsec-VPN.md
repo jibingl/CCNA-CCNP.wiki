@@ -1,6 +1,6 @@
 # Configuration of IPsec VPN
 
-## Steps of Configuration
+## General Steps
 
 Step | Essential? | IKEv1 | IKEv2 |
 ---|---|---|---
@@ -11,14 +11,13 @@ Step | Essential? | IKEv1 | IKEv2 |
 **Consolidate previous elements** | Yes | Crypto map for policy-based;<br>IPsec profile for route-Based (VTI) | Crypto map for policy-based;<br>IPsec profile for route-Based (VTI)
 **Apply to interface** | Yes | Physical interface or virtual tunnel interface (VTI) | Physical interface or virtual tunnel interface (VTI)
 
+--------------
 
-## Configuration Examples
-
-A site-to-site topology
+## Example 1 - Site-to-Site Topology
 
 ![image](https://github.com/user-attachments/assets/17f73dff-d3a1-4697-992f-32e4269f68b1)
 
-#### Configurations on R1
+### Configurations on R1
 
 1. Configure IKE Phase 1 for ISAKMP SA to establish a management tunnel for both peers.
    ```
@@ -68,7 +67,7 @@ A site-to-site topology
 
 ---------
 
-## Configuring Stateful Failover for IPsec on Cisco ASA
+## Example 2 - Stateful Failover on Cisco ASA
 
 Configuring **stateful failover for IPsec VPN** on a **Cisco ASA (Adaptive Security Appliance)** ensures that VPN connections remain active when a failover occurs between primary and secondary ASAs in an **Active/Standby High Availability (HA) setup**.
 
