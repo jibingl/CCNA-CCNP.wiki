@@ -3,8 +3,9 @@
 1. Protec from illigal DHCP servers - Dropping DHCP server-side packages recieved on untrusted interfaces. 
 2. Protec from illigal DHCP clients - Maintaine a table comtaining IP, MAC, Port, VLAN, and Lease Info. 
 
+-----------
 
-## 
+## Option 82 Problem
 Referening to Peter Paluch's detailed [explanation](https://community.cisco.com/t5/switching/dhcp-snooping/td-p/1622877) posting on Cisco Community, it is been answered clearly why DHCP clients can not get ip addresses once enabling **ip dhcp snooping** in some particular scenarios.  
 Below is a summary based on an example network.
 ### Topology
