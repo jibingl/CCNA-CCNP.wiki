@@ -10,16 +10,19 @@ DNA Center has been replaced by **Cisco Catalyst Center**.
 3. Integration API (Westbound) - To scale and accelerate operations in modern data centers. It enables integration of Assurance workflows and data with third-party IT Service Management (ITSM) solutions.
 
 ```
-                                       ( Management/Policy )
-                                                |
-                                          Northbound API
-                                                |
-                                         .--------------.
-(Apps Integration ) ---Westbound API --- |  DNA Center  | --- Eastbound API --- ( Notifications )
-                                         `--------------`
-                                                |
-                                          Southbound API
-                                                |
-                                               SDK
-                                     ( Multi-vender Devices )
+                                .-------------------.
+                                | Management/Policy |
+                                `-------------------`
+                                          |
+                              Intent (Northbound) APIs
+                                          |
+   .------.                       .--------------.                       .--------.
+   | Apps | ---- (Westbound) ---- |  DNA Center  | ---- (Eastbound) ---- | Events |
+   `------`    Integration APIs   `--------------`    Notification APIs  `--------`
+                                          |
+                            Multivendor (Southbound) APIs
+                                          |
+                                .--------SDK----------.
+                                | Multivendor Devices |
+                                `---------------------`
 ```
