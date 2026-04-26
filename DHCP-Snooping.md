@@ -5,7 +5,7 @@
 
 -----------
 
-## Option 82 Problem
+## The "Zero giaddr" Problem
 
 This issue typically occurs because DHCP Snooping on a Cisco switch automatically inserts Option 82 but leaves the **giaddr** (Gateway IP Address) field as 0.0.0.0. By default, many Cisco IOS DHCP servers and relay agents consider this combination invalid and will silently drop the request.
 
