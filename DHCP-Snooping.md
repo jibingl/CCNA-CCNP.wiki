@@ -33,7 +33,7 @@ Solution Location | Command | Purpose
 </html>
 
 --------
-### Example scenario
+### Example
 #### Topology
 ```
    R1                                 S1    
