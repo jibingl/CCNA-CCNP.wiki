@@ -6,8 +6,12 @@
 -----------
 
 ## Option 82 Problem
-Referening to Peter Paluch's detailed [explanation](https://community.cisco.com/t5/switching/dhcp-snooping/td-p/1622877) posting on Cisco Community, it is been answered clearly why DHCP clients can not get ip addresses once enabling **ip dhcp snooping** in some particular scenarios.  
-Below is a summary based on an example network.
+
+Cisco switches/routers, when configured with DHCP Snooping, often insert DHCP Option 82 into client DHCP requests while leaving the giaddr (Gateway IP Address) field as 0.0.0.0. By default, these packets are dropped by upstream DHCP servers when arived on untrusted port as they appear invalid or untrusted.
+
+Referening to Peter Paluch's detailed [explanation](https://community.cisco.com/t5/switching/dhcp-snooping/td-p/1622877) posting on Cisco Community, it is been answered clearly why DHCP clients can not get IP addresses once enabling `ip dhcp snooping` in this particular scenario.
+
+Below is an example scenario.
 ### Topology
 ```
 DHCP Server                    ip dhcp snooping                   DHCP Client
