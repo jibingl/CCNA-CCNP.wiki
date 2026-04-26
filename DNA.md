@@ -9,4 +9,17 @@ DNA Center has been replaced by **Cisco Catalyst Center**.
 2. Events and Notifications (Eastbound) - To establish a notification handler when specific events are triggered. This mechanism enables external systems to take actions in response to an event.
 3. Integration API (Westbound) - To scale and accelerate operations in modern data centers. It enables integration of Assurance workflows and data with third-party IT Service Management (ITSM) solutions.
 
-![image](https://github.com/user-attachments/assets/6e9d0cd2-f76c-402f-a044-5b59655ab683)
+```
+                                       ( Management/Policy )
+                                                |
+                                          Northbound API
+                                                |
+                                         .--------------.
+(Apps Integration ) ---Westbound API --- |  DNA Center  | --- Eastbound API --- ( Notifications )
+                                         `--------------`
+                                                |
+                                          Southbound API
+                                                |
+                                               SDK
+                                      ( Multi-vender Devices )
+```
