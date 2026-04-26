@@ -1,7 +1,11 @@
 
+|   | Packets Inspected | Validation Source
+--- | -- | --
+**DHCP Snooping** | DHCP server `DHCPOFFER` and `DHCPACK` | Trusted/Untrusted port logic
+
 ## Two Main Protections
-1. Protec from illigal DHCP servers - Dropping DHCP server-side packages recieved on untrusted interfaces. 
-2. Protec from illigal DHCP clients - Maintaine a table comtaining IP, MAC, Port, VLAN, and Lease Info. 
+1. Protect from illegal DHCP servers - Dropping DHCP server-side packages received on untrusted interfaces. 
+2. Protect from illegal DHCP clients - Maintain a table containing IP, MAC, Port, VLAN, and Lease Info. 
 
 -----------
 
@@ -13,19 +17,11 @@ Standard Cisco IOS DHCP servers will drop these packets because they see **Optio
 ### How to Fix It
 You can resolve this by either telling the server to trust the zero `giaddr` or by stopping the switch from adding Option 82.
 
-<html>
-<body>
-<!--StartFragment-->
-
 Solution Location | Command | Purpose
 -- | -- | --
 **DHCP Server/Relay** | `ip dhcp relay information trust-all` | Accept packets with Option 82 and giaddr 0
 **Edge Switch** | `no ip dhcp snooping information option` | Stop adding Option 82 to requests
 **Aggregation Switch** | `ip dhcp snooping information option allow-untrusted` | Accept Option 82 from other switches
-
-<!--EndFragment-->
-</body>
-</html>
 
 --------
 ### Example
