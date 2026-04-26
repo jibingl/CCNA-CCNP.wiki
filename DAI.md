@@ -1,11 +1,14 @@
 # Dynamic ARP Inspection
+|   | Packets Inspected | Validation Source | Protection
+--- | -- | -- | --
+**DAI** | ARP (Request, Response) | DHCP Snooping Binding Table or ARP ACLs | ARP cache poisoning attacks
+
 - Validate **IP-to-MAC** address binding based on a trusted database before forwarding the packet.
 - The trusted database normally is a **DHCP snooping binding database**.
 - The DHCP snooping binding database is built when the DHCP snooping feature is enabled on the VLANs and on the switch.
 - DAI inspects inbound packets only.
 
-## Protection
-- ARP cache poisoning attacks
+-------------
 
 ## DAI in a DHCP Environment
 As mentioned earlier, DAI relies on the entries in the DHCP snooping binding database to verify IP-to-MAC address bindings. Configure each secure interface as trusted using the `ip arp inspection trust` interface configuration command. The trusted interfaces bypass the ARP inspection validation checks.
