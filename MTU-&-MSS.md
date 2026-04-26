@@ -1,6 +1,6 @@
 # Maximum Transmission Unit & Maximum Segment Size
 
-
+## Diagram
 ```text
                       <--------------------------- IP MTU ------------------->
                       <--------------------- Ethernet MTU ------------------->
@@ -11,6 +11,25 @@ FRAME    | Eth-Header |  IP-Header |  TCP-Header |        Data payload       | E
 BYTES          14           20            20                 1460                  4
 
 ```
+
+## MTU and Frame Sizes
+
+<html>
+<body>
+<!--StartFragment-->
+
+Component | MTU / Size (Bytes) | Description
+-- | -- | --
+Standard IP MTU | 1500 | The maximum size of the IP packet (payload).
+Untagged Frame Size | 1518 | Standard Ethernet frame including headers and trailer.
+VLAN-Tagged Frame Size | 1522 | Standard frame (1518) plus the **4-byte VLAN tag**.
+QinQ (Double Tagging) | 1526 | Standard frame plus two VLAN tags (4 + 4 bytes).
+
+<!--EndFragment-->
+</body>
+</html>
+
+
 ## Packet Unit Size
 
 Packet Unit    | Minimum Size | Maximum Size | Reasons
