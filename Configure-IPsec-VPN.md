@@ -2,14 +2,18 @@
 
 ## General Steps
 
-Step | Essential? | IKEv1 | IKEv2 |
----|---|---|---
-**IKE (Phase 1)** | Yes | ISAKMP policy | IKEv2 proposal, policy and profile
-**IPsec (Phase 2)** | Yes | Transform set | Transform set
-**Set auth details** | Yes | Set values for PSK or PKI | Set values for PSK, PKI or AAA
-**Define interesting traffic** | Policy-based Only | Extended ACL | Extended ACL
-**Consolidate previous elements** | Yes | Crypto map for policy-based;<br>IPsec profile for route-Based (VTI) | Crypto map for policy-based;<br>IPsec profile for route-Based (VTI)
-**Apply to interface** | Yes | Physical interface or virtual tunnel interface (VTI) | Physical interface or virtual tunnel interface (VTI)
+| | Step | IKEv1 | IKEv2 |
+|---|---|---|---
+|1| **IKE (Phase 1)** | ISAKMP policy | IKEv2 proposal, policy and profile
+|2| **IPsec (Phase 2)** | Transform set | Transform set
+|3| **Set authentication detail** | Set values for PSK or PKI | Set values for PSK, PKI or AAA
+
+| | Step | Policy-based <br>(Crypto map) | Route-based <br>(DMVPN & FlexVPN) |
+|---|---|---|---
+|4| **Define interesting traffic** | Extended ACL | 
+|5| **Consolidate elements** | Crypto map referring to step 1, 2 and 4 | IPsec profile referring to step 1 and 2
+|6| **Apply to interface** | Physical interface | Virtual tunnel interface (VTI)
+|7| **Hub-and-Spoke** | | NHRP and Multipoint GRE or Virtual-Template
 
 --------------
 
