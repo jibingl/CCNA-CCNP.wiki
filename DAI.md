@@ -10,7 +10,7 @@
 
 -------------
 
-## DAI in a DHCP Environment
+## DAI with DHCP Snooping
 As mentioned earlier, DAI relies on the entries in the DHCP snooping binding database to verify IP-to-MAC address bindings. Configure each secure interface as trusted using the `ip arp inspection trust` interface configuration command. The trusted interfaces bypass the ARP inspection validation checks.
 
 Enable DAI on a per-VLAN basis by using the `ip arp inspection vlan [vlan-range]` command from the global configuration command.
@@ -24,7 +24,7 @@ Switch(config-if)# ip arp inspection trust
 Switch(config)# ip arp inspection vlan 5-10
 ```
 
-## DAI in a Non-DHCP Environment
+## DAI without DHCP Snooping
 In non-DHCP environments, because there is no DHCP snooping binding database, the DAI can validate ARP packets against a user-defined ARP ACL to map hosts with a statically configured IP address to their MAC address.
 
 Use the `arp access-list [acl-name]` command from the global configuration mode on the switch to define an ARP ACL and apply the ARP ACL to the specified VLANs on the switch.
