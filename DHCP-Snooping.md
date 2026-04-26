@@ -7,13 +7,8 @@
 
 ## The "Zero giaddr" Problem
 
-This issue typically occurs because DHCP Snooping on a Cisco switch automatically inserts Option 82 but leaves the **giaddr** (Gateway IP Address) field as 0.0.0.0. By default, many Cisco IOS DHCP servers and relay agents consider this combination invalid and will silently drop the request.
-
-### Why This Happens
-
-- **Default Behavior**: When DHCP Snooping is enabled, the switch acts as a Layer 2 device that adds Option 82 information (like the specific port ID) to verify client locations.
-- **giaddr Logic**: Because the switch is not an "actual" DHCP relay (which would be Layer 3), it does not fill in the giaddr field.
-- **The Conflict**: Cisco IOS devices, by default, reject any DHCP packet that contains Option 82 but has a zero giaddr.
+A Cisco switch with DHCP Snooping enabled is **not a relay agent**. It inserts Option 82 to provide port-level security but does not fill in the **giaddr** because it isn't routing the packet. 
+Standard Cisco IOS DHCP servers will drop these packets because they see **Option 82** (which implies a relay was involved) but a **giaddr** of 0.0.0.0 (which implies no relay was involved), leading to a **security mismatch**.
 
 ### How to Fix It
 You can resolve this by either telling the server to trust the zero **giaddr** or by stopping the switch from adding Option 82.
