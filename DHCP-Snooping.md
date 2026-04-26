@@ -7,7 +7,7 @@
 
 ## Option 82 Problem
 
-Cisco switches/routers, when configured with DHCP Snooping, often insert DHCP Option 82 into client DHCP requests while leaving the giaddr (Gateway IP Address) field as 0.0.0.0. By default, these packets are dropped by upstream DHCP servers when arived on untrusted port as they appear invalid or untrusted.
+This issue typically occurs because DHCP Snooping on a Cisco switch automatically inserts Option 82 but leaves the giaddr (Gateway IP Address) field as 0.0.0.0. By default, many Cisco IOS DHCP servers and relay agents consider this combination invalid and will silently drop the request.
 
 Referening to Peter Paluch's detailed [explanation](https://community.cisco.com/t5/switching/dhcp-snooping/td-p/1622877) posting on Cisco Community, it is been answered clearly why DHCP clients can not get IP addresses once enabling `ip dhcp snooping` in this particular scenario.
 
