@@ -21,5 +21,5 @@ DNA Center has been replaced by **Cisco Catalyst Center**.
                                           Southbound API
                                                 |
                                                SDK
-                                      ( Multi-vender Devices )
+                                     ( Multi-vender Devices )
 ```
