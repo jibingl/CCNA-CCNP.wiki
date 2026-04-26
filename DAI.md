@@ -1,7 +1,7 @@
-# Dynamic ARP Inspection
+
 |   | Packets Inspected | Validation Source | Protection
 --- | -- | -- | --
-**DAI** | ARP (Request, Response) | DHCP Snooping Binding Table or ARP ACLs | ARP cache poisoning attacks
+**Dynamic ARP Inspection (DAI)** | ARP (Request, Response) | DHCP Snooping Binding Table or ARP ACLs | ARP cache poisoning attacks
 
 - Validate **IP-to-MAC** address binding based on a trusted database before forwarding the packet.
 - The trusted database normally is a **DHCP snooping binding database**.
