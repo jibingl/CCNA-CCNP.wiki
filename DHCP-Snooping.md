@@ -7,7 +7,32 @@
 
 ## Option 82 Problem
 
-This issue typically occurs because DHCP Snooping on a Cisco switch automatically inserts Option 82 but leaves the giaddr (Gateway IP Address) field as 0.0.0.0. By default, many Cisco IOS DHCP servers and relay agents consider this combination invalid and will silently drop the request.
+This issue typically occurs because DHCP Snooping on a Cisco switch automatically inserts Option 82 but leaves the **giaddr** (Gateway IP Address) field as 0.0.0.0. By default, many Cisco IOS DHCP servers and relay agents consider this combination invalid and will silently drop the request.
+
+#### Why This Happens
+
+- **Default Behavior**: When DHCP Snooping is enabled, the switch acts as a Layer 2 device that adds Option 82 information (like the specific port ID) to verify client locations.
+- **giaddr Logic**: Because the switch is not an "actual" DHCP relay (which would be Layer 3), it does not fill in the giaddr field.
+- **The Conflict**: Cisco IOS devices, by default, reject any DHCP packet that contains Option 82 but has a zero giaddr.
+
+#### How to Fix It
+You can resolve this by either telling the server to trust the zero **giaddr** or by stopping the switch from adding Option 82.
+
+<html>
+<body>
+<!--StartFragment-->
+
+Solution Location | Command | Purpose
+-- | -- | --
+**DHCP Server/Relay** | `ip dhcp relay information trust-all` | Accept packets with Option 82 and giaddr 0
+**Edge Switch** | `no ip dhcp snooping information option` | Stop adding Option 82 to requests
+**Aggregation Switch** | `ip dhcp snooping information option allow-untrusted` | Accept Option 82 from other switches
+
+<!--EndFragment-->
+</body>
+</html>
+
+
 
 Referening to Peter Paluch's detailed [explanation](https://community.cisco.com/t5/switching/dhcp-snooping/td-p/1622877) posting on Cisco Community, it is been answered clearly why DHCP clients can not get IP addresses once enabling `ip dhcp snooping` in this particular scenario.
 
