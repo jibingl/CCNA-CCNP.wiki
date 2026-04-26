@@ -1,11 +1,9 @@
 
-|   | Packets Inspected | Validation Source
---- | -- | --
-**DHCP Snooping** | DHCP server `DHCPOFFER` and `DHCPACK` | Trusted/Untrusted port logic
+|   | Packets Inspected | Validation Source | Protection
+--- | -- | -- | --
+**DHCP Snooping** | DHCP server `DHCPOFFER` and `DHCPACK` | Trusted/Untrusted port logic | Illegal DHCP server and illegal DHCP clients
 
-## Two Main Protections
-1. Protect from illegal DHCP servers - Dropping DHCP server-side packages received on untrusted interfaces. 
-2. Protect from illegal DHCP clients - Maintain a table containing IP, MAC, Port, VLAN, and Lease Info. 
+- Maintain a binding database mapping IP, MAC, Port, VLAN, and Lease Info. 
 
 -----------
 
