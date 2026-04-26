@@ -1,0 +1,7 @@
+- Administrative APIs
+- Certificate Management APIs
+- Configuration APIs
+- Device Inventory APIs
+- Monitoring APIs
+- Real-Time Monitoring APIs
+- Troubleshooting APIs
