@@ -9,13 +9,13 @@
 
 This issue typically occurs because DHCP Snooping on a Cisco switch automatically inserts Option 82 but leaves the **giaddr** (Gateway IP Address) field as 0.0.0.0. By default, many Cisco IOS DHCP servers and relay agents consider this combination invalid and will silently drop the request.
 
-#### Why This Happens
+### Why This Happens
 
 - **Default Behavior**: When DHCP Snooping is enabled, the switch acts as a Layer 2 device that adds Option 82 information (like the specific port ID) to verify client locations.
 - **giaddr Logic**: Because the switch is not an "actual" DHCP relay (which would be Layer 3), it does not fill in the giaddr field.
 - **The Conflict**: Cisco IOS devices, by default, reject any DHCP packet that contains Option 82 but has a zero giaddr.
 
-#### How to Fix It
+### How to Fix It
 You can resolve this by either telling the server to trust the zero **giaddr** or by stopping the switch from adding Option 82.
 
 <html>
@@ -33,11 +33,8 @@ Solution Location | Command | Purpose
 </html>
 
 
-
-Referening to Peter Paluch's detailed [explanation](https://community.cisco.com/t5/switching/dhcp-snooping/td-p/1622877) posting on Cisco Community, it is been answered clearly why DHCP clients can not get IP addresses once enabling `ip dhcp snooping` in this particular scenario.
-
-Below is an example scenario.
-### Topology
+### Example scenario
+#### Topology
 ```
    R1                                 S1    
   (+)--g0/0--------------------f0/1--[=]--f0/5-----------------------PC1
@@ -45,7 +42,8 @@ Below is an example scenario.
 
  DHCP Server                    ip dhcp snooping                   DHCP Client
 ```
-### Sympotoms
+
+#### Sympotoms
 1. As long as *ip dhcp snooping* enalbed on S1, PC1 can not get an IP address by DHCP.
 2. You can observe those debugging messages on R1. They indicate the error.
 ```
@@ -75,19 +73,23 @@ DHCP Snooping Packet debugging is on
 *Mar  1 01:14:20.315: DHCP_SNOOPING_SW: bridge packet get invalid mat entry: FFFF.FFFF.FFFF, packet is flooded to ingress VLAN: (1)
 ``` 
 
-### Explanation
+#### Explanation
 1. The PC1 (DHCP client) send out a DHCP request message to switch S1. 
-2. The S1 will insert the Option 82 into the client's DHCP request message. However the **giaddr** field of Option 82 remains 0.0.0.0 althogh it is technicaly supposed to be modified, referencing to Option 82 defination, to record the IP address of the relay agent. The reason why the value of **giaddr** remains initial is because S1 is not an DHCP relay agent.  
+2. The S1 will insert the Option 82 into the client's DHCP request message. However the **giaddr** field of Option 82 remains 0.0.0.0 although it is technically supposed to be modified, referencing to Option 82 definition, to record the IP address of the relay agent. The reason why the value of **giaddr** remains initial is because S1 is not an DHCP relay agent.  
    > Option 82 is defined as Relay Agent Information in RFC 3046.
 3. The switch forwards the request to R1 (DHCP Server).
 4. R1 performs a sanity check on the received DHCP message and drops it that contains the Option 82 but whose **giaddr** field is set to 0.0.0.0. Because R1's dropping logic is "how comes that a DHCP message contains the Option 82 (i.e. the DHCP Relay Agent Information Option) when there is no DHCP Relay identified in the GIADDR field?"
 
-### Solution
-To configure R1 (DHCP server) to trust the relay info coming form S1. 
+#### Solution
+1. To configure R1 (DHCP server) to trust the relay info coming from S1. 
 ```
-R1(config)#ip dhcp relay information trust-all            //Global configuration
+R1(config)# ip dhcp relay information trust-all
 ```
 or
 ```
-R1(config-if)#ip dhcp relay information trusted           //Configuration on interface g0/0
+R1(config-if)# ip dhcp relay information trusted           //Configuration on interface g0/0
+```
+2. To configure S1 to not inset Option 82.
+```
+S1(config)# no ip dhcp snooping information option
 ```
