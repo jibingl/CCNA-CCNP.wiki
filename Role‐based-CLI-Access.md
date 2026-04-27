@@ -4,5 +4,5 @@
 
 ```
 root parser view
-        └─ other CLI views
+   └─ other CLI views
 ```
