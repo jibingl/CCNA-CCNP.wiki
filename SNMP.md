@@ -7,28 +7,27 @@
 
 ## SNMP Framework and Components
 ```
-                            +------------------------+
-                            |              NMS(SRV1) |
-                            |  +------------------+  |
-                            |  | SNMP Application |  |
-                            |  +------------------+  |
-                            |  | SNMP Manager p162|  |
-                            |  +------------------+  |
-                            +------------|-----------+
-              (SNMP Messages)            |           (SNMP Messages)
-                +------------------------+-----------------------+ 
-    +-----------|------------+                      +------------|-----------+
-    |  +------------------+  |                      |  +------------------+  |
-    |  |  SNMP Agent p161 |  |                      |  |  SNMP Agent p161 |  |
-    |  +------------------+  |                      |  +------------------+  |
-    |  |        MIB       |  |                      |  |        MIB       |  |
-    |  +------------------+  |                      |  +------------------+  |
-    |    Managed Device(SW1) |                      |     Managed Device(R1) |
-    +------------------------+                      +------------------------+
-
-  MIB - Management Information Base, contains the variables that are identified as Object ID (OID).
+                           NMS(SRV1)
+                       .--------------.
+                       |   SNMP App   |
+                       +--------------+
+                       | SNMP Manager |
+                       `-----p162-----`
+                               | 
+               (SNMP Messages) |
+           .-------------------+-------------------. 
+           |                                        | 
+    .----p161----.                           .----p161----.
+    | SNMP Agent |                           | SNMP Agent |
+    +------------+                           +------------+
+    |    MIB     |                           |    MIB     |
+    `------------`                           `------------`
+   Managed Device [SW1]                     Managed Device (R1)
+   
 ```
-  SNMP Object ID example:
+> **MIB**: Management Information Base, contains the variables that are identified as **Object ID (OID)**.
+
+OID example `.1.3.6.1.2.1.1.5`:
 ```
     .1      .3      .6      .1      .2      .1      .1      .5
      |       |       |       |       |       |       |       |
