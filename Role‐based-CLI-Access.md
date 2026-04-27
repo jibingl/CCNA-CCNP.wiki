@@ -7,7 +7,7 @@ root parser view
    └─ other CLI views
 ```
 
-## Privilege Levels vs Role-Based Access
+## Comparison to Privilege Levels
 
 Feature | Privilege Levels | CLI Views (Parser Views)
 -- | -- | --
