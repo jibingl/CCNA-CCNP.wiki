@@ -8,11 +8,11 @@ PVLANs allow the isolation at Layer 2 of devices in the same IP subnet.
 
 ### PVLAN Ports
 There are three types of PVLAN ports:
- Ports | Name | Explanation |
--------|------|-------------|
-**P**  | Promiscuous | Communicates with all other PVLAN ports on the VLAN. | Usually connects to a router | 
-**I**  | Isolated | Only communicate with P ports. | Usually connects to hosts. |
-**C**  | Community | Communicate with each other and with the P ports. |
+Ports | Name | Explanation | Attach to | Configure on
+---|---|---|---|---
+**P**  | Promiscuous | Communicates with all other PVLAN ports on the VLAN. | Primary VLAN | Switchport to a router
+**I**  | Isolated | Only communicate with P ports. | Secondary VLAN | Switchport to a host
+**C**  | Community | Communicate with each other and with the P ports. | Secondary VLAN | Switchport to a host
 
 ### Rules and Limitations 
 [(Updated: September 12, 2024   Cisco Document ID:40781)](https://www.cisco.com/c/en/us/support/docs/lan-switching/private-vlans-pvlans-promiscuous-isolated-community/40781-194.html)
