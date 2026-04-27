@@ -14,16 +14,14 @@
                        | SNMP Manager |
                        `-----p162-----`
                                | 
-               (SNMP Messages) |
            .-------------------+-------------------. 
-           |                                        | 
+           |            (SNMP Messages)            | 
     .----p161----.                           .----p161----.
     | SNMP Agent |                           | SNMP Agent |
     +------------+                           +------------+
     |    MIB     |                           |    MIB     |
     `------------`                           `------------`
    Managed Device [SW1]                     Managed Device (R1)
-   
 ```
 > **MIB**: Management Information Base, contains the variables that are identified as **Object ID (OID)**.
 
