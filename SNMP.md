@@ -41,6 +41,6 @@ OID example `.1.3.6.1.2.1.1.5`:
   R1(config)#snmp-server community <string1> ro                        //No 'set' message. Defualt <string1> is 'public'
   R1(config)#snmp-server community <string2> rw                        //read and write. Defualt <string2> is 'private'
   R1(config)#snmp-server host <nms-ip-address> version 2c <string1>    //Specify NMS to only read (ro)
-  R1(config)#snmp-server enable traps snmap linkdown linkup            //Send traps if links are up or down
-  R1(config)#snmp-server enable traps config                           //Send traps if configuration changed
+  R1(config)#snmp-server enable traps snmap linkdown linkup            //Send unsolicited messages (traps) if links are up or down
+  R1(config)#snmp-server enable traps config                           //Send unsolicited messages (traps) if configuration changed
 ```
