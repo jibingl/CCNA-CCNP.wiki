@@ -13,7 +13,7 @@ root parser view
 R1# show parser view
 Current view is 'root'                                                          //Default view
 
-R1(config)# aaa new-model
+R1(config)# aaa new-model                                                       //Required
 R1(config)# parser view <VIEW_NAME> [inclusive | superview]                     //Superview groups of several defined views
 R1(config-view)# secret <PASS>                                                  //Set a password for the current view
 R1(config-view)# commands <CMDs> include|exclude|include-exclusive all|LINE     //Add or exclude commands; LINE means specific commands
