@@ -17,7 +17,9 @@ A typical flow monitoring setup (using NetFlow) consists of three main component
 2. It is best practice to use a NetFlow “source interface” that would never go down such as a loopback interface.
 
 ### Flexible NetFlow
-Define custom fields other than the 7 key fields.
+- Define custom fields other than the 7 key fields.
+- Uses multiple flow monitors on the same traffic.
+- Multiple flow policies separate data outputs.
 
 
 ## Network Monitoring
