@@ -23,7 +23,7 @@ Commands             | For C/S Security | Config on
 `ntp authentication` | Client side      | Client and server
 
 
-
+--------------------
 
 ## Configuration Example
 
@@ -37,7 +37,7 @@ Commands             | For C/S Security | Config on
 ![image](https://github.com/user-attachments/assets/6a0f656c-ae6a-4c03-abff-72c12dfe5329)
 
 ```shell
-ip name-server 172.31.11.254
+ip name-server 8.8.8.8
 clock timezone cst -5
 
 ntp server time.google.com                        //Set the primary NTP server (time source)
@@ -62,13 +62,13 @@ ntp access-group serve-only 12                    //ACLs restrict only certain c
 ![image](https://github.com/user-attachments/assets/d5e8d970-1a44-4456-b052-0cf66e45a494)
 
 ```shell
-ip name-server 172.31.11.254
+ip name-server 8.8.8.8
 clock timezone cst -5
 
-ntp authentication-key 10 sha2 Cisco123           //Set a key/password for NTP server's identity authentication
-ntp trusted-key 10                                //Enable the auth key
-ntp authenticate                                  //Enable NTP server's identity authentication
-ntp server 172.16.0.1 key 10                      //Require a key-auth against the NTP server
+ntp authentication-key 10 sha2 Cisco123           //Set a password used for NTP server's identity authentication; Multiple passwords can be set.
+ntp trusted-key 10                                //Enable/Use the auth key labelled as #10
+ntp authenticate                                  //Enable authentication to NTP servers
+ntp server 172.16.0.1 key 10                      //Require an auth-key from the NTP server (172.16.0.1)
 ```
 
 #### R2
@@ -76,7 +76,7 @@ ntp server 172.16.0.1 key 10                      //Require a key-auth against t
 ![image](https://github.com/user-attachments/assets/8fde37b9-9189-49b9-aec3-1ffbbffff8bc)
 
 ```shell
-ip name-server 172.31.11.254
+ip name-server 8.8.8.8
 clock timezone cst -5
 
 ntp server 172.16.0.1
@@ -87,7 +87,7 @@ ntp server 172.16.0.1
 ![image](https://github.com/user-attachments/assets/273dc2e1-db57-4f1d-8610-b76a1fcf57ae)
 
 ```shell
-ip name-server 172.31.11.254
+ip name-server 8.8.8.8
 clock timezone cst -5
 
 ntp server 172.16.0.1
