@@ -7,6 +7,17 @@ root parser view
    └─ other CLI views
 ```
 
+## Privilege Levels vs Role-Based Access
+
+Feature | Privilege Levels | CLI Views (Parser Views)
+-- | -- | --
+Structure | Hierarchical (0–15). | Modular/Non-hierarchical.
+Inheritance | Higher levels inherit all commands from lower levels. | No inheritance; users only see explicitly added commands.
+Granularity | Coarse; commands are assigned to a level. | Fine; can restrict access to specific sub-commands or interfaces.
+Configuration | Uses the privilege command. | Uses the parser view command.
+Admin Mode | Level 15 is the standard full-access mode. | Root View is required to create or modify other views.
+Use Case | Basic access control | Task- or role-based administration
+
 ## Configuration
 
 ```
