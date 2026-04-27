@@ -43,12 +43,26 @@ Manager Polls | Agent Responses
 | | `inform-request` ack required from Manager
 
 ## Configuration
+### v3
 ```
-  R1(config)#snmp-server contact admin@mydomain.com                    //Optional info
-  R1(config)#snmp-server location Winnipeg                             //Optional info
-  R1(config)#snmp-server community <string1> ro                        //No 'set' message. Default <string1> is 'public'
-  R1(config)#snmp-server community <string2> rw                        //read and write. Default <string2> is 'private'
-  R1(config)#snmp-server host <nms-ip-address> version 2c <string1>    //Specify NMS to only read (ro)
-  R1(config)#snmp-server enable traps snmap linkdown linkup            //Send unsolicited messages (traps) if links are up or down
-  R1(config)#snmp-server enable traps config                           //Send unsolicited messages (traps) if configuration changed
+                                                                                     //          MIB_Object
+                                                                                     //             |
+R1(config)# snmp-server view <VIEW_NAME> iso included                                //     .---> View
+                                                                                     // R/W |
+R1(config)# snmp-server group <GROUP> v3 priv read <VIEW_NAME> write <VIEW_NAME>     //     `---- Group <--.
+                                                                                     //                    | auth/priv
+R1(config)# snmp-server user <USER> <GROUP> v3 auth sha <PASS> priv aes 128 <PASS>   //           User ----`
+
+R1(config)# snmp-server host <NMS_IP> informs version 3 priv <USER>                  //(Optional) Configure traps/informs
+```
+
+### v2c
+```
+R1(config)# snmp-server contact admin@mydomain.com                    //Optional info
+R1(config)# snmp-server location Winnipeg                             //Optional info
+R1(config)# snmp-server community <STRING1> ro                        //No 'set' message. Default <string1> is 'public'
+R1(config)# snmp-server community <STRING2> rw                        //read and write. Default <string2> is 'private'
+R1(config)# snmp-server host <NMS_IP> version 2c <STRING1>            //Specify NMS to only read (ro)
+R1(config)# snmp-server enable traps snmap linkdown linkup            //Send unsolicited messages (traps) if links are up or down
+R1(config)# snmp-server enable traps config                           //Send unsolicited messages (traps) if configuration changed
 ```
