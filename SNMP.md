@@ -3,7 +3,7 @@
   ------- | -------
   SNMPv1  | community string password-authentication
   SNMPv2c | community string password-authentication
-  SNMPv3  | encryotion and authentication
+  SNMPv3  | encryption and authentication
 
 ## SNMP Framework and Components
 ```
