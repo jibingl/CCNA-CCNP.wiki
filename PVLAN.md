@@ -27,9 +27,8 @@ This section provides some rules and limitations for which you must watch when y
 
 
 ## Configuration Example
-[(Updated: September 12, 2024   Cisco Document ID:40781)](https://www.cisco.com/c/en/us/support/docs/lan-switching/private-vlans-pvlans-promiscuous-isolated-community/40781-194.html)
 
-<img width="1029" height="681" alt="image" src="https://github.com/user-attachments/assets/333b420c-be4f-4f1a-a15e-586c6a4b1e07" />
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/333b420c-be4f-4f1a-a15e-586c6a4b1e07" />
 
 ```
 hostname S1
