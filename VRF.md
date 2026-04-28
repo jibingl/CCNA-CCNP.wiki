@@ -9,7 +9,7 @@
 
 <img width="900" alt="vrf-lite" src="https://github.com/user-attachments/assets/688179f4-87c7-417e-b1f3-18e4e8fec112" />
 
-**vrf** separates customers Gym and School network traffic. Each customer has isolated routing even though they use the same IP addresses.
+**VRF** separates customers Gym and School network traffic. Each customer has isolated routing even though they use the same IP addresses.
 
 #### ISP-1
 ```
