@@ -20,7 +20,8 @@ Community | Secondary | Community | Communicate with each other and with promisc
 
 This section provides some rules and limitations for which you must watch when you implement PVLANs.
 - PVLANs cannot include VLANs 1 or 1002–1005.
-- You must set VLAN Trunk Protocol (VTP) mode to transparent.
+- You must set VTP (v1 and v2) mode to transparent or off.
+  > In VTP versions 1 and 2, PVLAN mappings (primary/secondary associations) are not supported in advertisements. If a switch is in server/client mode, it might try to overwrite these unique mappings with information from the VTP domain.
 - You can only specify one isolated VLAN per primary VLAN.
 - You can only designate a VLAN as a PVLAN if that VLAN has no current access port assignments. Remove any ports in that VLAN before you make the VLAN a PVLAN.
 - Do not configure PVLAN ports as EtherChannel.
