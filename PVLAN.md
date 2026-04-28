@@ -28,3 +28,52 @@ This section provides some rules and limitations for which you must watch when y
 
 ## Configuration Example
 [(Updated: September 12, 2024   Cisco Document ID:40781)](https://www.cisco.com/c/en/us/support/docs/lan-switching/private-vlans-pvlans-promiscuous-isolated-community/40781-194.html)
+
+<img width="1029" height="681" alt="image" src="https://github.com/user-attachments/assets/333b420c-be4f-4f1a-a15e-586c6a4b1e07" />
+
+```
+hostname S1
+!
+ip domain name cisco.lab
+!
+vtp mode transparent
+!
+vlan 10
+ name Class10
+  private-vlan primary
+  private-vlan association 101,102
+!
+vlan 101
+ name Class10_1
+  private-vlan isolated
+!
+vlan 102
+ name Class10_2
+  private-vlan community
+!
+interface Ethernet0/0
+ description To_Router
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Ethernet0/1
+ description To_Server1
+ switchport private-vlan host-association 10 101
+ switchport mode private-vlan host
+!
+interface Ethernet0/2
+ description To_Server2
+ switchport private-vlan host-association 10 102
+ switchport mode private-vlan host
+!
+interface Ethernet0/3
+ description To_Server3
+ switchport private-vlan host-association 10 102
+ switchport mode private-vlan host
+!         
+interface Vlan10
+ description Management
+ ip address 10.0.10.1 255.255.255.0
+ private-vlan mapping 101,102
+
+```
