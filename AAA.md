@@ -4,8 +4,15 @@ Authentication | Check credentials
 Authorization | Check privileges
 Accounting | Logging
 
+## Protocols
 
-### Application of Radius servers
+Protocol | Ports | Use Case
+---|---|---
+**RADIUS** | UDP 1812/1813 | Encrypt passwords only | Network access control
+**TACACS+** | TCP 49 | Encrypt all packages | 
+
+## RADIUS
+### Application of RADIUS
 
 | Feature          | Windows (NPS)                  | Linux (FreeRADIUS)             |
 |------------------|--------------------------------|-------------------------------|
