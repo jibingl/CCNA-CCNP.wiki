@@ -1,4 +1,9 @@
-# Triple A
+| Triple A | Known as
+---|---
+Authentication | Check credentials
+Authorization | Check privileges
+Accounting | Logging
+
 
 ### Application of Radius servers
 
