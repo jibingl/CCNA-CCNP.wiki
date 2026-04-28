@@ -11,6 +11,8 @@ Accounting | Logging
 **RADIUS** | UDP 1812/1813 | Encrypt passwords only | Network access control
 **TACACS+** | TCP 49 | Encrypt all packages | 
 
+----------
+
 ## RADIUS
 ### Application of RADIUS
 
