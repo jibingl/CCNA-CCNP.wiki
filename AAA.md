@@ -6,7 +6,7 @@ Accounting | Logging
 
 ## Protocols
 
-Protocol | Ports | Use Case
+|  | Ports | Use Case
 ---|---|---
 **RADIUS** | UDP 1812/1813 | Encrypt passwords only | Network access control
 **TACACS+** | TCP 49 | Encrypt all packages | 
