@@ -52,7 +52,7 @@ vlan 102
 !
 interface Ethernet0/0
  description Up_stream
- switchport private-vlan mapping 10 101,102
+ switchport private-vlan mapping 10 101-102
  switchport mode private-vlan promiscuous
 !
 interface Ethernet0/1
