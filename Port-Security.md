@@ -1,5 +1,5 @@
 # Switch Port Security
-Only work for access port on layer 2 through managing MAC addresses that connect to a switch port.
+Managing MAC addresses on layer 2 access ports of a switch.
 
 ## Deafult Settings and Behavior
 Max MAC| Violation mode| Port-stat befor violation| Port-stat after violation| Port-recovery|
