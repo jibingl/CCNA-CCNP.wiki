@@ -51,9 +51,9 @@ vlan 102
   private-vlan community
 !
 interface Ethernet0/0
- description To_Router
- switchport trunk encapsulation dot1q
- switchport mode trunk
+ description Up_stream
+ switchport private-vlan mapping 10 101,102
+ switchport mode private-vlan promiscuous
 !
 interface Ethernet0/1
  description To_Server1
