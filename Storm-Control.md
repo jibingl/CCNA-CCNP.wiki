@@ -1,2 +1,4 @@
-# Storm Control
-Protect against DoS attacks and STP failures.
+- Secure layer 2 to protect from DoS attack and STP failure
+- Configure rising/falling thresholds (Byte/s or Percentage/s) on interfaces
+- Monitor unicast, multicast and/or broadcast
+- Shutdown interface and generate a SNMP trap
