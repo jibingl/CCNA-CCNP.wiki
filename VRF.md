@@ -77,3 +77,11 @@ router ospf 22 vrf SCHOOL
  network 10.1.1.0 0.0.0.255 area 1
  network 61.202.2.0 0.0.0.255 area 1
 ```
+`show ip ospf neighbor`  
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/3e3758b7-8578-49be-bd53-b42d910cf0e9" />
+
+`show ip route vrf GYM`  
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/1f2b04c5-1319-430b-b62f-f6f6db59745a" />
+
+`show ip route vrf SCHOOL`  
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/743dca86-c570-4fab-84e6-74cfaffb928a" />
