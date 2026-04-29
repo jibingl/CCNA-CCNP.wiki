@@ -1,3 +1,5 @@
+## Umbrella and Cloudlock
+
 **Cisco Umbrella** is a cloud-native **secure internet gateway (SIG)** that provides DNS-layer security, secure web gateways, and cloud-delivered firewalls to block external threats. 
 
 **Cisco Cloudlock** is a **cloud access security broker (CASB)** that uses APIs to monitor and secure user data, identities, and applications within sanctioned SaaS apps (e.g., Office 365, Google Workspace).
