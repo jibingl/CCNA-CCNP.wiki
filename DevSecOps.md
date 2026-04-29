@@ -1,6 +1,7 @@
 
 [DevSecOps - Addressing Security Challenges in a Fast Evolving Landscape White Paper](https://www.cisco.com/c/en/us/solutions/collateral/executive-perspectives/devsecops-addressing-security-challenges.html)
 
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/9abc5066-0571-42ee-839e-face71e542a8" />
 
 ## Software Security
 
