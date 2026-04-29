@@ -3,7 +3,7 @@
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/9abc5066-0571-42ee-839e-face71e542a8" />
 
-## Software Security
+## Security Testing
 
 - SAST - Static Application Security Testing
 - DAST - Dynamic Application Security Testing
