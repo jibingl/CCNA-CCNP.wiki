@@ -1,10 +1,10 @@
 ## Umbrella and Cloudlock
 
-**Cisco Umbrella** is a cloud-native **secure internet gateway (SIG)** that provides DNS-layer security, secure web gateways, and cloud-delivered firewalls to block external threats. 
+🍌 **Cisco Umbrella** is a cloud-native **secure internet gateway (SIG)** that provides DNS-layer security, secure web gateways, and cloud-delivered firewalls to block external threats. 
 
-**Cisco Cloudlock** is a **cloud access security broker (CASB)** that uses APIs to monitor and secure user data, identities, and applications within sanctioned SaaS apps (e.g., Office 365, Google Workspace).
+🍌 **Cisco Cloudlock** is a **cloud access security broker (CASB)** that uses APIs to monitor and secure user data, identities, and applications within sanctioned SaaS apps (e.g., Office 365, Google Workspace).
 
-### Key Differences at a Glance
+### Key Differences
 
 | | Cisco Umbrella | Cisco Cloudlock
 -- | -- | --
@@ -21,3 +21,18 @@
 --------------
 
 ## AppD, CWOM and Secure Workload
+
+🍌 **Cisco Application Dynamic**
+
+🍌 **Cisco Workload Optimization Manager**
+
+**Cisco Secure Workload**
+
+### Key Differences
+
+| | Cisco AppD | Cisco CWOM | Cisco Secure Workload
+-- | -- | -- | --
+**Primary Function** |  | 
+**Enforcement Point** |  | 
+**Main Use Case** |  | 
+**Visibility** |  | 
