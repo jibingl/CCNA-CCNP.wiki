@@ -28,6 +28,7 @@ Accounting | Logging
 
 -------------
 ## Configuration Example
+When you execute the global command `aaa new-model`, all authentication is now handled by AAA method rather than individual line commands.
 
 ```
 hostname R1
