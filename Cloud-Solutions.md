@@ -22,17 +22,20 @@
 
 ## AppD, CWOM and Secure Workload
 
-🍌 **Cisco Application Dynamic**
+These three Cisco solutions form a "Full-Stack Observability" ecosystem.
 
-🍌 **Cisco Workload Optimization Manager**
+🍌 **Cisco Application Dynamic** is to monitor how code executes and how users interact with the app within the application layer.
 
-**Cisco Secure Workload**
+🍌 **Cisco Workload Optimization Manager** is a "decision engine" for your infrastructure layer. Recently unified under the **Cisco Intersight Workload Optimizer** brand.
+
+🍌 **Cisco Secure Workload** formerly known as **Tetration** and is built for the security layer, specifically focusing on workloads in dynamic environments like Kubernetes and public clouds.
 
 ### Key Differences
 
-| | Cisco AppD | Cisco CWOM | Cisco Secure Workload
+| | Cisco AppD | CWOM | Secure Workload
 -- | -- | -- | --
-**Primary Function** |  | 
-**Enforcement Point** |  | 
-**Main Use Case** |  | 
-**Visibility** |  | 
+**Primary Function** | Application Performance Management (APM) | Application Resource Management (ARM) | Zero-Trust Microsegmentation & Security
+**Main Use Case** | Root-cause analysis; tracking user experience/business KPIs | Automating resource allocation to reduce costs and maintain SLAs | Reducing attack surfaces; preventing lateral threat movement
+**Visibility** | Code-level execution; business transactions; end-user journeys | Infrastructure supply chain (VMs, storage, cloud instances) | Network flows; workload dependencies; software vulnerabilities
+**Deployment** | Agent-based; SaaS or On-Premise | Agentless; integrated via APIs to hypervisors and cloud platforms | Agent-based or Agentless; SaaS or On-Premise appliance
+
