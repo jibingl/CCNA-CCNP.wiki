@@ -6,7 +6,7 @@
 
 ### Key Differences at a Glance
 
-Feature | Cisco Umbrella | Cisco Cloudlock
+| | Cisco Umbrella | Cisco Cloudlock
 -- | -- | --
 **Primary Function** | Secure Internet Gateway (SIG) | Cloud Access Security Broker (CASB)
 **Enforcement Point** | DNS-layer, Web Proxy, and Firewall | API-level integrations with SaaS apps
