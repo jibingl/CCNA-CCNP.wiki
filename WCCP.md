@@ -3,7 +3,7 @@
 The **Web Cache Communication Protocol (WCCP)** is a Cisco-developed content-routing technology that intercepts IP packets and redirects those packets to a destination other than that specified in the IP packet.
 
 - UDP port 2048
-- Redirecting or returning traffic via **GRE** (client to be multiple hops away from the router) or **L2 Forwarding** (the client and server on the same subnet)
+- Redirecting or returning traffic via **GRE** (client to be multiple hops away from server) or **L2 Forwarding** (client and server on the same subnet)
 
 
 | | Device | Function
