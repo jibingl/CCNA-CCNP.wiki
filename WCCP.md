@@ -1,6 +1,6 @@
 # Web Cache Communication Protocol
 
-Allow routing platforms to transparently redirect packages to other destinations
+The **Web Cache Communication Protocol (WCCP)** is a Cisco-developed content-routing technology that intercepts IP packets and redirects those packets to a destination other than that specified in the IP packet.
 
 
 
