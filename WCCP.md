@@ -16,8 +16,9 @@ The **Web Cache Communication Protocol (WCCP)** is a Cisco-developed content-rou
 
 ## Configuring WCCP on Routers
 
-| ACL | Function | What it controls | Example Devices/Apps
--- | -- | -- | --
-`group-list` | Clients Filter | Defines which Cache Engines (clients) are allowed to join the service group. | SWA with IP 10.0.0.10
-`redirect-list` | Traffic Selection | An ACL that identifies specific user traffic (e.g., HTTP/HTTPS) to be redirected. | HTTP (Port 80), HTTPS (Port 443)
+| | Type | Function | What it controls | Example Devices/Apps
+-- | -- | -- | -- | --
+`group-list` | ACL | Clients Filter | Defines which Cache Engines (clients) are allowed to join the service group. | SWA with IP 10.0.0.10
+`redirect-list` | ACL | Traffic Selection | An ACL that identifies specific user traffic (e.g., HTTP/HTTPS) to be redirected. | HTTP (Port 80), HTTPS (Port 443)
+`ip wccp web-cache`\|`<NUMBER>` | Identifier | Service Group Defination | `web-cache` is system pre-defined (service 0) whiled `<NUMBER>` is custom dynamic-defined (service 51-255).
 
