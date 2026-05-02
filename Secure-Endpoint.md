@@ -1,0 +1,1 @@
+[Cisco Secure Endpoint](https://www.cisco.com/site/us/en/products/security/endpoint-security/secure-endpoint/index.html) provides access to a demo platform.
