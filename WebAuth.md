@@ -1,4 +1,4 @@
-An alternative if 802.1x is not supported
+An alternative if 802.1x not supported
 
 Local WebAuth (LWA) | Centralized WebAuth (CWA)
 --|--
