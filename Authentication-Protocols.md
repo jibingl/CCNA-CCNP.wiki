@@ -41,6 +41,7 @@
   > Note: Since AS and supplicant exchange certificates and use them to authenticate each other, so no furter authentication happens in the TLS tunnel which is used to encrypt data transmission.
 
 ### ➡️ PEAP
+- Combination of outer and inner methods
 
 ```
     Supplicant                    Authenticator                   Authentication Server
@@ -53,6 +54,8 @@
   > Notes: _MS-CHAP_ is just one of the authentications that can be used in here. There are more out there.
 
 ### ➡️ EAP-FAST
+- Combination of outer and inner methods
+- Faster re-authentication and wireless roaming
 
 ```
     Supplicant                    Authenticator                   Authentication Server
