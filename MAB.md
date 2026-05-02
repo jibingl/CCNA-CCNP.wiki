@@ -1,0 +1,1 @@
+MAC Address Bypass is an alternative if 802.1x is impossible
