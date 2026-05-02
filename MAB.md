@@ -1,1 +1,2 @@
-MAC Address Bypass (MAB) is an alternative if 802.1x is impossible
+- MAC Address Bypass (MAB) is an alternative if 802.1x is impossible
+- Suitable for printers
