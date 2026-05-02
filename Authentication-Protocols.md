@@ -7,15 +7,14 @@
 
 ## 802.1x
 
-**802.1x** provides port-based network access control (NAC).
+**802.1x** provides port-based _network access control (NAC)_.
 ```
    .-------------.                               .--------.
-  | PC            |                             | (Router) |                     
-  | Network Device| --<---------------------->--| [Switch] |-------------------------- (RADIUS)
-  | Mobile Device |      Open Authentication    | <WLC/AP> |                    
+  | End-host      |                             | (Router) |                              .--------.
+  | Network Device| --------------------------- | [Switch] | --------------------------- | (RADIUS) |
+  | Mobile Device |           EAP package       | <WLC/AP> |       Radius package         `--------`
    `-------------`                               `--------`
-      Supplicant                                Authenticator                     Authentication Server
-                 <-------------------------- EAP Authentication --------------------->
+      Supplicant                                Authenticator                        Authentication Server
 ```
 
 ---------------
