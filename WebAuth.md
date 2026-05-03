@@ -8,7 +8,7 @@ Local WebAuth (LWA) | Centralized WebAuth (CWA)
 
 ### Captive Portal
 
-ISE Portal Type | Auth Process
+Portal Type (e.g., ISE) | Auth Process
 --|--
 Hotspot Guest Portal | No auth or require an access code
 Self-Registered Guest Portal | Allow guests register their own guest accounts or use social accounts
