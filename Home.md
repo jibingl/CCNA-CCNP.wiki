@@ -11,7 +11,7 @@ Router Boost Order:
                   ROM            ROM       flash              NVRAM                              RAM
 ```
 
-📎 Table-1 Name Abbrevations
+📎 Table-1 Network Protocols and Techs
 Abbr.| Names                         | Purposes                                   | Key-concepts                                |
 -----|-------------------------------|--------------------------------------------|---------------------------------------------|
 STP  | Spanning Tree Protocol        | Loop-free layer2 network                   | PortFast, BPDU guard/filter, Root/Loop guard|
