@@ -1,6 +1,6 @@
-Welcome to my CCNA-CCNP wiki!
+Welcome!
 
-📢 This is the study notes of my personal CCNA & CCNP learning. Many of contents retrieved from the YouTube channel [Jeremy's IT Lab](https://www.youtube.com/c/JeremysITLab).
+📢 Personal study notes of CCNA & CCNP. Contents come from the YouTube channel [Jeremy's IT Lab](https://www.youtube.com/c/JeremysITLab), Cisco official docs and AI.
 
 
 ## Common Knowledge
