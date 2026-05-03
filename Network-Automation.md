@@ -4,6 +4,7 @@ Tools used to automate network tasks:
  - Ansible
  - Puppet
  - Python scripts
+ - Terraform
 
 
 ### Network Automation Tools
