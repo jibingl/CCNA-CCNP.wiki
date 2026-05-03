@@ -1,0 +1,1 @@
+**Security Group Tags (SGTs)** are 16-bit identifiers, ranging from 1 to 65,535, used in **Cisco TrustSec** to segment networks based on user or device roles rather than IP addresses.
