@@ -5,7 +5,7 @@
 ASA Deployment Mode | ASA Interface Mode
 ---|---
 Routed | Routed
-Transport | Switched (BVI)
+Transparent | Switched (BVI)
 
 #### Routed Deployment
 ```
