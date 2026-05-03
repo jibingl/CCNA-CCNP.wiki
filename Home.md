@@ -22,7 +22,7 @@ NTP  | Network Time Protocol         | Syncronize time                          
 NDP  | Neighbor Discovering Protocol | Gather info required for IPv6 communication| 5 ICMPv6 packet types |
 UDLD | Unidirectional Link Detection | Help STP to prevent layer2 loops           | Unidirectional link |
 
-📎 Table-2 Well-know Multicast Addresses
+📎 Table-2 Well-Know Multicast Addresses
 Purpose                          |IPv4 Address|IPv6 Address|
 ---------------------------------|------------|------------|
 All nodes/hosts (like broadcast) | 224.0.0.1  | FF02::1    |
