@@ -1,0 +1,1 @@
+Cisco **Application Visibility and Control (AVC)** is an integrated network intelligence solution that uses deep packet inspection (**NBAR2**) and **Flexible NetFlow** to identify, monitor, and control over 1,400 applications.
