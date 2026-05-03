@@ -1,0 +1,1 @@
+**Cisco Cognitive Threat Analytics (CTA)** and **Encrypted Traffic Analytics (ETA)** are security solutions that leverage **machine learning** and network telemetry to detect threats, particularly within encrypted traffic, without requiring decryption.
