@@ -33,5 +33,5 @@ Inline Pair with Tap | Routed or Transparent | Partial LINA engine and full Snor
 Passive | Routed or Transparent | Partial LINA engine and full Snort-engine checks | No
 Passive (ERSPAN) | Routed | Partial LINA engine and full Snort-engine checks | No
 
-> LINA engine is a firewall engine
-> ERSPAN: Encapsulated Remote SPAN uses GRE to tunnel mirrored traffic across Layer 3 boundaries from remote switches.
+> **LINA engine** is a firewall engine  
+> **Encapsulated Remote SPAN (ERSPAN)** uses GRE to tunnel mirrored traffic across Layer 3 boundaries from remote switches.
