@@ -1,0 +1,2 @@
+- **Cisco Platform Exchange Grid (pxGrid)** is a secure, scalable **data-sharing** framework within Cisco Identity Services Engine (ISE) that enables real-time, bidirectional context exchange between IT systems. 
+- It allows Cisco and third-party security products—such as firewalls, SIEMs, and IPS—to share user, device, and network data to automate threat detection and response
