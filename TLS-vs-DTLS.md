@@ -1,4 +1,4 @@
-# TLS vs DTLS
+
 Both TLS (Transport Layer Security) and DTLS (Datagram Transport Layer Security) provide encryption and security for network communication, but they are designed for different transport protocols.
 
 | Feature        | **TLS (Transport Layer Security)** | **DTLS (Datagram Transport Layer Security)** |
