@@ -1,6 +1,6 @@
 # Cisco ASA and FTD
 
-## ASA
+## Adaptive Security Appliance (ASA)
 
 ASA Deployment Mode | ASA Interface Mode
 ---|---
@@ -22,13 +22,16 @@ Transport | Switched (BVI)
 
 ```
 
-## FTD
+## Firepower Threat Defense (FTD)
 
-FTD Interface Mode | FTD Deployment Mode
----|---
-Routed | Routed
-Switched (BVI) | Transport
-Inline Pair | Routed or Transport
-Inline Pair with Tap | Routed or Transport
-Passive | Routed or Transport
-Passive (ERSPAN) | Routed
+FTD Interface Mode | FTD Deployment Mode | Description | Traffic can be dropped
+---|---|---|---
+Routed | Routed | Full LINA engine and Snort-engine checks | Yes
+Switched (BVI) | Transparent | Full LINA engine and Snort-engine checks | Yes
+Inline Pair | Routed or Transparent | Partial LINA engine and full Snort-engine checks | Yes
+Inline Pair with Tap | Routed or Transparent | Partial LINA engine and full Snort-engine checks | No
+Passive | Routed or Transparent | Partial LINA engine and full Snort-engine checks | No
+Passive (ERSPAN) | Routed | Partial LINA engine and full Snort-engine checks | No
+
+> LINA engine is a firewall engine
+> ERSPAN: Encapsulated Remote SPAN uses GRE to tunnel mirrored traffic across Layer 3 boundaries from remote switches.
