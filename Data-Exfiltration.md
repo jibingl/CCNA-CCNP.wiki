@@ -1,6 +1,9 @@
+- Cisco **Stealthwatch** is a Network Detection and Response (NDR) solution designed for protecting data exfiltration.
 
 
-| Attack | Leverage | Cisco Solution
+### Protocols being used for data exfiltration attack
+
+| Protocol/Attack | How it works | Cisco Solution
 --|--|--
 DNS Tunneling | Hide data in DNS query or send non-DNS traffic over port 53 | Umbrella
 HTTP/HTTPS | HTTP POST to send files out | Stealthwatch
