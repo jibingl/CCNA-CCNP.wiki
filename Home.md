@@ -32,14 +32,8 @@ All OSPF DR/BDRs                 | 224.0.0.6  | FF02::6    |
 All RIP routers                  | 224.0.0.9  | FF02::9    |
 All EIGRP routers                | 224.0.0.10 | FF02::A    |
 
-📎 Table-3 Network Automation Tools
-Name   | Client-SRV            | Op-Model  |Protocol| Port | By-Lang| Use-Lang       | Key Components                                       |
--------|-----------------------|-----------|--------|------|--------|----------------|------------------------------------------------------|
-Ansible| agentless             | push model| SSH    | 22   | Python | YAML           | Control Node: Inventory, Template, Variable, Playbook|
-Puppet | agent-based; agentless| pull model| HTTP(s)| 8140 | Ruby   |Declarative lang|Puppet Master: Manifest , Templates                   |
-Chef   | agent-based           | pull model| HTTP(s)| 10002| Ruby   |                | Resources, Recipes, Cookbooks, Run-list              |
 
-📎 Table-4 Special MAC Addresses
+📎 Table-3 Special MAC Addresses
 MAC Address       | Destination for Protocols |
 ------------------|---------------------------|
 01:00:0c:cc:cc:cc | CDP, VTP, DTP, PAgP, UDLD |
