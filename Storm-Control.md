@@ -1,4 +1,10 @@
 - Secure layer 2 to protect from DoS attack and STP failure
-- Configure rising/falling thresholds (Byte/s or Percentage/s) on interfaces
 - Monitor unicast, multicast and/or broadcast
-- Shutdown interface and generate a SNMP trap
+- Configure rising/falling thresholds (Percentage/s, Byte/s or Packet/s) on interfaces
+- Shutdown interface and/or generate a SNMP trap
+
+#### Commands
+```
+storm-control {broadcast | multicast | unicast} {level <0.00 - 100.00> | pps <pps-value> | bps <bps-value>}
+```
+> Level means a percentage %
