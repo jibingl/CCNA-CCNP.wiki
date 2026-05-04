@@ -1,9 +1,14 @@
+|  | Port | Encryption | Use Case
+---|---|---|---
+**RADIUS** | UDP 1812/1813 | Encrypt passwords only | Network access control
+
+## Extensions
 
 | Extension | Port | Introduction
 ---|---|---
 **Change of Authorization (CoA)** | UDP 1700 | Allow dynamically modify an active user or device's session permissions (e.g., VLAN, bandwidth, access level) in real-time without requiring re-authentication.
 
-### Application of RADIUS
+## Application of RADIUS
 
 | Feature          | Windows (NPS)                  | Linux (FreeRADIUS)             |
 |------------------|--------------------------------|-------------------------------|
