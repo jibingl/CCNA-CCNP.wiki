@@ -1,7 +1,7 @@
 Cisco Identity Services Engine (ISE)
 
 
-Feature | Profiling (Context) | Posture Assessment (Compliance)
+Feature | Profiling | Posture Assessment
 -- | -- | --
 Primary Goal | Identify and classify the device type (e.g., medical device, printer, PC). | Evaluate the health and security status of a device.
 Mechanism | Collects attributes via probes (DHCP, SNMP, RADIUS, HTTP). | Checks for specific conditions (AV updates, OS patches, firewall status).
