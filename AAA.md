@@ -6,30 +6,12 @@ Accounting | Logging
 
 ## Protocols
 
-|  | Ports | Use Case
----|---|---
+|  | Ports | Encryption | Use Case
+---|---|---|---
 **RADIUS** | UDP 1812/1813 | Encrypt passwords only | Network access control
-**TACACS+** | TCP 49 | Encrypt all packages | 
+**TACACS+** | TCP 49 | Encrypt all packages | Cisco devices access control
 
 ----------
-
-## RADIUS
-
-| Extension | Port | Introduction
----|---|---
-**Change of Authorization (CoA)** | UDP 1700 | Allow dynamically modify an active user or device's session permissions (e.g., VLAN, bandwidth, access level) in real-time without requiring re-authentication.
-
-### Application of RADIUS
-
-| Feature          | Windows (NPS)                  | Linux (FreeRADIUS)             |
-|------------------|--------------------------------|-------------------------------|
-| Platform         | Windows Server only            | Most Linux distributions       |
-| GUI              | Yes                            | No (CLI + config files)        |
-| AD Integration   | Native                         | Possible (requires setup)      |
-| Customizability  | Limited                        | Very high                     |
-| Resource Usage   | Moderate to high               | Lightweight                    |
-| Licensing        | Requires Windows Server license | Free (open-source)             |
-| Use Case Fit     | Enterprise with AD             | ISP, universities, cloud, etc. |
 
 ## Configuration Example
 When you execute the global command `aaa new-model`, all authentication is now handled by AAA method rather than individual line commands.
