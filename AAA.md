@@ -14,6 +14,11 @@ Accounting | Logging
 ----------
 
 ## RADIUS
+
+| Extension | Introduction
+---|---
+**Change of Authorization (CoA)** | Allow dynamically modify an active user or device's session permissions (e.g., VLAN, bandwidth, access level) in real-time without requiring re-authentication.
+
 ### Application of RADIUS
 
 | Feature          | Windows (NPS)                  | Linux (FreeRADIUS)             |
@@ -26,7 +31,6 @@ Accounting | Logging
 | Licensing        | Requires Windows Server license | Free (open-source)             |
 | Use Case Fit     | Enterprise with AD             | ISP, universities, cloud, etc. |
 
--------------
 ## Configuration Example
 When you execute the global command `aaa new-model`, all authentication is now handled by AAA method rather than individual line commands.
 
