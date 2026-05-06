@@ -1,0 +1,1 @@
+**OAuth 2.0** protocol allows third-party applications to access user data or perform actions on their behalf without sharing passwords. Common in "_Sign in with..._" scenarios, these apps request specific permissions (scopes) and use tokens for access. 
