@@ -1,4 +1,17 @@
-# Cisco NetFlow 9.0
+## NetFlow Version Compatibility Matrix
+
+Version | Description/Key Features | IPv4 | IPv6 | MPLS | Template-Based | Status
+-- | -- | -- | -- | -- | -- | --
+v1 | Original implementation | Yes | No | No | No | Obsolete
+v5 | Fixed-format, industry standard | Yes | No | No | No | Legacy (Used)
+v7 | Catalyst switch focus, similar to v5 | Yes | No | No | No | Obsolete
+v8 | Router-based aggregation | Yes | No | No | No | Obsolete
+v9 | Flexible NetFlow (FNF), template-based | Yes | Yes | Yes | Yes | Current
+v10 | IPFIX (IETF Standard) | Yes | Yes | Yes | Yes | Current
+
+-------------
+
+## Cisco NetFlow 9.0
 
 A typical flow monitoring setup (using NetFlow) consists of three main components:
 - Flow exporter: aggregates packets into flows and exports flow records towards one or more flow collectors.
