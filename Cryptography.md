@@ -4,7 +4,7 @@
 
 <table>
   <tr>
-    <th> \ </th>
+    <th>  </th>
     <th>DES</th>
     <th>3DES</th>
     <th>AES</th>
