@@ -1,0 +1,2 @@
+- Zero Trust Network Access (ZTNA)
+- Never Trust, Always Verify
