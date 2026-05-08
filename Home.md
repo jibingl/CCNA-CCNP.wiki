@@ -14,11 +14,11 @@ Router Boost Order:
 📎 Table-1 Network Protocols and Techs
 Abbr.| Names                         | Purposes                                   | Key-concepts                                |
 -----|-------------------------------|--------------------------------------------|---------------------------------------------|
-STP  | Spanning Tree Protocol        | Loop-free layer2 network                   | PortFast, BPDU guard/filter, Root/Loop guard|
-DTP  | Dynamic Trunking Protocol     | Automatically configure switchport states  | Trunk/Access ports, native vlan |
-VTP  | VLAN Trunking Protocol        | Centralized VLANs management               | v2 vs v3            |
-CDP  | CIsco Discovery Protocol      | Exchange device info                       | Layer 2               |
-NTP  | Network Time Protocol         | Syncronize time                            | Defualt stratum 8     |
+STP  | Spanning Tree Protocol        | Prevent loops on layer2                    | PortFast, BPDU guard/filter, Root/Loop guard|
+DTP  | Dynamic Trunking Protocol     | Auto-configure switchport modess           | Trunk/Access ports, native vlan |
+VTP  | VLAN Trunking Protocol        | Propagate VLANs across switches            | v2 vs v3            |
+CDP  | Cisco Discovery Protocol      | Exchange neighbor devices info             | Layer 2               |
+NTP  | Network Time Protocol         | Synchronize time                           | Default stratum 8     |
 NDP  | Neighbor Discovering Protocol | Gather info required for IPv6 communication| 5 ICMPv6 packet types |
 UDLD | Unidirectional Link Detection | Help STP to prevent layer2 loops           | Unidirectional link |
 
