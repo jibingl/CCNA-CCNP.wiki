@@ -15,7 +15,7 @@ Router Boost Order:
 Abbr.| Names                         | Purposes                                   | Key-concepts                                |
 -----|-------------------------------|--------------------------------------------|---------------------------------------------|
 STP  | Spanning Tree Protocol        | Prevent loops on layer2                    | PortFast, BPDU guard/filter, Root/Loop guard|
-DTP  | Dynamic Trunking Protocol     | Auto-configure switchport modess           | Trunk/Access ports, native vlan |
+DTP  | Dynamic Trunking Protocol     | Auto-configure switchport modess           | Trunk/Access ports; native VLAN |
 VTP  | VLAN Trunking Protocol        | Propagate VLANs across switches            | v2 vs v3            |
 CDP  | Cisco Discovery Protocol      | Exchange neighbor devices info             | Layer 2               |
 NTP  | Network Time Protocol         | Synchronize time                           | Default stratum 8     |
