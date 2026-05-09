@@ -1,5 +1,7 @@
 **Switched Port Analyzer (SPAN)**, or port mirroring, is a feature on managed network switches that copies traffic from specific source ports or VLANs and sends it to a destination port for monitoring, troubleshooting, or security analysis.
 
+<img width="900" alt="diagram_depicting_span" src="https://github.com/user-attachments/assets/c34653d2-ed9a-452a-909e-dcf9aad27b2a" />
+
 
 Terminology | Description
 ---|---
