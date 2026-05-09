@@ -1,4 +1,11 @@
-## NetFlow Version Compatibility Matrix
+### A flow monitoring setup
+| | Component | Purpose
+---|---|---
+1 | **Flow exporter** | Aggregates packets into flows and exports **flow records** towards one or more flow collectors.
+2 | **Flow collector** | Responsible for reception, storage and pre-processing of flow data received from a flow exporter.
+3 | **Analysis application** | Analyzes received flow data in the context of intrusion detection or traffic profiling, for example.
+
+### NetFlow Version Compatibility Matrix
 
 Version | Description/Key Features | IPv4 | IPv6 | MPLS | Template-Based | Status
 -- | -- | -- | -- | -- | -- | --
@@ -13,26 +20,26 @@ v10 | IPFIX (IETF Standard) | Yes | Yes | Yes | Yes | Current
 
 ## Cisco NetFlow 9.0
 
-A typical flow monitoring setup (using NetFlow) consists of three main components:
-- Flow exporter: aggregates packets into flows and exports flow records towards one or more flow collectors.
-- Flow collector: responsible for reception, storage and pre-processing of flow data received from a flow exporter.
-- Analysis application: analyzes received flow data in the context of intrusion detection or traffic profiling, for example.
-
-### Best Practice / Highlights
-1. NetFlow is based on 7 key fields: (If one field is different, a new flow is created in the flow cache.)
+### 7 Pre-defined Key Fields of NetFlow
+(If one field is different, a new flow is created in the flow cache.)
    - Source IP address
    - Destination IP address
    - Source port number
    - Destination port number
    - Layer 3 protocol type (ex. TCP, UDP)
-   - ToS (type of service) byte
-   - Input logical interface
-2. It is best practice to use a NetFlow “source interface” that would never go down such as a loopback interface.
+   - Type of service (ToS)
+   - Input/ingress interface
 
 ### Flexible NetFlow
 - Define custom fields other than the 7 key fields.
 - Uses multiple flow monitors on the same traffic.
 - Multiple flow policies separate data outputs.
+
+### NSEL
+**NetFlow Secure Event Logging (NSEL)** is a stateful, event-based tracking method used to monitor network traffic.
+- Stateful Tracking: NSEL tracks the entire lifecycle of a flow, from creation to teardown.
+- Event Driven: It logs critical events - flow-create, flow-teardown, and flow-denied.
+- Bidirectional Flows: Treats bidirectional traffic as a single flow.
 
 
 ## Network Monitoring
