@@ -1,4 +1,4 @@
-### A flow monitoring setup
+### A Flow Monitoring Setup
 | | Component | Purpose
 ---|---|---
 1 | **Flow exporter** | Aggregates packets into flows and exports **flow records** towards one or more flow collectors.
