@@ -43,7 +43,7 @@ Packet Header Format
 ```
 Packet FlowSet Format
 ```
-       Template & Data FlowSet                                    Example FlowSet
+        Template & Data FlowSet                                       Example FlowSet
 
     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5                            0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+     start_of_template    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
@@ -85,8 +85,6 @@ Packet FlowSet Format
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+                          +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 
-
-
 ### 7 Pre-defined Key Fields of NetFlow
 (If one field is different, a new flow is created in the flow cache.)
    - Source IP address
@@ -95,7 +93,7 @@ Packet FlowSet Format
    - Destination port number
    - Layer 3 protocol type (ex. TCP, UDP)
    - Type of service (ToS)
-   - Input/ingress interface
+   - Input/Ingress interface
 
 ### Flexible NetFlow
 - Define custom fields other than the 7 key fields.
