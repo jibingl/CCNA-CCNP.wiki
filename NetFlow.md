@@ -20,6 +20,30 @@ v10 | IPFIX (IETF Standard) | Yes | Yes | Yes | Yes | Current
 
 ## Cisco NetFlow 9.0
 
+NetFlow Version 9 Export Packet
+```
++---------------+------------------+--------------+--------+------------------+--------------+
+| Packet Header | Template FlowSet | Data FlowSet | ...... | Template FlowSet | Data FlowSet |
++---------------+------------------+--------------+--------+------------------+--------------+
+```
+Packet Header Format
+```
+
+
+Version | Count
+System Uptime
+UNIX Seconds
+Package Sequence
+Source ID
+
+```
+Template FlowSet Format
+```
+
+```
+
+
+
 ### 7 Pre-defined Key Fields of NetFlow
 (If one field is different, a new flow is created in the flow cache.)
    - Source IP address
