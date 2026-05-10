@@ -10,17 +10,16 @@ Transparent | Switched (BVI) | Single- or Multiple-context
 
 ### Routed Deployment
 ```
-                                 .------- Inside
-                61.202.20.2     /      192.168.0.0/24
- Internet -------Outside-- ( ASA ) 
-                                \      10.10.0.0/24
-                                 `------- DMZ
+                   61.202.20.2       .------- inside   192.168.0.0/24
+ INTERNET ----------outside---- ( ASA ) 
+                                     `------- dmz_zone 10.10.0.0/24
 ```
 ### Transport Deployment
+Functioning like a _**switch**_
 ```
-                61.202.20.2                    192.168.0.0/24
- Internet --------Outside-- ( Router ) ---Inside--- ( ASA ) --- Hosts
-
+                   61.202.20.2             192.168.0.0/24    .------ HOSTS .11
+ INTERNET ----------outside--- ( ROUTER ) ---inside---- ( ASA )
+                                                             `------ HOSTS .12
 ```
 
 --------------------
@@ -37,6 +36,13 @@ Passive | Routed or Transparent | Partial LINA engine and full Snort engine chec
 Passive (ERSPAN) | Routed | Partial LINA engine and full Snort engine checks | No
 
 > **Encapsulated Remote SPAN (ERSPAN)** uses GRE to tunnel mirrored traffic across Layer 3 boundaries from remote switches.
+
+### Inline Pair Mode
+Functioning like a _**wire**_
+```
+                   61.202.20.2             192.168.0.0/24
+ INTERNET ----------outside--- ( ROUTER ) ---inside---- ( FTD/IPS ) ----inside
+``` 
 
 -------------------
 
