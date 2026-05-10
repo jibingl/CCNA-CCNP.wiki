@@ -1,11 +1,12 @@
 # Adaptive Security Appliance (ASA)
 
-ASA supports a **multiple context mode** which allows a single physical Cisco ASA to be partitioned into multiple virtual devices, known as security contexts.
 
-ASA Deployment Mode | ASA Interface Mode | Security Modes Supported
+ASA Deployment Mode | ASA Interface Mode | Security Context Modes
 ---|---|---
-Routed | Routed | Single- and Multiple-context
-Transparent | Switched (BVI) | Single- and Multiple-context
+Routed | Routed | Single- or Multiple-context
+Transparent | Switched (BVI) | Single- or Multiple-context
+
+> ASA supports a **multiple-context mode** which allows a single physical ASA to be partitioned into multiple virtual devices.
 
 ### Routed Deployment
 ```
