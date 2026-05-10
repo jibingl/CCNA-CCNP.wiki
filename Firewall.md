@@ -23,6 +23,8 @@ Transparent | Switched (BVI) | Single- or Multiple-context
 
 ```
 
+--------------------
+
 # Firepower Threat Defense (FTD)
 
 FTD Interface Mode | FTD Deployment Mode | Description | Traffic can be dropped
