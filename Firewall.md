@@ -38,3 +38,7 @@ Passive (ERSPAN) | Routed | Partial LINA engine and full Snort-engine checks | N
 
 > **LINA engine** is a firewall engine.  
 > **Encapsulated Remote SPAN (ERSPAN)** uses GRE to tunnel mirrored traffic across Layer 3 boundaries from remote switches.
+
+-------------------
+
+# Configuration and Deployment
