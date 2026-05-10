@@ -1,13 +1,13 @@
-# Cisco ASA and FTD
+# Adaptive Security Appliance (ASA)
 
-## Adaptive Security Appliance (ASA)
+ASA supports a **multiple context mode** which allows a single physical Cisco ASA to be partitioned into multiple virtual devices, known as security contexts.
 
-ASA Deployment Mode | ASA Interface Mode
----|---
-Routed | Routed
-Transparent | Switched (BVI)
+ASA Deployment Mode | ASA Interface Mode | Security Modes Supported
+---|---|---
+Routed | Routed | Single- and Multiple-context
+Transparent | Switched (BVI) | Single- and Multiple-context
 
-#### Routed Deployment
+### Routed Deployment
 ```
                                  .------- Inside
                 61.202.20.2     /      192.168.0.0/24
@@ -15,14 +15,14 @@ Transparent | Switched (BVI)
                                 \      10.10.0.0/24
                                  `------- DMZ
 ```
-#### Transport Deployment
+### Transport Deployment
 ```
                 61.202.20.2                    192.168.0.0/24
  Internet --------Outside-- ( Router ) ---Inside--- ( ASA ) --- Hosts
 
 ```
 
-## Firepower Threat Defense (FTD)
+# Firepower Threat Defense (FTD)
 
 FTD Interface Mode | FTD Deployment Mode | Description | Traffic can be dropped
 ---|---|---|---
