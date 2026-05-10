@@ -29,14 +29,13 @@ Transparent | Switched (BVI) | Single- or Multiple-context
 
 FTD Interface Mode | FTD Deployment Mode | Description | Traffic can be dropped
 ---|---|---|---
-Routed | Routed | Full LINA engine and Snort-engine checks | Yes
-Switched (BVI) | Transparent | Full LINA engine and Snort-engine checks | Yes
-Inline Pair | Routed or Transparent | Partial LINA engine and full Snort-engine checks | Yes
-Inline Pair with Tap | Routed or Transparent | Partial LINA engine and full Snort-engine checks | No
-Passive | Routed or Transparent | Partial LINA engine and full Snort-engine checks | No
-Passive (ERSPAN) | Routed | Partial LINA engine and full Snort-engine checks | No
+Routed | Routed | Full LINA engine (firewall) and Snort engine (IPS) checks | Yes
+Switched (BVI) | Transparent | Full LINA engine and Snort engine checks | Yes
+Inline Pair | Routed or Transparent | Partial LINA engine and full Snort engine checks | Yes
+Inline Pair with Tap | Routed or Transparent | Partial LINA engine and full Snort engine checks | No
+Passive | Routed or Transparent | Partial LINA engine and full Snort engine checks | No
+Passive (ERSPAN) | Routed | Partial LINA engine and full Snort engine checks | No
 
-> **LINA engine** is a firewall engine.  
 > **Encapsulated Remote SPAN (ERSPAN)** uses GRE to tunnel mirrored traffic across Layer 3 boundaries from remote switches.
 
 -------------------
