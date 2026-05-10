@@ -102,6 +102,7 @@ Packet FlowSet Format
 
 ### NSEL
 **NetFlow Secure Event Logging (NSEL)** is a stateful, event-based tracking method used to monitor network traffic.
-- Stateful Tracking: NSEL tracks the entire lifecycle of a flow, from creation to teardown.
-- Event Driven: It logs critical events - flow-create, flow-teardown, and flow-denied.
-- Bidirectional Flows: Treats bidirectional traffic as a single flow.
+- **Stateful Tracking**: NSEL tracks the entire lifecycle of a flow, from creation to teardown.
+- **Event Driven**: It logs critical events - flow-create, flow-teardown, flow-denied, and flow-update.
+- Treats bidirectional traffic as a single flow.
+- **Delays the export of flow-create events** to reduce unnecessary log entries by preventing the export of data for very short-lived flows.
