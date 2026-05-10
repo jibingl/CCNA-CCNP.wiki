@@ -37,7 +37,7 @@ Passive (ERSPAN) | Routed | Partial LINA engine and full Snort engine | No
 
 > **Encapsulated Remote SPAN (ERSPAN)** uses GRE to tunnel mirrored traffic across Layer 3 boundaries from remote switches.
 
-### Inline Pair (Transparent Mode)
+### Inline Pair Mode (Transparent)
 - Functioning like a _**wire**_
 - With TAP, a copy of traffic will be inspected and it's impossible to drop traffic
 ```
@@ -45,7 +45,7 @@ Passive (ERSPAN) | Routed | Partial LINA engine and full Snort engine | No
  INTERNET ----------outside--- ( ROUTER ) ---inside---- ( FTD/IPS ) ----inside
 ``` 
 
-### Passive
+### Passive Mode
 - Inspecting a copy of traffic
 ```
                    61.202.20.2             192.168.0.0/24
