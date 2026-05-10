@@ -100,8 +100,7 @@ Packet FlowSet Format
 - Uses multiple flow monitors on the same traffic.
 - Multiple flow policies separate data outputs.
 
-### NSEL
-**NetFlow Secure Event Logging (NSEL)** is a stateful, event-based tracking method used to monitor network traffic.
+### NetFlow Secure Event Logging (NSEL)
 - **Stateful Tracking**: NSEL tracks the entire lifecycle of a flow, from creation to teardown.
 - **Event Driven**: It logs critical events - flow-create, flow-teardown, flow-denied, and flow-update.
 - Treats bidirectional traffic as a single flow.
