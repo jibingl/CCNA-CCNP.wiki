@@ -46,7 +46,7 @@ Passive (ERSPAN) | Routed | Partial LINA engine and full Snort engine | No
 ``` 
 
 ### Passive
-- Inspect a copy of traffic
+- Inspecting a copy of traffic
 ```
                    61.202.20.2             192.168.0.0/24
  INTERNET ----------outside--- ( ROUTER ) ---inside---- [ SWITCH ] ----inside
