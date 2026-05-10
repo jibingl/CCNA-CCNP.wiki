@@ -15,7 +15,7 @@ Transparent | Switched (BVI) | Single- or Multiple-context
                                      `------- dmz_zone 10.10.0.0/24
 ```
 ### Transport Deployment
-Functioning like a _**switch**_
+- Functioning like a _**switch**_
 ```
                    61.202.20.2             192.168.0.0/24    .------ HOSTS .11
  INTERNET ----------outside--- ( ROUTER ) ---inside---- ( ASA )
@@ -38,19 +38,20 @@ Passive (ERSPAN) | Routed | Partial LINA engine and full Snort engine | No
 > **Encapsulated Remote SPAN (ERSPAN)** uses GRE to tunnel mirrored traffic across Layer 3 boundaries from remote switches.
 
 ### Inline Pair (Transparent Mode)
-Functioning like a _**wire**_
+- Functioning like a _**wire**_
+- With TAP, a copy of traffic will be inspected and it's impossible to drop traffic
 ```
                    61.202.20.2             192.168.0.0/24
  INTERNET ----------outside--- ( ROUTER ) ---inside---- ( FTD/IPS ) ----inside
 ``` 
 
-### Inline Pair with TAP
-Impossible to drop traffic
+### Passive
+- Inspect a copy of traffic
 ```
                    61.202.20.2             192.168.0.0/24
- INTERNET ----------outside--- ( ROUTER ) ---inside---- (TAP) ----
-                                                          |
-                                                      (FTD/IPS)
+ INTERNET ----------outside--- ( ROUTER ) ---inside---- [ SWITCH ] ----inside
+                                                             \SPAN
+                                                              `------ (FTD/IPS)
 ```
 
 -------------------
