@@ -28,16 +28,16 @@ Functioning like a _**switch**_
 
 FTD Interface Mode | FTD Deployment Mode | Description | Traffic can be dropped
 ---|---|---|---
-Routed | Routed | Full LINA engine (firewall) and Snort engine (IPS) checks | Yes
-Switched (BVI) | Transparent | Full LINA engine and Snort engine checks | Yes
-Inline Pair | Routed or Transparent | Partial LINA engine and full Snort engine checks | Yes
-Inline Pair with Tap | Routed or Transparent | Partial LINA engine and full Snort engine checks | No
-Passive | Routed or Transparent | Partial LINA engine and full Snort engine checks | No
-Passive (ERSPAN) | Routed | Partial LINA engine and full Snort engine checks | No
+Routed | Routed | Full LINA engine (firewall) and Snort engine (IPS) | Yes
+Switched (BVI) | Transparent | Full LINA engine and Snort engine | Yes
+Inline Pair | Routed or Transparent | Partial LINA engine and full Snort engine | Yes
+Inline Pair with Tap | Routed or Transparent | Partial LINA engine and full Snort engine | No
+Passive | Routed or Transparent | Partial LINA engine and full Snort engine | No
+Passive (ERSPAN) | Routed | Partial LINA engine and full Snort engine | No
 
 > **Encapsulated Remote SPAN (ERSPAN)** uses GRE to tunnel mirrored traffic across Layer 3 boundaries from remote switches.
 
-### Inline Pair Mode
+### Inline Pair with Transparent Mode
 Functioning like a _**wire**_
 ```
                    61.202.20.2             192.168.0.0/24
