@@ -6,7 +6,7 @@ ASA Deployment Mode | ASA Interface Mode | Security Context Modes
 Routed | Routed | Single- or Multiple-context
 Transparent | Switched (BVI) | Single- or Multiple-context
 
-> ASA supports a **multiple-context mode** which allows a single physical ASA to be partitioned into multiple virtual devices.
+> A **multiple-context mode** allows a single physical ASA to be partitioned into multiple isolated virtual devices.
 
 ### Routed Deployment
 ```
