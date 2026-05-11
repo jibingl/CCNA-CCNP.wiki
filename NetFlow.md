@@ -1,12 +1,3 @@
-### A Flow Monitoring Setup
-| | Component | Purpose
----|---|---
-1 | **Flow exporter** | Aggregates packets into flows and exports **flow records** towards one or more flow collectors.
-2 | **Flow collector** | Responsible for reception, storage and pre-processing of flow data received from a flow exporter.
-3 | **Analysis application** | Analyzes received flow data in the context of intrusion detection or traffic profiling, for example.
-
-### NetFlow Version Compatibility Matrix
-
 Version | Description/Key Features | IPv4 | IPv6 | MPLS | Template-Based | Status
 -- | -- | -- | -- | -- | -- | --
 v1 | Original implementation | Yes | No | No | No | Obsolete
@@ -15,6 +6,18 @@ v7 | Catalyst switch focus, similar to v5 | Yes | No | No | No | Obsolete
 v8 | Router-based aggregation | Yes | No | No | No | Obsolete
 v9 | Flexible NetFlow (FNF), template-based | Yes | Yes | Yes | Yes | Current
 v10 | IPFIX (IETF Standard) | Yes | Yes | Yes | Yes | Current
+
+### Components of A NetFlow Monitoring Setup
+```
+                       NetFlow_Enabled
+HOST_A ------------------ ( ROUTER ) --------------------------- HOST_B
+                             | Flow Exporter
+                             |
+                              `--> Flow Collector <--- Flow Analyzer
+```
+- **Flow Exporter**: Aggregates packets into flow records and exports towards one or more flow collectors.
+- **Flow Collector**: Responsible for reception, storage and pre-processing.
+- **Flow Analyzer**: Analyzes received flow data in the context of intrusion detection or traffic profiling, for example.
 
 -------------
 
