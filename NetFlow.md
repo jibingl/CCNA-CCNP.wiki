@@ -112,7 +112,7 @@ Packet FlowSet Format
 ### Configuration Example
 Cisco c8000v
 ```
-flow record lab-ipv4                                     //Create a Flow Record with custom fields
+flow record lab-ipv4                                     //(Optional) Create a Flow Record with custom fields
  match ipv4 source address                               //Custom field - source ipv4 address
  match ipv4 destination address                          //Custom field - destination ipv4 address
  match ipv4 protocol
