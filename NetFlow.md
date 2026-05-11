@@ -21,7 +21,7 @@ HOST_A ------------------ ( ROUTER ) --------------------------- HOST_B
 
 -------------
 
-## Cisco NetFlow 9.0
+## Cisco NetFlow v9.0
 
 NetFlow Version 9 Export Packet
 ```
