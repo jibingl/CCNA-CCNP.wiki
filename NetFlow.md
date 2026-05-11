@@ -108,3 +108,34 @@ Packet FlowSet Format
 - **Event Driven**: It logs critical events - flow-create, flow-teardown, flow-denied, and flow-update.
 - Treats bidirectional traffic as a single flow.
 - **Delays the export of flow-create events** to reduce unnecessary log entries by preventing the export of data for very short-lived flows.
+
+### Configuration Example
+Cisco c8000v
+```
+flow record lab-ipv4                                     //Create a Flow Record with custom fields
+ match ipv4 source address                               //Custom field - source ipv4 address
+ match ipv4 destination address                          //Custom field - destination ipv4 address
+ match ipv4 protocol
+ collect counter bytes
+ collect timestamp absolute first
+!
+flow exporter lab-ipv4                                   //Configure a Flow Exporter
+ destination 172.31.100.10                               //IP of the Flow Exporter
+ source GigabitEthernet26                                //The interface enable NetFlow monitor
+ transport udp 2055                                      //NetFlow UDP port
+!
+flow monitor lab-ipv4                                    //Create a Flow Monitor to bind/map the Flow Record & Flow Exporter
+ record lab-ipv4
+ exporter lab-ipv4
+ cache timeout inactive 20
+ cache timeout active 60
+!
+sampler lab-ipv4                                         //Configure a Sampler to reduce the CPU and memory load
+ mode random 1 out-of 100                                //Pick a random packet from 100 packets
+!
+!
+interface GigabitEthernet26
+ ip flow monitor lab-ipv4 sampler lab-ipv4 output        //Apply the Flow Monitor & Sampler to the monitored (source) interface
+ ip address 172.31.100.21 255.255.255.0
+ negotiation auto
+```
