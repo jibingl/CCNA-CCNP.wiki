@@ -34,7 +34,7 @@ tacacs server TACACS2
  key class
 
 radius server RADIUS1                                             //Define a RADIUS server named RADIUS1
- address ipv4 2.2.2.2 auth-port 1812 acct-port 1813
+ address ipv4 2.2.2.2 auth-port 1812 acct-port 1813               //Optional to ports
 
 aaa group server tacacs+ TACACS_GROUP1                            //Define a group of TACACS+ servers
  server name TACACS1                                              //Add the TACACS+ server TACACS1 into the group
