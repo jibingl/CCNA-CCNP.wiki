@@ -1,9 +1,8 @@
-# Simple Network Management Protocols
-  Version | Feature
-  ------- | -------
-  SNMPv1  | community string password-authentication
-  SNMPv2c | community string password-authentication
-  SNMPv3  | encryption and authentication
+SNMP Version | Authentication | Encryption
+---|---|---
+v1 | community-string match | No
+v2c | community-string match | No
+v3 | HMAC-MD5 or HMAC-SHA | AES, 3DES or DES
 
 ## SNMP Framework and Components
 ```
