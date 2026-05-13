@@ -18,6 +18,7 @@ WAN connection services include leased line, Ethernet, DSL, CATV, Fiber, and WLA
   Multihomed       | Customer's 2 connections to 2 ISPs
   Dual Multihomed  | Customer's 2 connections to each 2 ISPs
   DMVPN            | Dynamic Multipoint VPN
+  GETVPN           | Group Encrypted Transport VPN
   
 ## MPLS VPN
 Label switching - forwarding decision based on labels, not destination IP.
@@ -50,7 +51,7 @@ Create VPNs over MPLS infrastructure.
 | **Dynamic Spoke-to-Spoke** | ✅ Yes (NHRP) | ✅ Yes | ❌ No |
 | **Key Feature** | Dynamic VPN with NHRP | Unified IKEv2 VPN framework | Group Encryption |
 | **Interoperability** | Cisco-centric | ✅ Better interoperability | Cisco-centric |
-| **Best for** | Branch Networks, Remote Offices | Flexible VPN needs, Mobile Users | MPLS Encryption, Large-Scale WANs |
+| **Best for** | Branch Networks, Remote Offices | Flexible VPN needs, Mobile Users | Over private networks, like MPLS, Large-Scale WANs |
 | **Advantages** | ✅ Dynamic tunnels <br> ✅ Reduces config overhead <br> ✅ Works over the internet | ✅ IKEv2 support <br> ✅ Modular & unified <br> ✅ Better security & mobility | ✅ No tunnel overhead <br> ✅ Consistent security policy <br> ✅ Scales well over MPLS |
 | **Disadvantages** | ❌ Hub dependency <br> ❌ NHRP complexity | ❌ More complex than DMVPN <br> ❌ Requires IKEv2 knowledge | ❌ Needs private backbone (MPLS) <br> ❌ Not for public internet |
 
