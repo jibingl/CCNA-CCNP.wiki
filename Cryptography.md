@@ -21,19 +21,27 @@
     <td colspan="5">Asymmetric Key (Public Key)</td>
   </tr>
   <tr align = "center">
-    <th align = "left">Cipher/Key Size (bits)</th>
-    <td>64 (56)</td>
-    <td>128, 192 (112, 168)</td>
-    <td>Various & Fixed (128, 192, 256...)</td>
-    <td>1-2048</td>
-    <td colspan="3">Various & Fixed (1024, 2048, 4096...)</td>
-    <td colspan="2">Various & Fixed (256, 384, ...)</td>
-  </tr>
-  <tr align = "center">
     <th align = "left">Cipher Type</th>
     <td colspan="3">Block cipher</td>
     <td>Stream cipher</td>
     <td colspan="5"> </td>
+  </tr>
+  <tr align = "center">
+    <th align = "left">Cipher/Key Size (bits)</th>
+    <td>64 (56)</td>
+    <td>112 or 168</td>
+    <td>128, 192 or 256</td>
+    <td>1-2048</td>
+    <td colspan="3">1024, 2048, 4096...</td>
+    <td colspan="2">224, 256, 384, 521 ...</td>
+  </tr>
+  <tr align = "center">
+    <th align = "left">Data Block Size (bits)</th>
+    <td>64</td>
+    <td>64</td>
+    <td>128</td>
+    <td> </td>
+    <td colspan="5"></td>
   </tr>
   <tr align = "center">
     <th align = "left">Mathematics</th>
