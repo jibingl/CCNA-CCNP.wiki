@@ -130,4 +130,5 @@ neighbor 192.168.34.2 route-reflector-client
 ---|---|---
 Use case | Between ASs | Within an AS
 `AD` value| 20 | 200
-Handle `next_hop` value | Update to neighbor (another AS) router's IP | No update at all
+How a BGP router handles `next_hop` value when **received** a BGP advertisement | Update to neighbor (another AS) router's IP | No update at all
+How a BGP router handles `as_path` info when **sending** a BGP advertisement | Prepend its own AS number | No changes
