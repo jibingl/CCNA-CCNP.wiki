@@ -122,3 +122,12 @@ A BGP route reflector is an IBGP router (R1) that repeats routes learned from IB
 neighbor 192.168.23.1 route-reflector-client
 neighbor 192.168.34.2 route-reflector-client
 ```
+
+
+-------------
+
+|  | eBGP | iBGP
+---|---|---
+Use case | Between ASs | Within an AS
+`AD` value| 20 | 200
+Handle `next_hop` value | Update to neighbor router's IP | Remain the same IP without changes
