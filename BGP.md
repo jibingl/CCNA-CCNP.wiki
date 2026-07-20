@@ -130,4 +130,4 @@ neighbor 192.168.34.2 route-reflector-client
 ---|---|---
 Use case | Between ASs | Within an AS
 `AD` value| 20 | 200
-Handle `next_hop` value | Update to neighbor router's IP | Remain the same IP without changes
+Handle `next_hop` value | Update to neighbor (another AS) router's IP | No update at all
