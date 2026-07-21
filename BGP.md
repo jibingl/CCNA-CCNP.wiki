@@ -1,5 +1,5 @@
 # Border Gateway Protocol
-BGP is an exterior gateway protocol (EGP) designed to exchange routing and reachability information among ASes on the Internet. 
+BGP is an exterior gateway protocol (EGP) designed to exchange routing and reachability information among ASs on the Internet. 
 - iBGP (Internal BGP) - Within an AS
 - eBGP (External BGP) - AS to AS
 
@@ -24,7 +24,7 @@ Router ID   | | | Lower
 ![image](https://github.com/jibingl/CCNA-CCNP/assets/84643474/587c16bd-9b10-4d72-b6b0-a78c41697a3d)
 
 ### AS_PATH
-The AS_PATH attribute is a list of all ASes that a specific route passes through to reach a specified network. When a router is advertising a BGP route, the AS_PATH attribute is first created empty. Each time the route is advertised from one AS to another, the AS_PATH attribute is modified to prepend the ASN of the router that advertised the route.
+The AS_PATH attribute is a list of all ASs that a specific route passes through to reach a specified network. When a router is advertising a BGP route, the AS_PATH attribute is first created empty. Each time the route is advertised from one AS to another, the AS_PATH attribute is modified to prepend the ASN of the router that advertised the route.
 
 Routers use the AS_PATH attribute to detect and prevent loops. For example, a router drops any route in which its own ASN is part of the AS_PATH attribute.
 
@@ -60,7 +60,7 @@ The MED is sent to eBGP peers; those peer routers propagate the MED attribute wi
 (config-route-map)# set metric 75
 (config-route-map)# exit
 (config)# router ospf 200
-(config-router)# neighbor 192.168.13.1 route-map secondary__med_inbound out
+(config-router)# neighbor 192.168.13.1 route-map secondary_med_inbound out
 ```
 
 ## AS_PATH Prepending
@@ -74,27 +74,27 @@ AS_PATH prepending is the process of adding one or more AS Number (ASN) to the f
 (config-router)# neighbor 192.168.45.2 route-map prepend_out out
 ```
 
-## Nerghbors Forming
+## Neighbors Forming
 Kevin Wallace Training, LLC  
 ![image](https://github.com/jibingl/CCNA-CCNP/assets/84643474/0b551eaa-1b90-48cb-be75-27f096dd4499)
 
 
 ## Commands
 ```
-AS100-CBR(config)# router bgp 100                                                   //ASN is 100
+AS100-CBR(config)# router bgp 100                                                 //ASN is 100
 AS100-CBR(config-router)# bgp router-id 1.1.1.1
-AS100-CBR(config-router)# neighbor 192.168.12.2 remote-as 200                   //Explicitly config a neighbor with ASN 200
-AS100-CBR(config-router)# network 192.168.1.0/24                                //The netowrk we want to advertise out via BGP
+AS100-CBR(config-router)# neighbor 192.168.12.2 remote-as 200                     //Explicitly config a neighbor with ASN 200
+AS100-CBR(config-router)# network 192.168.1.0/24                                  //The network we want to advertise out via BGP
 
 AS200-CBR(config)# access-list 10 permit 192.168.2.0 255.255.255.0 
 AS200-CBR(config-router)# router bgp 200
 AS200-CBR(config-router)# bgp router-id 2.2.2.2
 AS200-CBR(config-router)# neighbor 192.168.12.1 remote-as 100
-AS200-CBR(config-router)# neighbor 192.168.23.1 remote-as 200                    //The same ASN refers to an iBGP neighbor
+AS200-CBR(config-router)# neighbor 192.168.23.1 remote-as 200                     //The same ASN refers to an iBGP neighbor
 AS200-CBR(config-router)# network 192.168.2.0/24
-AS200-CBR(config-router)# neighbor 192.168.12.1 password cisco                   //BGP peers authentication
+AS200-CBR(config-router)# neighbor 192.168.12.1 password cisco                    //BGP peers authentication
 AS200-CBR(config-router)# neighbor 192.168.12.1 distribute-list 10 out            //Filter routing advertisement
-AS200-CBR(config-router)# neighbor 192.168.12.1 default-orginate                 //Advertise default route out via BGP
+AS200-CBR(config-router)# neighbor 192.168.12.1 default-originate                 //Advertise default route out via BGP
 
 AS300-ISP-BR1(config)#
 AS300-ISP-BR1(config-router)#
@@ -106,7 +106,7 @@ AS300-ISP-BR2(config)# bgp as-path access-list 1 permit .*                      
 AS300-ISP-BR2(config-router)# neighbor 192.168.23.2 filter-list 1 out
 ```
 
-## Multiprotocols and Redistributing Routing Protocols
+## Multiprotocol and Redistributing Routing Protocols
 
 
 ## Full Mesh IBGP topology
