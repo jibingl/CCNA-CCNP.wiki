@@ -12,10 +12,10 @@ A public ASN is required only when an AS is originating routes that are visible 
 There are many attributes used to decide BGP path selection of routers. Below are some.  
 Attribute Name | Value | About Path Selection | Preference | Attribute category
 ---|---|---|---|---
-Weight      | 0 - 65535 | A locally significant, Cisco-specific param that can be manually set | Higher
-LOCAL_PREF  | 0 - 4,294,967,295 | A param communicated throughout a single AS. | Higher
-Originated  | Tell by `Next_Hop` | "If I own connect to the network directly?" If so, next hop is `0.0.0.0`. | Locally | well-known, mandatory
-AS_Path     | _ASNs_ and _Origin_ | The number of AS in the AS_PATH attribute | Shorter | well-known, mandatory
+Weight      | 0 - 65535 | A locally significant, Cisco-specific param that can be manually set. Default is 0. | Higher
+LOCAL_PREF  | 0 - 4,294,967,295 | A param communicated throughout a single AS. Default is 100. | Higher
+Originated  | Impacted by `Next_Hop` | "If I own connect to the network directly?" If so, next hop is `0.0.0.0`. | Locally | well-known, mandatory
+AS_Path     | _ASNs_ and _Origin_ | All numbers of ASs on the path to a destination network | Shorter | well-known, mandatory
 Origin      | `i`, `e` or `?` | How the route was injected into BGP: i(IGP), e(EGP), or ?(Other means). | i > e > ? | well-known, mandatory
 MED         | `Metric` | Set and advertised to influence routers' selection within another AS. | Lower
 Paths       | `i` or `e` | | eBGP > iBGP
