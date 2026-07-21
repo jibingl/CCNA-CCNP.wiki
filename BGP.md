@@ -10,16 +10,16 @@ A public ASN is required only when an AS is originating routes that are visible 
 
 ## Attributes
 There are many attributes used to decide BGP path selection of routers. Below are some.  
-Attributes | Display as | About Path Selection | Preferred | Routing Direction |
------------|------------|----------------------|-----------|-------------------|
-Weight      | `Weight` | A locally signaficant, Cisco-specific param that a router can set when reveiving updates | Higher | Commanly influence outbound    |
-LOCAL_PREF  | `LocPrf` | A param communicated throughout a single AS. | Higher | Commanly influence outbound |
-Originate   | `Next Hop` | "If I own connect to the network directly?" | Locally |  |
-AS Path     | `Path` | The number of AS in the AS_PATH attribute | Lower | Commonly influence inbound |
-Origin Type | `i`, `e` or `?` | How the route was injected into BGP: i(`network` cmd), e(EGP), or ?(redistributed). | i > e > ? |
-MED         | `Metric` | Set and Advertised to influence routers selection within another AS. | Lower | Influence another AS |
-Paths       | `i` or `e` | | eBGP > iBGP | |
-Router ID   | | | Lowest | |
+Attribute Name | Value | About Path Selection | Preference | Attribute category
+---|---|---|---|---
+Weight      | 0 - 65535 | A locally significant, Cisco-specific param that can be manually set | Higher
+LOCAL_PREF  | 0 - 4,294,967,295 | A param communicated throughout a single AS. | Higher
+Originated  | Tell by `Next_Hop` | "If I own connect to the network directly?" If so, next hop is `0.0.0.0`. | Locally | well-known, mandatory
+AS_Path     | _ASNs_ and _Origin_ | The number of AS in the AS_PATH attribute | Shorter | well-known, mandatory
+Origin      | `i`, `e` or `?` | How the route was injected into BGP: i(IGP), e(EGP), or ?(Other means). | i > e > ? | well-known, mandatory
+MED         | `Metric` | Set and advertised to influence routers' selection within another AS. | Lower
+Paths       | `i` or `e` | | eBGP > iBGP
+Router ID   | | | Lower
 
 ![image](https://github.com/jibingl/CCNA-CCNP/assets/84643474/587c16bd-9b10-4d72-b6b0-a78c41697a3d)
 
@@ -62,10 +62,6 @@ The MED is sent to eBGP peers; those peer routers propagate the MED attribute wi
 (config)# router ospf 200
 (config-router)# neighbor 192.168.13.1 route-map secondary__med_inbound out
 ```
-
-## IBGP Next Hop
-In BGP, when a router advertises a route across a BGP session, i.e., between two routers running BGP, it includes the next hop attribute in the advertisement. This attribute determines the next hop IP address to use in order to reach a destination. For EBGP, the next hop attribute is updated to be the IP address of the EBGP neighbor. However, for IBGP, the routers do not update this attribute and the next hop that EBGP advertises is
-propagated into the IBGP domain and by all subsequent IBGP routers.
 
 ## AS_PATH Prepending
 The BGP AS_PATH attribute is a well-known mandatory attribute that is present for all prefixes exchanged between BGP neighbors. When a BGP router sends a BGP advertisement to an EBGP peer, it adds its own AS number to the front of the AS_PATH.   
