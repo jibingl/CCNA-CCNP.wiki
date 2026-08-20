@@ -1,6 +1,31 @@
 # Spanning Tree Protocol (Part 1)
-Form a loop-free switch network (layer 2) by exchanging BPDU messages and block data traffic on specific interfaces.  
-### Forming STP (3-step)
+
+### **Q: What is STP and why it's needed?**
+**A:** Forming a loop-free switch network (layer 2). STP blocks data traffic at specific switchport interfaces, so a data packet won't travel back to its source.
+
+### **Q: How does STP block interfaces?**
+**A:** STP dynamically puts switchport into different states (as shown below) to receive, forward, or block data traffic.
+
+Interfaces States | blocking | listening       | learning       | forwarding |
+------------------|----------|-----------------|----------------|------------|
+BPDUs             | recieve  | recieve/forward | send/receive   | send/receive | 
+Data              | drop     | drop            | only learn MAC | send/receive/learn MAC |
+Timer             | N/A      | 15s             | 15s            | N/A |
+
+### **Q: What is a BPDU?**
+**A:** BPDU stands for Bridge Protocol Data Unit. They are STP management messages shared among switches. That is why switchports always accept BPDUs regardlessly.
+
+### **Q: How does STP decide interface states?**
+**A:** By checking switchport role. For example, a non-designated port is supposed to drop data traffic, so it will be placed to blocking state eventually.
+
+Interfaces Roles | Designated      | Root            | Non-Designated |
+-----------------|-----------------|-----------------|----------------|
+BPDUs            | send/forward    | reveive         | receive        |
+Data             | receive/forward | receive/forward | drop           |
+
+### **Q: How a role being decided to a port?**
+**A:** Thru an election process (3-step), which follows an election rule to determine port roles.
+
 1. Elect __ONE__ ***root bridge*** which has all interfaces to be _d-port_.
 2. Each remaining switch selects __ONE__ of its interfaces to be its ***r-port*** which always connect to _d-port_. 
 3. Each remaining collision domain selects __ONE__ interface to be ***d-port***, then other interfaces are _nd-port_.  
@@ -11,6 +36,8 @@ Election (*Lowest*)                 | --> | --> | --> | --> |
 2 - A **Root Port** per switch        | Root Cost | Neighbor BID | Neighbor Port ID | Local Port ID |
 3 - A **Designated Port** per segment | Root Cost | Local BID | Local Port ID |
 > Default _bridge priority_ is 32768 on all switches, so the MAC address is used as the tie-breaker to determine the _root bridge_.
+
+---
 
 ### BID Format
 
@@ -40,18 +67,7 @@ Value of BP = [ 32768|0 ] + [ 16384|0 ] + [ 8192|0 ] + [ 4096|0 ]
          SW3-BID_32769                       SW4-BID_32769
          MAC_c.c.c                           MAC_d.d.d
 ```
-
-### Interfaces Roles and States
-Interfaces Roles | Designated      | Root            | Non-Designated |
------------------|-----------------|-----------------|----------------|
-BPDUs            | send/forward    | reveive         | receive        |
-Data             | receive/forward | receive/forward | drop           |
-
-Interfaces States | blocking | listening       | learning       | forwarding |
-------------------|----------|-----------------|----------------|------------|
-BPDUs             | recieve  | recieve/forward | send/receive   | send/recieve | 
-Data              | drop     | drop            | only learn MAC | send/receive/learn MAC |
-Timer             | N/A      | 15s             | 15s            | N/A |
+---
 
 ## 🌲 RSTP (802.1W)
 
@@ -114,13 +130,13 @@ SW2(config)#spanning-tree vlan 20 root primary
 SW2(config)#spanning-tree vlan 10 root secondary
 ```
 
-## QoA
+## Learning Keypoints
 **1. What dose the command `spanning-tree vlan 1 root primary` do?**  
      - __primary__ = set priority to 24576, or 4096 lower than the current Root Bridge (if setting the priority to 24576 wouldn't make this switch the Root).  
 **2. Can *primary* gurantee the Root?**  
      - No. To gurantte the Root, set priority to zero by command `spanning-tree vlan 1 priority 0`.  
 
-
+---
 
 # Spanning Tree Protocol (Part 2)
 
