@@ -1,4 +1,4 @@
-#  🌲 STP (802.1D)
+# 🌲STP (802.1D)
 
 ### **Q: What is STP and why it's needed?**
 Forming a loop-free switch network (layer 2). STP blocks data traffic at specific switchport interfaces, so a data packet won't travel back to its source.
@@ -79,7 +79,7 @@ Value of BP = [ 32768|0 ] + [ 16384|0 ] + [ 8192|0 ] + [ 4096|0 ]
 
 ---
 
-# 🌲 RSTP (802.1W)
+# 🌲RSTP (802.1W)
 
 ### Interfaces States
 Interfaces States | discarding | learning | forwarding |
@@ -122,7 +122,7 @@ Speed | STP Cost | RSTP Cost |
 
 ---
 
-# 🌲 MSTP (802.1s)
+# 🌲MSTP (802.1s)
 Multiple Spanning Tree (MST) Protocol
 
 More details refer to Cisco docs [here](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/24248-147.html)
@@ -138,7 +138,7 @@ Terminology | Full Names | IEEE | Explanations |
 
 ---
 
-# 🌲 Spanning Tree Load-Balancing
+# 🌲Spanning Tree Load-Balancing
 PVST/PVST+ stands for Per-VLAN Spanning Tree which can be used to balance layer 2 traffic by implying different STP setting on each VLAN.
 ```
                             PC_vlan10                 root-B     PC_vlan10
@@ -161,7 +161,7 @@ SW2(config)#spanning-tree vlan 10 root secondary
 
 ---
 
-# Other Learning Points
+# 🌲Other Learning Points
 
 ### **Q: What dose the command `spanning-tree vlan 1 root primary` do?**  
 __primary__ = set priority to 24576, or 4096 lower than the current Root Bridge (if setting the priority to 24576 wouldn't make this switch the Root).  
