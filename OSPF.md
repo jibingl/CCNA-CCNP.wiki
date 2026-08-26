@@ -58,14 +58,14 @@ Topology example and Key-info:
 
                                                                                 
 R2#show ip ospf database                                                        *Routes cost calculation (reference-bw 100000):
- .-------------------------------------.                                        ..........................................................
- | LSDB (area0)                        |       .---routers generate-.           | Route 1    = R1_g1/1 -> R2_g1/1_192.168.2.0            |
- |           Router LSAs               |       | RID:3.3.3.3        |           |  Cost 200  =   100   +    100                          |
- | .------. .------. .------. .------. |       | Net:192.168.3.0/24 |           | Route 2    = R1_g1/1 -> R2_lookback                    |
- | | LSA1 | | LSA1 | | LSA1 | | LSA1 |-|------>| Cost:100           |           |  Cost 101  =   100   +     1                           |
- | `------` `------` `------` `------` |       `--------------------`           | Route 3    = R1_g1/1 -> R2_f1/0 -> R3_g1/1_192.168.3.0 |
- | .------. .------. .------. .------. |       .---routers generate-.           |  Cost 1200 =   100   +    1000  +    100               |
- | | LSA1 | | LSA1 | | LSA1 | | LSA1 |-|------>| RID:3.3.3.3        |           ``````````````````````````````````````````````````````````
+ .-------------------------------------.                                        ......................................................
+ | LSDB (area0)                        |       .---routers generate-.           | Route #1: R1_g1/1 -> R2_g1/1_192.168.2.0            |
+ |           Router LSAs               |       | RID:3.3.3.3        |           |              100   +  100                           |
+ | .------. .------. .------. .------. |       | Net:192.168.3.0/24 |           | Route #2: R1_g1/1 -> R2_lookback                    |
+ | | LSA1 | | LSA1 | | LSA1 | | LSA1 |-|------>| Cost:100           |           |              100   +  1                             |
+ | `------` `------` `------` `------` |       `--------------------`           | Route #3: R1_g1/1 -> R2_f1/0 -> R3_g1/1_192.168.3.0 |
+ | .------. .------. .------. .------. |       .---routers generate-.           |               100  +  1000   +   100                |
+ | | LSA1 | | LSA1 | | LSA1 | | LSA1 |-|------>| RID:3.3.3.3        |           ```````````````````````````````````````````````````````
  | `------` `------` `------` `------` |       | Net:10.0.20.0/30   |             *Cost formula = reference-bw / exit-interface-bw
  |           Network LSAs              |       | Cost:1000          |
  | .------. .------. .------.          |       `--------------------`
@@ -82,6 +82,10 @@ R2#show ip ospf database                                                        
 *In OSPF broadcast network, DR/BDR election rule (High-Low): interface-priority --> router-id --> interface-ip. "First placement" rule.
 *When DR is down, current BDR becomes new DR even though existing of another higher-priority interface that will become new BDR.
 ```
+> 1. Route form R1 to 192.168.20 costs 200. _R1_g1/1 (100) -> R2_g1/1 (100)_ 
+
+
+
 CLI configuration example:
 ```
 R1(config)#router ospf 1                                  //Process ID is locally significant. Routers with different process IDs can become neighbors.
