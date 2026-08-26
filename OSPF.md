@@ -1,14 +1,26 @@
 # OSPF (Open Shortest Path First)
-Version| RFC |
--------|-----|
-OSPFv2 | rfc2328        |
-OSPFv3 | rfc2740 (IPv6) |
+Version| RFC | Support
+-------|-----|-----
+OSPFv2 | rfc2328 | IPv4
+OSPFv3 | rfc2740 | IPv4 and IPv6
 
 Steps to form LSDBs (Link State Database):
  1. **Become neighbors** with other routers connected to the same segment;
  2. **Exchange** LSAs (Link State Advertisement) with neighbor routers;
  3. **Calculate** the best routes to each destination, and insert them into the routing table.  
-### _Key-info & Configuration_  
+
+### Facts of OSPF
+1) An OSPF area is a set of routers and links that share the same LSDB.
+2) The _backbone area (area 0)_ is an area that all other areas **must directly connect to**.
+3) All areas must have **at least one ABR** connect to the _backbone area_. (Best-practice for design)
+4) An ABR connnect maximum of 2 areas. (Best-practice for design)
+5) OSPF interfaces in the same subnet must be in the same area. (Best-practice for design)
+6) OSPF area should be contigous.
+7) _Cost_ to a destination is the total cost of the **outgoing/exit interfaces' costs**.  
+
+
+### Key-info & Configuration
+
 Topology example and Key-info:
 ```
                                                   WAN_144.14.14.1/30
@@ -37,7 +49,7 @@ Topology example and Key-info:
  | `------` `------` `------` `------` |       `--------------------`           | Route 3    = R1_g1/1 -> R2_f1/0 -> R3_g1/1_192.168.3.0 |
  | .------. .------. .------. .------. |       .---routers generate-.           |  Cost 1200 =   100   +    1000  +    100               |
  | | LSA1 | | LSA1 | | LSA1 | | LSA1 |-|------>| RID:3.3.3.3        |           ``````````````````````````````````````````````````````````
- | `------` `------` `------` `------` |       | Net:10.0.20.0/30   |             *Cost forluma = reference-bw / exit-interface-bw
+ | `------` `------` `------` `------` |       | Net:10.0.20.0/30   |             *Cost formula = reference-bw / exit-interface-bw
  |           Network LSAs              |       | Cost:1000          |
  | .------. .------. .------.          |       `--------------------`
  | | LSA2 | | LSA2 | | LSA2 |----------|------>.---DR generates-----.
@@ -50,7 +62,7 @@ Topology example and Key-info:
 
 *ASBR (Autonomous system boundary router) is R1 that connects to external network, normally Internet.
 *ABR (Area Border Router) is R5 or R4, depends on context, that connects two areas.
-*In OSPF broastcast network, DR/BDR election rule (High-Low): interface-priority --> router-id --> interface-ip. "First placement" rule.
+*In OSPF broadcast network, DR/BDR election rule (High-Low): interface-priority --> router-id --> interface-ip. "First placement" rule.
 *When DR is down, current BDR becomes new DR even though existing of another higher-priority interface that will become new BDR.
 ```
 CLI configuration example:
@@ -80,14 +92,7 @@ R1(config-if)#ip ospf network broadcast                   //Set as broadcast OSP
 R1(config-if)#ip ospf authentication-key <string>         //Set password for OSPF neighbors communication
 R1(config-if)#ip ospf authentication                      //Enable
 ```
-### _Facts of OSPF_
-1) An OSPF area is a set of routers and links that share the same LSDB.
-2) The _backbone area (area 0)_ is an area that all other areas **must directly connect to**.
-3) All areas must have **at least one ABR** connect to the _backbone area_. (Best-practice for design)
-4) An ABR connnect maximum of 2 areas. (Best-practice for design)
-5) OSPF interfaces in the same subnet must be in the same area. (Best-practice for design)
-6) OSPF area should be contigous.
-7) _Cost_ to a destination is the total cost of the **outgoing/exit interfaces' costs**.  
+
 ### _Troubleshooting_
 NEIGHBOR REQUIREMENTS:  
 1) Area number must match
@@ -98,7 +103,7 @@ NEIGHBOR REQUIREMENTS:
 6) Authentication settings must match
 7) OSPF Network type must match
 8) IP MTU settings must match
-  > Under _7_ and _8_, neighbors can be formed but OSPF operate inproperly.  
+  > Under _7_ and _8_, neighbors can be formed but OSPF operate improperly.  
 
 WRONG OSPF TOPOLOGY DESIGNS:
 ```
@@ -126,4 +131,4 @@ WRONG OSPF TOPOLOGY DESIGNS:
    |  |    |    |  | |  |    |    |  | |  |    |    |  |
    `---------------` `---------------` `---------------`
 ```
-  > Issues: _area 1_ is not contigous, instead it is divided into two parts.
+  > Issues: _area 1_ is not contiguous, instead it is divided into two parts.
