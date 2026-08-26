@@ -82,7 +82,7 @@ R2#show ip ospf database
 *In OSPF broadcast network, DR/BDR election rule (High-Low): interface-priority --> router-id --> interface-ip. "First placement" rule.
 *When DR is down, current BDR becomes new DR even though existing of another higher-priority interface that will become new BDR.
 ```
-> Cost = Reference Bandwidth / Exit-Interface Bandwidth
+> Cost = Reference Bandwidth / Exit-Interface Bandwidth  
 > Routes cost calculation (Reference bandwidth 100000):
 > 1. Form R1 to 192.168.20 costs 200 - R1 g1/1 (100) + R2 g1/1 (100)
 > 2. From R1 to R2 costs 101 - R1 g1/1 (100) + R2 loopback (1)
