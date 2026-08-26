@@ -15,6 +15,16 @@ Timer             | N/A      | 15s             | 15s            | N/A |
 ### **Q: What is a BPDU?**
 BPDU stands for Bridge Protocol Data Unit. They are STP management messages shared among switches. That is why switchports always accept BPDUs regardless.
 
+BPDUs contain the root bridge ID, root path cost, and sender bridge ID, etc.   
+Among those fields, a BPDU is considered better than another due to:
+
+(Lower)           | --->               | --->           | --->             |
+------------------|--------------------|----------------|------------------|
+**Superior BPDU** | The root bridge ID | Root path cost | Sender bridge ID |
+
+> - The better a BPDU, the better the access to the best root bridge.  
+> - A bridge that receives a BPDU on a port better than the one it sends out, puts this port in blocking mode unless it is its root port.
+
 ### **Q: How does STP decide interface states?**
 By checking switchport role. For example, a non-designated port is supposed to drop data traffic, so it will be placed to blocking state eventually.
 
@@ -78,7 +88,6 @@ BPDUs | receive | receive/forward | send/receive |
 Data | drop | only learn MAC | send/receive/learn MAC |
 Timer | N/A | 15s | N/A |
 
-
 ```
         root-bridge (primary)                     (root secondary)
         SW1-BID_24577                             SW2-BID_28673         
@@ -111,6 +120,24 @@ Speed | STP Cost | RSTP Cost |
 100 Gbps |X|200|
 1 Tbps |X|20|
 
+---
+
+# 🌲 MSTP (802.1s)
+Multiple Spanning Tree (MST) Protocol
+
+More details refer to Cisco docs [here](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/24248-147.html)
+
+Instead of creating a spanning tree instance per each VLAN, MST groups multiple VLANs into a spanning tree instance, which dramatically reduces the number of STP instances needed.
+
+Terminology | Full Names | IEEE | Explanations |
+------------|------------|------|--------------|
+**CST** | Common Spanning Tree | 802.1d | The only one spanning tree instance is for the entire bridged network, regardless of the number of VLANs. |
+**MST Region** |  | 802.1s | A region is a group of switches placed under a common MST instance. | 
+**IST** | Internal Spanning Tree | 802.1s | The only one RSTP instance avalible for the entire bridged network under MST context and simply equivalent to a CST in STP. |
+**MSTIs** | Multiple Spanning Tree Instance(s) | 802.1s | RSTP instances only exist in a MST region. |
+
+---
+
 # 🌲 Spanning Tree Load-Balancing
 PVST/PVST+ stands for Per-VLAN Spanning Tree which can be used to balance layer 2 traffic by implying different STP setting on each VLAN.
 ```
@@ -132,28 +159,18 @@ SW2(config)#spanning-tree vlan 20 root primary
 SW2(config)#spanning-tree vlan 10 root secondary
 ```
 
-## Learning Key Points
-**1. What dose the command `spanning-tree vlan 1 root primary` do?**  
-     - __primary__ = set priority to 24576, or 4096 lower than the current Root Bridge (if setting the priority to 24576 wouldn't make this switch the Root).  
-**2. Can *primary* guarantee the Root?**  
-     - No. To guarantee the Root, set priority to zero by command `spanning-tree vlan 1 priority 0`.  
-
 ---
 
-# Spanning Tree Protocol (Part 2)
+# Other Learning Points
 
-## 🌲 BPDU (Bridge Protocol Data Unit)
-BPDUs contain the root bridge ID, root path cost, and sender bridge ID, etc.   
-Among those fields, a BPDU is considered better than another due to:
+### **Q: What dose the command `spanning-tree vlan 1 root primary` do?**  
+__primary__ = set priority to 24576, or 4096 lower than the current Root Bridge (if setting the priority to 24576 wouldn't make this switch the Root).  
 
-(Lower)           | --->               | --->           | --->             |
-------------------|--------------------|----------------|------------------|
-**Superior BPDU** | The root bridge ID | Root path cost | Sender bridge ID |
+### **Q: Can `primary` guarantee the Root?**  
+No. To guarantee the Root, set priority to zero by command `spanning-tree vlan 1 priority 0`.  
 
-> - The better a BPDU, the better the access to the best root bridge.  
-> - A bridge that receives a BPDU on a port better than the one it sends out, puts this port in blocking mode unless it is its root port.
 
-## 🌲 PortFast, BPDU-Guard, BPDU-Filter, & RootGuard
+### PortFast, BPDU-Guard, BPDU-Filter, & RootGuard
  Features      | Purposes                                                         | Implementations                                                      | Practically Enable on Ports|
 :-------------:|------------------------------------------------------------------|----------------------------------------------------------------------|----------------------------|
 **PortFast**   | Save convergence time of _listening_ & _learning_ stages         | Start _forwarding_ immediately; if receiving BPDUs, disable PortFast.| Access ports |
@@ -161,7 +178,8 @@ Among those fields, a BPDU is considered better than another due to:
 **BPDU-Filter**| Avoid errdisable while achieving BPDU Guard purpose              | Don't receive & send BPDUs, and ignore recieved BPDU.                | Access ports along with PortFast |
 **RootGuard**  | Prevent unwanted switches from becoming root bridge              | If receiving superior BPDUs, put the port into _root inconsistent_.  | Designated ports where root bridge must not appear |
 
-## 🌲 UplinkFast & BackboneFast
+
+### UplinkFast & BackboneFast
  Features        | Purposes                                                 | Implementations                                   | Practically Enable on Switches |
 :---------------:|----------------------------------------------------------|----------------------------------------------------|--------------------------------|
 [**UplinkFast**](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/10575-51.html) | Detect a direct link failure ASAP;</br>Save convergence time of _listening_ & _learning_ stages; | Convert nd-/al-ports to _forwarding_ immediately | Access switches with blocked _uplinks_* |
@@ -169,19 +187,3 @@ Among those fields, a BPDU is considered better than another due to:
 
 > - _Uplinks_: (aka. uplink group) On a given bridge, it consists of the root port and all blocked ports that are not self-looped, like non-designated port & alter port.
 > - _RLQ PDU_: Root Link Query Protocol Data Unit. RLQ achieves a kind of ping for the root on a non-designated port and allowed to quickly confirm if the BPDU stored on a port is still valid or needs to be discarded.
-
-
-
-# Multiple Spanning Tree Protocol (802.1s)
-More details refer to Cisco docs [here](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/24248-147.html)
-
-Instead of creating a spanning tree instance per each VLAN, MST groups multiple VLANs into a spanning tree instance, which dramatically reduces the number of STP instances needed.
-
-## 
-
-Terminology | Full Names | IEEE | Explanations |
-------------|------------|------|--------------|
-**CST** | Common Spanning Tree | 802.1d | The only one spanning tree instance is for the entire bridged network, regardless of the number of VLANs. |
-**MST Region** |  | 802.1s | A region is a group of switches placed under a common MST instance. | 
-**IST** | Internal Spanning Tree | 802.1s | The only one RSTP instance avalible for the entire bridged network under MST context and simply equivalent to a CST in STP. |
-**MSTIs** | Multiple Spanning Tree Instance(s) | 802.1s | RSTP instances only exist in a MST region. |
