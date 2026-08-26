@@ -1,15 +1,16 @@
-# OSPF (Open Shortest Path First)
+OSPF (Open Shortest Path First)
+
 Version| RFC | Support
 -------|-----|-----
 OSPFv2 | rfc2328 | IPv4
 OSPFv3 | rfc2740 | IPv4 and IPv6
 
-Steps to form LSDBs (Link State Database):
+## Steps to form LSDBs (Link State Database):
  1. **Become neighbors** with other routers connected to the same segment;
  2. **Exchange** LSAs (Link State Advertisement) with neighbor routers;
  3. **Calculate** the best routes to each destination, and insert them into the routing table.  
 
-### Facts of OSPF
+## Facts of OSPF
 1) An OSPF area is a set of routers and links that share the same LSDB.
 2) The _backbone area (area 0)_ is an area that all other areas **must directly connect to**.
 3) All areas must have **at least one ABR** connect to the _backbone area_. (Best-practice for design)
@@ -19,7 +20,7 @@ Steps to form LSDBs (Link State Database):
 7) _Cost_ to a destination is the total cost of the **outgoing/exit interfaces' costs**.  
 
 
-### Key-info & Configuration
+## Key-info & Configuration
 
 Topology example and Key-info:
 ```
@@ -117,7 +118,7 @@ R1(config-if)#ip ospf authentication-key <string>         //Set password for OSP
 R1(config-if)#ip ospf authentication                      //Enable
 ```
 
-### _Troubleshooting_
+## Troubleshooting
 NEIGHBOR REQUIREMENTS:  
 1) Area number must match
 2) Interfaces must be the same subnet
@@ -129,7 +130,7 @@ NEIGHBOR REQUIREMENTS:
 8) IP MTU settings must match
   > Under _7_ and _8_, neighbors can be formed but OSPF operate improperly.  
 
-WRONG OSPF TOPOLOGY DESIGNS:
+### WRONG OSPF TOPOLOGY DESIGNS:
 ```
 .--------------------------------------area0 (backbone)-.
 |-----R0(+)-----------------[=]---------------[=]       |
