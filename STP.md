@@ -1,10 +1,10 @@
 # Spanning Tree Protocol (Part 1)
 
 ### **Q: What is STP and why it's needed?**
-**A:** Forming a loop-free switch network (layer 2). STP blocks data traffic at specific switchport interfaces, so a data packet won't travel back to its source.
+Forming a loop-free switch network (layer 2). STP blocks data traffic at specific switchport interfaces, so a data packet won't travel back to its source.
 
 ### **Q: How does STP block interfaces?**
-**A:** STP dynamically puts switchport into different states (as shown below) to receive, forward, or block data traffic.
+STP dynamically puts switchport into different states (as shown below) to receive, forward, or block data traffic.
 
 Interfaces States | blocking | listening       | learning       | forwarding |
 ------------------|----------|-----------------|----------------|------------|
@@ -13,10 +13,10 @@ Data              | drop     | drop            | only learn MAC | send/receive/l
 Timer             | N/A      | 15s             | 15s            | N/A |
 
 ### **Q: What is a BPDU?**
-**A:** BPDU stands for Bridge Protocol Data Unit. They are STP management messages shared among switches. That is why switchports always accept BPDUs regardlessly.
+BPDU stands for Bridge Protocol Data Unit. They are STP management messages shared among switches. That is why switchports always accept BPDUs regardlessly.
 
 ### **Q: How does STP decide interface states?**
-**A:** By checking switchport role. For example, a non-designated port is supposed to drop data traffic, so it will be placed to blocking state eventually.
+By checking switchport role. For example, a non-designated port is supposed to drop data traffic, so it will be placed to blocking state eventually.
 
 Interfaces Roles | Designated      | Root            | Non-Designated |
 -----------------|-----------------|-----------------|----------------|
@@ -24,7 +24,7 @@ BPDUs            | send/forward    | reveive         | receive        |
 Data             | receive/forward | receive/forward | drop           |
 
 ### **Q: How a role being decided to a port?**
-**A:** Thru an election process (3-step), which follows an election rule to determine port roles.
+Thru an election process (3-step), which follows an election rule to determine port roles.
 
 1. Elect __ONE__ ***root bridge*** which has all interfaces to be _d-port_.
 2. Each remaining switch selects __ONE__ of its interfaces to be its ***r-port*** which always connect to _d-port_. 
