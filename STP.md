@@ -123,9 +123,7 @@ Speed | STP Cost | RSTP Cost |
 ---
 
 # 🌲MSTP (802.1s)
-Multiple Spanning Tree (MST) Protocol
-
-More details refer to Cisco docs [here](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/24248-147.html)
+Multiple Spanning Tree (MST) Protocol. More details refer to Cisco docs [here](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/24248-147.html)
 
 Instead of creating a spanning tree instance per each VLAN, MST groups multiple VLANs into a spanning tree instance, which dramatically reduces the number of STP instances needed.
 
