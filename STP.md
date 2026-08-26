@@ -8,19 +8,19 @@ STP dynamically puts switchport into different states (as shown below) to receiv
 
 Interfaces States | blocking | listening       | learning       | forwarding |
 ------------------|----------|-----------------|----------------|------------|
-BPDUs             | recieve  | recieve/forward | send/receive   | send/receive | 
+BPDUs             | receive  | receive/forward | send/receive   | send/receive | 
 Data              | drop     | drop            | only learn MAC | send/receive/learn MAC |
 Timer             | N/A      | 15s             | 15s            | N/A |
 
 ### **Q: What is a BPDU?**
-BPDU stands for Bridge Protocol Data Unit. They are STP management messages shared among switches. That is why switchports always accept BPDUs regardlessly.
+BPDU stands for Bridge Protocol Data Unit. They are STP management messages shared among switches. That is why switchports always accept BPDUs regardless.
 
 ### **Q: How does STP decide interface states?**
 By checking switchport role. For example, a non-designated port is supposed to drop data traffic, so it will be placed to blocking state eventually.
 
 Interfaces Roles | Designated      | Root            | Non-Designated |
 -----------------|-----------------|-----------------|----------------|
-BPDUs            | send/forward    | reveive         | receive        |
+BPDUs            | send/forward    | receive         | receive        |
 Data             | receive/forward | receive/forward | drop           |
 
 ### **Q: How a role being decided to a port?**
@@ -61,7 +61,7 @@ Value of BP = [ 32768|0 ] + [ 16384|0 ] + [ 8192|0 ] + [ 4096|0 ]
       f1/0 |   d                           r   | g0/0              r: root port
        d   |                                   |   d               nd: non-designated port
            |                                   |                   
-       r   |                                   |   r               Note: MAC addresses are simplfied. 
+       r   |                                   |   r               Note: MAC addresses are simplified. 
       f1/1 |   nd                          d   | g0/0                
     ------[=]-f1/2-----------------------f1/1-[=]------
          SW3-BID_32769                       SW4-BID_32769
@@ -77,7 +77,7 @@ Value of BP = [ 32768|0 ] + [ 16384|0 ] + [ 8192|0 ] + [ 4096|0 ]
     ------[=]-g0/0----------------------------g1/0-[=]------            d: designated port
       f1/0 |   d                                r   | g0/0              r: root port
        d   |                                        |   d               al: alternate port
-           |                                        |                   b: backup prot
+           |                                        |                   b: backup port
        r   |                                        |   r                           
       f1/1 |   al                               d   | g0/0              UplinkFast: al-port move to forwarding immediately.
     ------[=]-f1/2------------[Hub]-----------f1/1-[=]------            
@@ -89,13 +89,13 @@ Value of BP = [ 32768|0 ] + [ 16384|0 ] + [ 8192|0 ] + [ 4096|0 ]
 ### Interfaces States
 Interfaces States | discarding | learning | forwarding |
 ---|---|---|---|
-BPDUs | recieve | recieve/forward | send/receive | 
+BPDUs | receive | receive/forward | send/receive | 
 Data | drop | only learn MAC | send/receive/learn MAC |
 Timer | N/A | 15s | N/A |
 
 ### RSTP _vs_ STP
-Paras | Hello Originated | Hello Timer | BPDU Age | BPDU dest_MAC |
-------|------------------|-------------|----------|---------------|
+Paras | Hello Originated | Hello Timer | BPDU Age | BPDU dst_MAC |
+------|------------------|-------------|----------|--------------|
 STP/PVST | Root bridge | 2s | 10\*2s| 0180-c200-0000 |
 RSTP/PVST+ | All switches | 2s | 3\*2s | 0100-0ccc-cccd |
 
@@ -110,7 +110,7 @@ Speed | STP Cost | RSTP Cost |
 1 Tbps |X|20|
 
 ## 🌲 Spanning Tree Load-Balancing
-PVST/PVST+ stands for Per-Vlan Spanning Tree which can be used to balance layer 2 traffic by implying different STP setting on each VLAN.
+PVST/PVST+ stands for Per-VLAN Spanning Tree which can be used to balance layer 2 traffic by implying different STP setting on each VLAN.
 ```
                             PC_vlan10                 root-B     PC_vlan10
                   SW1       |                          SW1       |                      SW1       
@@ -130,11 +130,11 @@ SW2(config)#spanning-tree vlan 20 root primary
 SW2(config)#spanning-tree vlan 10 root secondary
 ```
 
-## Learning Keypoints
+## Learning Key Points
 **1. What dose the command `spanning-tree vlan 1 root primary` do?**  
      - __primary__ = set priority to 24576, or 4096 lower than the current Root Bridge (if setting the priority to 24576 wouldn't make this switch the Root).  
-**2. Can *primary* gurantee the Root?**  
-     - No. To gurantte the Root, set priority to zero by command `spanning-tree vlan 1 priority 0`.  
+**2. Can *primary* guarantee the Root?**  
+     - No. To guarantee the Root, set priority to zero by command `spanning-tree vlan 1 priority 0`.  
 
 ---
 
@@ -142,7 +142,7 @@ SW2(config)#spanning-tree vlan 10 root secondary
 
 ## 🌲 BPDU (Bridge Protocol Data Unit)
 BPDUs contain the root bridge ID, root path cost, and sender bridge ID, etc.   
-Among those feilds, a BPDU is considered better than another due to:
+Among those fields, a BPDU is considered better than another due to:
 
 (Lower)           | --->               | --->           | --->             |
 ------------------|--------------------|----------------|------------------|
@@ -160,7 +160,7 @@ Among those feilds, a BPDU is considered better than another due to:
 **RootGuard**  | Prevent unwanted switches from becoming root bridge              | If receiving superior BPDUs, put the port into _root inconsistent_.  | Designated ports where root bridge must not appear |
 
 ## 🌲 UplinkFast & BackboneFast
- Features        | Purposes                                                 | Implementtations                                   | Practically Enable on Switches |
+ Features        | Purposes                                                 | Implementations                                   | Practically Enable on Switches |
 :---------------:|----------------------------------------------------------|----------------------------------------------------|--------------------------------|
 [**UplinkFast**](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/10575-51.html) | Detect a direct link failure ASAP;</br>Save convergence time of _listening_ & _learning_ stages; | Convert nd-/al-ports to _forwarding_ immediately | Access switches with blocked _uplinks_* |
 [**BackboneFast**](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/12014-18.html) | Detect an indirect link failure ASAP;</br>Save _max_age_ timer (20S); | If receiving inferior BPDUs, age out _max_age_ after _RLQ PDU_* test | All switches |
@@ -173,7 +173,7 @@ Among those feilds, a BPDU is considered better than another due to:
 # Multiple Spanning Tree Protocol (802.1s)
 More details refer to Cisco docs [here](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/24248-147.html)
 
-Instead of creating a spanning tree instance per earch VLAN, MST groups multiple VLANs into a spanning tree instance, which dramatically reduces the number of STP instances needed.
+Instead of creating a spanning tree instance per each VLAN, MST groups multiple VLANs into a spanning tree instance, which dramatically reduces the number of STP instances needed.
 
 ## 
 
@@ -181,5 +181,5 @@ Terminology | Full Names | IEEE | Explanations |
 ------------|------------|------|--------------|
 **CST** | Common Spanning Tree | 802.1d | The only one spanning tree instance is for the entire bridged network, regardless of the number of VLANs. |
 **MST Region** |  | 802.1s | A region is a group of switches placed under a common MST instance. | 
-**IST** | Internal Spanning Tree | 802.1s | The only one RSTP instance is avaible for the entire bridged network under MST context and simplely equivalent to a CST in STP. |
+**IST** | Internal Spanning Tree | 802.1s | The only one RSTP instance avalible for the entire bridged network under MST context and simply equivalent to a CST in STP. |
 **MSTIs** | Multiple Spanning Tree Instance(s) | 802.1s | RSTP instances only exist in a MST region. |
