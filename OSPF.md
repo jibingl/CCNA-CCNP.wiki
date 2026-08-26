@@ -13,9 +13,9 @@ Steps to form LSDBs (Link State Database):
 1) An OSPF area is a set of routers and links that share the same LSDB.
 2) The _backbone area (area 0)_ is an area that all other areas **must directly connect to**.
 3) All areas must have **at least one ABR** connect to the _backbone area_. (Best-practice for design)
-4) An ABR connnect maximum of 2 areas. (Best-practice for design)
+4) An ABR connect maximum of 2 areas. (Best-practice for design)
 5) OSPF interfaces in the same subnet must be in the same area. (Best-practice for design)
-6) OSPF area should be contigous.
+6) OSPF area should be contiguous.
 7) _Cost_ to a destination is the total cost of the **outgoing/exit interfaces' costs**.  
 
 
@@ -23,24 +23,41 @@ Steps to form LSDBs (Link State Database):
 
 Topology example and Key-info:
 ```
-                                                  WAN_144.14.14.1/30
-               .---area 0------------------------------|-----------.    
-               |    R2-id_2.2.2.2                    R1|id_1.1.1.1 |
-192.168.2.0/24 |  DR             10.0.10.0/30          |g0/0       | 172.16.1.1   .---------------------area 1-----------------------------. 
-         [=]---|-g1/1-(+)-g0/0-DR------------BDR-g1/1-(+)-f1/0-DR-.2----[=]       |     R8-id_8.8.8.8                       R7-id_7.7.7.7  |
-               |    BDR|f1/0                        BDR|g2/2       |              |     (+)-g0/0--------\     /--------g0/0-(+)-g1/1---[=] |
-               |       |                               |           |              |          DR          \   /          BDR      DR        |
-               |       | 10.0.20.0/30                  |           |              |                       \ /                              |
-               |       |                  10.0.40.0/30 |           |              |                       [=] 172.16.0.0/24                |
-               |       |                               |           |              |                       / \                              |
-               |     DR|f1/0                         DR|g2/2       | 10.0.50.0/30 |         DROther      /   \        DROther    DR        |
-         [=]---|-g1/1-(+)-g0/0-BDR------------DR-g0/0-(+)-s1/0-----|-ospf-ppp-net-|-s1/0-(+)-g0/0-------/     \--------g0/0-(+)-g1/1---[=] |
-192.168.3.0/24 |  DR              10.0.30.0/30       DR|g1/1       |              |       R5-id_5.5.5.5                     R6-id_6.6.6.6  |
-               |    R3-id_3.3.3.3                    R4|id_4.4.4.4 |              `-------------------ospf-broadcast-net-------------------` 
-               `---------------ospf-broadcast-net------|-----------`
-                                                      [=]192.168.4.0/24
+                                                          WAN 144.14.14.1
+                                                           |
+                   .--------------AREA 0-------------------|-----------.
+                   |                                       |           |
+                   |                                       |           |
+                   |  DR         DR                BDR   g0/0   DR     |
+192.168.2.0 [=]----- g1/1-(R2)-g0/0 -------------- g1/1-(R1)-f1/0 -----------[=] 172.16.1.1
+                   |       f1/0         .10.             g2/2          |      
+                   |     BDR|                             |BDR         |
+                   |        | .20.                        |            |
+                   |        |         10.0.X.0/30    .40. |            |
+                   |      DR|                             |DR          |
+                   |       f1/0         .30.             g2/2          |
+192.168.3.0 [=]----- g1/1-(R3)-g0/0 --------------- g0/0-(R4)-s1/0 ----------[=] 192.168.4.0
+                   |  DR        BDR                 DR    g1/1         |
+                   |                                       |DR         |
+                   |                                       |           |
+                   `--------------OSPF BROADCAST NET-------|-----------`
+                                                           |
+                                              OSPF PPP NET | 10.0.50.0/30
+                                                           |
+                   .--------------AREA 1-------------------|--------.
+                   |                                      s1/0      |
+                   |     (R8)-g0/0 -----.     .----- g0/0-(R5)      |
+                   |           DR        \   /    DROther           |
+                   |                      \ /                       |
+                   |                      [=] 172.16.0.0/24         |
+                   |                      / \                       |
+                   |           BDR       /   \    DROther       DR  |
+            [=]----- g1/1-(R7)-g0/0 ----`     `----- g0/0-(R6)-g1/1 -----[=]
+                   |                                                |
+                   `--------------OSPF BROADCAST NET----------------`
+
                                                                                 
-  R2#show ip ospf database                                                       *Routes cost calculation (reference-bw 100000):
+R2#show ip ospf database                                                        *Routes cost calculation (reference-bw 100000):
  .-------------------------------------.                                        ..........................................................
  | LSDB (area0)                        |       .---routers generate-.           | Route 1    = R1_g1/1 -> R2_g1/1_192.168.2.0            |
  |           Router LSAs               |       | RID:3.3.3.3        |           |  Cost 200  =   100   +    100                          |
@@ -74,7 +91,7 @@ R1(config-router)#network 172.16.1.2 0.0.0.0 area 0
 R1(config-router)#passive-interface f1/0
 R1(config-router)#default-information originate
 R1(config-router)#router-id 1.1.1.1
-R1(config-router)#maximum-path 8                          //Change load-balancing pathes from 4 to 8
+R1(config-router)#maximum-path 8                          //Change load-balancing paths from 4 to 8
 R1(config-router)#distance 85                             //Change administrative distance from 110 to 85
 R1(config-router)#auto-cost reference-bandwidth 100000    //Default is 100Mbits/s
 R1(config-router)#passive-interface default               //Set all interfaces to passive, then
@@ -83,12 +100,12 @@ R1(config-router)#shutdown                                //Shut the OSPF proces
 
 R1(config)#interface g1/1
 R1(config-if)#ip ospf 1 area 0                            //Active OSPF directly on an interface
-R1(config-if)#ip ospf cost <1-65535>                      //Manualy set the interface OSPF cost, or
+R1(config-if)#ip ospf cost <1-65535>                      //Manually set the interface OSPF cost, or
 R1(config-if)#bandwidth <1-10000000>                      //Change the interface bandwidth (It won't change speed of the interface)
-R1(config-if)#ip ospf priority <0-255>                    //Change interface priority (defualt is 1)
+R1(config-if)#ip ospf priority <0-255>                    //Change interface priority (default is 1)
 R1(config-if)#ip ospf hello-interval <1-65535>            //Change Hello message sending interval (default 10s)
 R1(config-if)#ip ospf dead-interval <1-65535>             //Change Dead timer-count (default 40s)
-R1(config-if)#ip ospf network broadcast                   //Set as broadcast OSPF network. Ohter types are point-to-point, non-broadcast, and point-to-multipoint
+R1(config-if)#ip ospf network broadcast                   //Set as broadcast OSPF network. Other types are point-to-point, non-broadcast, and point-to-multipoint
 R1(config-if)#ip ospf authentication-key <string>         //Set password for OSPF neighbors communication
 R1(config-if)#ip ospf authentication                      //Enable
 ```
