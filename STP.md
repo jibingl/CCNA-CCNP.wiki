@@ -1,4 +1,4 @@
-# Spanning Tree Protocol (Part 1)
+#  🌲 STP (802.1D)
 
 ### **Q: What is STP and why it's needed?**
 Forming a loop-free switch network (layer 2). STP blocks data traffic at specific switchport interfaces, so a data packet won't travel back to its source.
@@ -37,22 +37,7 @@ Election (*Lowest*)                 | --> | --> | --> | --> |
 3 - A **Designated Port** per segment | Root Cost | Local BID | Local Port ID |
 > Default _bridge priority_ is 32768 on all switches, so the MAC address is used as the tie-breaker to determine the _root bridge_.
 
----
-
-### BID Format
-
-`Bridge ID` = `Bridge Priority (4-bit)` + `Extended System ID (VLAN #) (12-bit)` + `MAC Address (32-bit)`  
-
-Value of BP = [ 32768|0 ] + [ 16384|0 ] + [ 8192|0 ] + [ 4096|0 ]  
-> Example: If BP sets to 1001, value of BP is (32768+0+0+4096).
-```
-       Bridge Priority      |         Extended System ID (VLAN #)
-+------+------+------+------+------+------+------+------+------+------+------+------+------+------+------+------+
-|32768 |16384 |8192  |4096  | 2048 | 1024 |  512 |  256 |  128 |  64  |  32  |  16  |   8  |   4  |   2  |   1  |
-```
-
-## 🌲 STP (802.1D)
-
+Example of 4 switches:
 ```
         root-bridge                       
         SW1-BID_32769                        SW2-BID_32769
@@ -67,9 +52,32 @@ Value of BP = [ 32768|0 ] + [ 16384|0 ] + [ 8192|0 ] + [ 4096|0 ]
          SW3-BID_32769                       SW4-BID_32769
          MAC_c.c.c                           MAC_d.d.d
 ```
+
 ---
 
-## 🌲 RSTP (802.1W)
+### **Q: How does a BID format look like?**
+
+`Bridge ID` = `Bridge Priority (4-bit)` + `Extended System ID (VLAN #) (12-bit)` + `MAC Address (32-bit)`  
+
+Value of BP = [ 32768|0 ] + [ 16384|0 ] + [ 8192|0 ] + [ 4096|0 ]  
+> Example: If BP sets to 1001, value of BP is (32768+0+0+4096).
+```
+       Bridge Priority      |         Extended System ID (VLAN #)
++------+------+------+------+------+------+------+------+------+------+------+------+------+------+------+------+
+|32768 |16384 |8192  |4096  | 2048 | 1024 |  512 |  256 |  128 |  64  |  32  |  16  |   8  |   4  |   2  |   1  |
+```
+
+---
+
+# 🌲 RSTP (802.1W)
+
+### Interfaces States
+Interfaces States | discarding | learning | forwarding |
+---|---|---|---|
+BPDUs | receive | receive/forward | send/receive | 
+Data | drop | only learn MAC | send/receive/learn MAC |
+Timer | N/A | 15s | N/A |
+
 
 ```
         root-bridge (primary)                     (root secondary)
@@ -86,12 +94,6 @@ Value of BP = [ 32768|0 ] + [ 16384|0 ] + [ 8192|0 ] + [ 4096|0 ]
          SW3-BID_32769                           SW4-BID_32769
          MAC_c.c.c                               MAC_d.d.d
 ```
-### Interfaces States
-Interfaces States | discarding | learning | forwarding |
----|---|---|---|
-BPDUs | receive | receive/forward | send/receive | 
-Data | drop | only learn MAC | send/receive/learn MAC |
-Timer | N/A | 15s | N/A |
 
 ### RSTP _vs_ STP
 Paras | Hello Originated | Hello Timer | BPDU Age | BPDU dst_MAC |
@@ -109,7 +111,7 @@ Speed | STP Cost | RSTP Cost |
 100 Gbps |X|200|
 1 Tbps |X|20|
 
-## 🌲 Spanning Tree Load-Balancing
+# 🌲 Spanning Tree Load-Balancing
 PVST/PVST+ stands for Per-VLAN Spanning Tree which can be used to balance layer 2 traffic by implying different STP setting on each VLAN.
 ```
                             PC_vlan10                 root-B     PC_vlan10
