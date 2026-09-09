@@ -14,10 +14,7 @@ BYTES          14           20            20                 1460               
 
 ## MTU and Frame Sizes
 
-<html>
-<body>
-<!--StartFragment-->
-
+Following table shows the size of different VLAN frames with a standard IP MTU.
 Component | MTU / Size (Bytes) | Description
 -- | -- | --
 Standard IP MTU | 1500 | The maximum size of the IP packet (payload).
@@ -25,9 +22,6 @@ Untagged Frame Size | 1518 | Standard Ethernet frame including headers and trail
 VLAN-Tagged Frame Size | 1522 | Standard frame (1518) plus the **4-byte VLAN tag**.
 QinQ (Double Tagging) | 1526 | Standard frame plus two VLAN tags (4 + 4 bytes).
 
-<!--EndFragment-->
-</body>
-</html>
 
 
 ## Packet Unit Size
