@@ -20,7 +20,7 @@ TCP MSS |  | 536 | Maximum TCP payload size, excluding TCP header, without **fra
 
 ## Frame Size with Default MTU
 
-Following table shows the size of different VLAN frames with a default IP MTU (1500 bytes).
+Following table shows size of different VLAN frames with a default IP MTU (1500 bytes).
 
 | - | Size (Bytes) | Description
 ---|---|---
