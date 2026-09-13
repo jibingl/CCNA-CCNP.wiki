@@ -8,7 +8,6 @@
 FRAME    | Eth-Header |  IP-Header |  TCP-Header |        Data payload       | Eth-trailer|
          +------------+------------+-------------+---------------------------+------------+
 BYTES          14           20            20                 1460                  4
-
 ```
 - IP MTU determines the maximum packet size allowed without **fragmentation**, or **drop** if `DF` bit is set in the IP header.
 - Ethernet MTU determines the maximum packet size allowed without **dropped**.
