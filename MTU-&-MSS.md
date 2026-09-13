@@ -1,4 +1,4 @@
-# Maximum Transmission Unit & Maximum Segment Size
+## Relationship
 
 ```text
                       <--------------------------- IP MTU ------------------->
@@ -14,7 +14,7 @@ BYTES          14           20            20                 1460               
 - In layer 2, if a packet size is larger than Ethernet MTU, if will be **dropped**.
 - IP MTU can smaller than Ethernet MTU, otherwise frame will be dropped in layer 2.
 
-## MTU/MSS Size
+## Size
 
 MTU/MSS | Size (Bytes) | Default (Byte) | Description
 -- | -- | -- | --
