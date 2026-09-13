@@ -10,15 +10,15 @@ FRAME    | Eth-Header |  IP-Header |  TCP-Header |        Data payload       | E
 BYTES          14           20            20                 1460                  4
 
 ```
-- In layer 3, if a packet size is larger than IP MTU, it will be **fragmented**, or **dropped** if `DF` bit is set in the IP header.
-- In layer 2, if a packet size is larger than Ethernet MTU, if will be **dropped**.
+- IP MTU determines the maximum packet size allowed without **fragmentation**, or **drop** if `DF` bit is set in the IP header.
+- Ethernet MTU determines the maximum packet size allowed without **dropped**.
 - IP MTU can smaller than Ethernet MTU, otherwise frame will be dropped in layer 2.
 
 ## Size
 
 MTU/MSS | Size (Bytes) | Default (Byte) | Description
 -- | -- | -- | --
-IP MTU | 64 - 9600 | 1500 | The maximum allowed size of a IP packet
+IP MTU | 68 - 9600 | 1500 | The maximum allowed size of a IP packet
 Ethernet MTU | 64 - 9600 | 1500 | The maximum allowed size of an Ethernet frame without Ethernet header
 TCP MSS |  | 1460 | 
 
