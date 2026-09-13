@@ -12,6 +12,7 @@ BYTES          14           20            20                 1460               
 ```
 - In layer 3, if a packet size is larger than IP MTU, it will be **fragmented**, or **dropped** if `DF` bit is set in the IP header.
 - In layer 2, if a packet size is larger than Ethernet MTU, if will be **dropped**.
+- IP MTU can smaller than Ethernet MTU, otherwise frame will be dropped in layer 2.
 
 ## MTU/MSS Size
 
