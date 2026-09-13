@@ -10,11 +10,11 @@ FRAME    | Eth-Header |  IP-Header |  TCP-Header |        Data payload       | E
 BYTES          14           20            20                 1460                  4
 ```
 
-MTU/MSS | Size (Bytes) | Default (Byte) | Description
+Bytes | Size | Default (IP/IPv6) | Description
 -- | -- | -- | --
 IP MTU | 68 - 9600 | 1500 | The maximum size of entire IP packet without **fragmentation**, or **drop** if `DF` bit is set in the IP header.
 Ethernet MTU | 64 - 9600 | 1500 | The maximum Ethernet payload size, excluding Ethernet header, without **dropped**.
-TCP MSS |  | 536 | Maximum TCP payload size, excluding TCP header, without **fragmentation**.
+TCP MSS |  | 536f/1220 | Maximum TCP payload size, excluding TCP header, without **fragmentation**.
 
 - IP MTU can smaller than Ethernet MTU, otherwise frame will be dropped in layer 2.
 
