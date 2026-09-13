@@ -17,6 +17,7 @@ Ethernet MTU | 64 - 9600 | 1500 | The maximum Ethernet payload size, excluding E
 TCP MSS | 28 - 9560 | 536/1220 | Maximum TCP payload size, excluding TCP header, without **fragmentation**.
 
 - IP MTU can smaller than Ethernet MTU, otherwise frame will be dropped in layer 2.
+- Cisco router defines MSS in a local link as 536 bytes while 1460 bytes for remote connection.
 
 ## Frame Size with Default MTU
 
