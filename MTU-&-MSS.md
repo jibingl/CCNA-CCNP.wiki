@@ -31,6 +31,7 @@ Untagged Frame Size | 1518 | Standard Ethernet frame including headers and trail
 VLAN-Tagged Frame Size | 1522 | Standard frame (1518) plus the **4-byte VLAN tag**.
 QinQ (Double Tagging) | 1526 | Standard frame plus two VLAN tags (4 + 4 bytes).
 
+---
 
 ## Packet Unit Size
 
