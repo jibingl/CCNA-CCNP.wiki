@@ -19,7 +19,7 @@ MTU/MSS | Size (Bytes) | Default (Byte) | Description
 -- | -- | -- | --
 IP MTU | 68 - 9600 | 1500 | The maximum allowed size of a IP packet
 Ethernet MTU | 64 - 9600 | 1500 | The maximum allowed size of an Ethernet frame without Ethernet header
-TCP MSS |  | 1460 | 
+TCP MSS |  | 1460 | Maximum TCP payload size, excluding TCP header
 
 ## Frame Size with Default MTU
 
