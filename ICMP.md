@@ -79,3 +79,18 @@ Code | Description
    |     Data (IP header & first 64 bits of IP payload) ...
    +-+-+-+-+-
 ```
+
+### 4. Time Exceeded
+```txt
+    0                   1                   2                   3
+    0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |       11       |      0/1     |          Checksum             |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |                              Unused                           |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |     Data (IP header & first 64 bits of IP payload) ...
+   +-+-+-+-+-
+```
+- Code 0 is TTL time out
+- Code 1 is fragment reassembly time out
