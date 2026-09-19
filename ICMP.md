@@ -1,6 +1,6 @@
 # Internet Control Message Protocol
 
-### ICMP Header
+## ICMP Header
 ICMPv4 and ICMPv6 have the same header format.
 ```txt
     0                   1                   2                   3
@@ -12,7 +12,9 @@ ICMPv4 and ICMPv6 have the same header format.
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 
-### Echo & Echo Reply Message
+---
+
+### ICMP Echo & Echo Reply
 #### ICMPv4
 ```txt
     0                   1                   2                   3
@@ -22,7 +24,7 @@ ICMPv4 and ICMPv6 have the same header format.
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
    |           Identifier          |        Sequence Number        |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-   |     Data ...
+   |     Data (echo message) ...
    +-+-+-+-+-
 ```
 > The data received in the echo message must be returned in the echo reply message.
@@ -36,7 +38,21 @@ ICMPv4 and ICMPv6 have the same header format.
       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
       |           Identifier          |        Sequence Number        |
       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-      |     Data ...
+      |     Data (echo message) ...
       +-+-+-+-+-
 ```
 > The data received in the echo message must be returned in the echo reply message.
+
+### ICMP Error Messages
+#### ICMPv4
+```txt
+    0                   1                   2                   3
+    0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |     8 or 0    |      0        |          Checksum             |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |           Identifier          |        Sequence Number        |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |     Data (IP header & first 64 bits of IP payload) ...
+   +-+-+-+-+-
+```
