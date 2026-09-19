@@ -1,6 +1,6 @@
 Welcome!
 
-📢 Personal study notes of CCNA & CCNP. Contents come from the YouTube channel [Jeremy's IT Lab](https://www.youtube.com/c/JeremysITLab), Cisco official docs and AI.
+📢 Personal study notes of CCNA & CCNP. Contents are from the YouTube channel [Jeremy's IT Lab](https://www.youtube.com/c/JeremysITLab), Cisco official docs and AI.
 
 
 ▶️ Router Boost Order:
