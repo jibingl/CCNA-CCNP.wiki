@@ -16,8 +16,7 @@ ICMPv4 and ICMPv6 have the same header format.
 
 ## ICMP Messages
 
-### 1. Echo Request & Echo Reply
-#### ICMPv4
+### 1. Echo Request & Reply
 ```txt
     0                   1                   2                   3
     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -31,22 +30,7 @@ ICMPv4 and ICMPv6 have the same header format.
 ```
 > The data received in the echo message must be returned in the echo reply message.
 
-#### ICMPv6
-```
-    0                   1                   2                   3
-    0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
-   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-   |   128 or 129  |      0        |          Checksum             |
-   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-   |           Identifier          |        Sequence Number        |
-   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-   |     Data (echo message) ...
-   +-+-+-+-+-
-```
-> The data received in the echo message must be returned in the echo reply message.
-
-### 2. Error Messages
-#### Destination Unreachable
+### 2. Destination Unreachable
 ```txt
     0                   1                   2                   3
     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -94,3 +78,17 @@ Code | Description
 ```
 - Code 0 is TTL time out
 - Code 1 is fragment reassembly time out
+
+## Type of ICMPv6
+Type | Description
+---|---
+1 | Destination Unreachable
+2 | Packet Too Big
+3 | Time Exceeded
+128 | Echo Request
+129 | Echo Reply
+133 | Router Solicitation (NDP)
+134 | Router Advertisement (NDP)
+135 | Neighbor Solicitation (NDP)
+136 | Neighbor Advertisement (NDP)
+137 | Redirect (NDP)
