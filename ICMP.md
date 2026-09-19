@@ -46,15 +46,23 @@ ICMPv4 and ICMPv6 have the same header format.
 > The data received in the echo message must be returned in the echo reply message.
 
 ### 2. Error Messages
-#### ICMPv4
+#### Destination Unreachable
 ```txt
     0                   1                   2                   3
     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-   |     8 or 0    |      0        |          Checksum             |
+   |       3       | 0/1/2/3/4/13  |          Checksum             |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
    |           Identifier          |        Sequence Number        |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
    |     Data (IP header & first 64 bits of IP payload) ...
    +-+-+-+-+-
 ```
+Code | Description
+---|---
+0 | Destination network unreachable
+1 | Destination host unreachable
+2 | Destination protocol unreachable
+3 | Destination port unreachable
+4 | Fragmentation needed and DF-bit set
+13 | Communication administratively prohibited
