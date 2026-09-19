@@ -14,7 +14,9 @@ ICMPv4 and ICMPv6 have the same header format.
 
 ---
 
-### ICMP Echo & Echo Reply
+## ICMP Messages
+
+### 1. Echo & Echo Reply
 #### ICMPv4
 ```txt
     0                   1                   2                   3
@@ -43,7 +45,7 @@ ICMPv4 and ICMPv6 have the same header format.
 ```
 > The data received in the echo message must be returned in the echo reply message.
 
-### ICMP Error Messages
+### 2. Error Messages
 #### ICMPv4
 ```txt
     0                   1                   2                   3
