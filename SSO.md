@@ -22,4 +22,4 @@ R1(config-red)# mode sso
 ```
 
 ## SSO HSRP
-**SSO HSRP** alters the default behavior of HRSP which allows a standby router to take over the active role, instead of a standby RP becoming active.  
+**SSO HSRP** alters the default behavior of HRSP which allows a **standby router** to take over the active role, instead of a **standby RP** becoming active.  
