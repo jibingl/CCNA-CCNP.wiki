@@ -45,17 +45,6 @@ By checking switchport role. For example, a non-designated port is supposed to d
     <td colspan="2">Listening -> Learning -> Forwarding</td>
     <td>Listening -> Blocking</td>
   </tr>
-  <tr>
-    <td>BPDUs</td>
-    <td>send/forward</td>
-    <td>receive</td>
-    <td>receive</td>
-  </tr>
-  <tr>
-    <td>Data</td>
-    <td colspan="2">receive/forward</td>
-    <td>drop</td>
-  </tr>
 </table>
 
 
