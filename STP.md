@@ -41,7 +41,7 @@ By checking switchport role. For example, a non-designated port is supposed to d
     <th>Non-Designated</th>
   </tr>
   <tr>
-    <td>Interface state</td>
+    <td>Interface states</td>
     <td colspan="2">Listening -> Learning -> Forwarding</td>
     <td>Listening -> Blocking</td>
   </tr>
