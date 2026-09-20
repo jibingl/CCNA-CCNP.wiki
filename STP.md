@@ -27,7 +27,7 @@ Among those fields, a BPDU is considered better than another due to:
 **Superior BPDU** | The root bridge ID | Root path cost | Sender bridge ID |
 
 > - The better a BPDU, the better the access to the best root bridge.  
-> - A bridge that receives a BPDU on a port better than the one it sends out, puts this port in blocking mode unless it is its root port.
+> - If a bridge receives a BPDU on a port better than BPDU it sends out, it puts the port in blocking mode unless it is the root port.
 
 
 ### **Q: How does STP decide interface states?**
