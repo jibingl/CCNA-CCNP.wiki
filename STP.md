@@ -3,6 +3,7 @@
 ### **Q: What is STP and why it's needed?**
 Forming a loop-free switch network (layer 2). STP blocks data traffic at specific switchport interfaces, so a data packet won't travel back to its source.
 
+
 ### **Q: How does STP block interfaces?**
 STP dynamically puts switchport into different states (as shown below) to receive, forward, or block data traffic.
 
@@ -13,6 +14,7 @@ Data              | drop     | drop            | only learn MAC | send/receive/l
 Timer             | N/A      | 15s             | 15s            | N/A |
 > **Listening** state is for an interface to wait for its final port role been decided.  
 > **Learning** state means to learn MAC addresses.
+
 
 ### **Q: What is a BPDU?**
 BPDU stands for Bridge Protocol Data Unit. They are STP management messages shared among switches. That is why switchports always accept BPDUs regardless.
@@ -27,14 +29,35 @@ Among those fields, a BPDU is considered better than another due to:
 > - The better a BPDU, the better the access to the best root bridge.  
 > - A bridge that receives a BPDU on a port better than the one it sends out, puts this port in blocking mode unless it is its root port.
 
+
 ### **Q: How does STP decide interface states?**
 By checking switchport role. For example, a non-designated port is supposed to drop data traffic, so it will be placed to blocking state eventually.
 
-Interface Role | Designated      | Root            | Non-Designated |
----------------|-----------------|-----------------|----------------|
-Interface state| Listening -> Learning -> Forwarding | Listening -> Blocking |
-BPDUs          | send/forward    | receive         | receive        |
-Data           | receive/forward | receive/forward | drop           |
+<table>
+  <tr>
+    <th>Interface Role</th>
+    <th>Designated</th>
+    <th>Root</th>
+    <th>Non-Designated</th>
+  </tr>
+  <tr>
+    <td>Interface state</td>
+    <td colspan="2">Listening -> Learning -> Forwarding</td>
+    <td>Listening -> Blocking</td>
+  </tr>
+  <tr>
+    <td>BPDUs</td>
+    <td>send/forward</td>
+    <td>receive</td>
+    <td>receive</td>
+  </tr>
+  <tr>
+    <td>Data</td>
+    <td colspan="2">receive/forward</td>
+    <td>drop</td>
+  </tr>
+</table>
+
 
 ### **Q: How a role being decided to a port?**
 Thru an election process (3-step), which follows an election rule to determine port roles.
@@ -67,6 +90,7 @@ Example of 4 switches:
 ```
 
 ---
+
 
 ### **Q: How does a BID format look like?**
 
