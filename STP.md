@@ -98,11 +98,11 @@ Value of BP = [ 32768|0 ] + [ 16384|0 ] + [ 8192|0 ] + [ 4096|0 ]
 # 🌲RSTP (802.1W)
 
 ### Interfaces States
-Interfaces States | discarding | learning | forwarding |
----|---|---|---|
-BPDUs | receive | receive/forward | send/receive | 
-Data | drop | only learn MAC | send/receive/learn MAC |
-Timer | N/A | 15s | N/A |
+Interfaces States | discarding | learning | forwarding
+---|---|---|---
+Data | drop | only learn MAC | send/receive/learn MAC
+BPDUs | receive | receive/forward | send/receive
+Timer | N/A | 15s | N/A
 
 ```
         root-bridge (primary)                     (root secondary)
@@ -121,10 +121,10 @@ Timer | N/A | 15s | N/A |
 ```
 
 ### RSTP _vs_ STP
-Paras | Hello Originated | Hello Timer | BPDU Age | BPDU dst_MAC |
-------|------------------|-------------|----------|--------------|
-STP/PVST | Root bridge | 2s | 10\*2s| 0180-c200-0000 |
-RSTP/PVST+ | All switches | 2s | 3\*2s | 0100-0ccc-cccd |
+Paras | Hello Originated | Hello Timer | BPDU Age | BPDU dst_MAC
+------|------------------|-------------|----------|-------------
+STP/PVST | Root bridge | 2s | 10\*2s | 0180-c200-0000
+RSTP/PVST+ | All switches | 2s | 3\*2s | 0100-0ccc-cccd
 
 ### Cost Table
 Speed | STP Cost | RSTP Cost |
