@@ -121,6 +121,10 @@ Timer | N/A | 15s | N/A
          MAC_c.c.c                               MAC_d.d.d
 ```
 
+---
+
+🌲RSTP vs STP
+
 ### Specifications
 Paras | Hello Originated | Hello Timer | BPDU Age | BPDU dst_MAC
 ------|------------------|-------------|----------|-------------
@@ -176,16 +180,8 @@ SW2(config)#spanning-tree vlan 10 root secondary
 
 ---
 
-# 🌲Other Learning Points
+# 🌲Features
 
-### **Q: What dose the command `spanning-tree vlan 1 root primary` do?**  
-__primary__ = set priority to 24576, or 4096 lower than the current Root Bridge (if setting the priority to 24576 wouldn't make this switch the Root).  
-
-### **Q: Can `primary` guarantee the Root?**  
-No. To guarantee the Root, set priority to zero by command `spanning-tree vlan 1 priority 0`.  
-
-
-### Features
  Features | Purposes | Implementations | Practically Enable on Ports
 :---:|---|---|---
 **PortFast** | Save convergence time of _listening_ & _learning_ stages | Start _forwarding_ immediately; if receiving BPDUs, disable PortFast.| Access ports
@@ -197,3 +193,12 @@ No. To guarantee the Root, set priority to zero by command `spanning-tree vlan 1
 
 > - _Uplinks_: (aka. uplink group) On a given bridge, it consists of the root port and all blocked ports that are not self-looped, like non-designated port & alter port.
 > - _RLQ PDU_: Root Link Query Protocol Data Unit. RLQ achieves a kind of ping for the root on a non-designated port and allowed to quickly confirm if the BPDU stored on a port is still valid or needs to be discarded.
+
+# 🌲Commands
+
+### **Q: What dose the command `spanning-tree vlan 1 root primary` do?**  
+__primary__ = set priority to 24576, or 4096 lower than the current Root Bridge (if setting the priority to 24576 wouldn't make this switch the Root).  
+
+### **Q: Can `primary` guarantee the Root?**  
+No. To guarantee the Root, set priority to zero by command `spanning-tree vlan 1 priority 0`.  
+
