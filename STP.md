@@ -30,10 +30,11 @@ Among those fields, a BPDU is considered better than another due to:
 ### **Q: How does STP decide interface states?**
 By checking switchport role. For example, a non-designated port is supposed to drop data traffic, so it will be placed to blocking state eventually.
 
-Interfaces Roles | Designated      | Root            | Non-Designated |
------------------|-----------------|-----------------|----------------|
-BPDUs            | send/forward    | receive         | receive        |
-Data             | receive/forward | receive/forward | drop           |
+Interface Role | Designated      | Root            | Non-Designated |
+---------------|-----------------|-----------------|----------------|
+Interface state| Listening -> Learning -> Forwarding | Listening -> Blocking |
+BPDUs          | send/forward    | receive         | receive        |
+Data           | receive/forward | receive/forward | drop           |
 
 ### **Q: How a role being decided to a port?**
 Thru an election process (3-step), which follows an election rule to determine port roles.
