@@ -141,12 +141,12 @@ PVST/PVST+ stands for Per-VLAN Spanning Tree which can be used to balance layer 
 ```
                             PC_vlan10                 root-B     PC_vlan10
                   SW1       |                          SW1       |                      SW1       
-ISP1------(+)-----[=]------[=]----PC_vlan20            [=]-d--r-[=]                     [=]-d--al[=]----PC_vlan20
-           |       | \    /                            d| \d   /al                      r| \d   /r 
+ISP1------(+)-----[=]------[=]----PC_vlan20            [=]-d--r-[=]                     [=]-d--a-[=]----PC_vlan20
+           |       | \    /                            d| \d   /a                       r| \d   /r 
            |       |   \/                               |   \/                           |   \/
            |       |   /\                               |   /\                           |   /\
-           |       | /    \                            r| /d   \r                       d| /d   \al
-ISP2------(+)-----[=]------[=]----PC_vlan20            [=]-d--al[=]                     [=]-d---r[=]----PC_vlan20
+           |       | /    \                            r| /d   \r                       d| /d   \a
+ISP2------(+)-----[=]------[=]----PC_vlan20            [=]-d--a-[=]                     [=]-d---r[=]----PC_vlan20
                   SW2       |                          SW2       |                       SW2
                             PC_vlan10                            PC_vlan10              root-B
 
