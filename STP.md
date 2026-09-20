@@ -11,6 +11,8 @@ Interfaces States | blocking | listening       | learning       | forwarding |
 BPDUs             | receive  | receive/forward | send/receive   | send/receive | 
 Data              | drop     | drop            | only learn MAC | send/receive/learn MAC |
 Timer             | N/A      | 15s             | 15s            | N/A |
+> **Listening** state is for an interface to wait for its final port role been decided.  
+> **Learning** state means to learn MAC addresses.
 
 ### **Q: What is a BPDU?**
 BPDU stands for Bridge Protocol Data Unit. They are STP management messages shared among switches. That is why switchports always accept BPDUs regardless.
