@@ -7,11 +7,11 @@ Forming a loop-free switch network (layer 2). STP blocks data traffic at specifi
 ### **Q: How does STP block interfaces?**
 STP dynamically puts switchport into different states (as shown below) to receive, forward, or block data traffic.
 
-Interfaces States | blocking | listening       | learning       | forwarding |
-------------------|----------|-----------------|----------------|------------|
-BPDUs             | receive  | receive/forward | send/receive   | send/receive | 
-Data              | drop     | drop            | only learn MAC | send/receive/learn MAC |
-Timer             | N/A      | 15s             | 15s            | N/A |
+Interfaces States | blocking | listening       | learning       | forwarding
+------------------|----------|-----------------|----------------|-----------
+Data              | drop     | drop            | only learn MAC | send/receive/learn MAC
+BPDUs             | receive  | receive/forward | send/receive   | send/receive
+Timer             | N/A      | 15s             | 15s            | N/A
 > **Listening** state is for an interface to wait for its final port role been decided.  
 > **Learning** state means to learn MAC addresses.
 
