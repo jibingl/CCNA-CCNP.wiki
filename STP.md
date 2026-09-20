@@ -104,6 +104,7 @@ Data | drop | only learn MAC | send/receive/learn MAC
 BPDUs | receive | receive/forward | send/receive
 Timer | N/A | 15s | N/A
 
+### Interface Roles
 ```
         root-bridge (primary)                     (root secondary)
         SW1-BID_24577                             SW2-BID_28673         
@@ -120,21 +121,21 @@ Timer | N/A | 15s | N/A
          MAC_c.c.c                               MAC_d.d.d
 ```
 
-### RSTP _vs_ STP
+### Specifications
 Paras | Hello Originated | Hello Timer | BPDU Age | BPDU dst_MAC
 ------|------------------|-------------|----------|-------------
 STP/PVST | Root bridge | 2s | 10\*2s | 0180-c200-0000
 RSTP/PVST+ | All switches | 2s | 3\*2s | 0100-0ccc-cccd
 
-### Cost Table
-Speed | STP Cost | RSTP Cost |
-------|----------|-----------|
-10 Mbps |100|2,000,000|
-100 Mbps |19|200,000|
-1 Gbps |4|20,000|
-10 Gbps |2|2,000|
-100 Gbps |X|200|
-1 Tbps |X|20|
+### Root Cost
+Speed | STP Cost | RSTP Cost
+---|---|---
+10 Mbps  | 100 | 2,000,000
+100 Mbps | 19  | 200,000
+1 Gbps   | 4   | 20,000
+10 Gbps  | 2   | 2,000
+100 Gbps | X   | 200
+1 Tbps   | X   | 20
 
 ---
 
