@@ -123,7 +123,7 @@ Timer | N/A | 15s | N/A
 
 ---
 
-🌲RSTP vs STP
+# 🌲RSTP vs STP
 
 ### Specifications
 Paras | Hello Originated | Hello Timer | BPDU Age | BPDU dst_MAC
@@ -157,29 +157,6 @@ Terminology | Full Names | IEEE | Explanations |
 
 ---
 
-# 🌲Spanning Tree Load-Balancing
-PVST/PVST+ stands for Per-VLAN Spanning Tree which can be used to balance layer 2 traffic by implying different STP setting on each VLAN.
-```
-                            PC_vlan10                 root-B     PC_vlan10
-                  SW1       |                          SW1       |                      SW1       
-ISP1------(+)-----[=]------[=]----PC_vlan20            [=]-d--r-[=]                     [=]-d--a-[=]----PC_vlan20
-           |       | \    /                            d| \d   /a                       r| \d   /r 
-           |       |   \/                               |   \/                           |   \/
-           |       |   /\                               |   /\                           |   /\
-           |       | /    \                            r| /d   \r                       d| /d   \a
-ISP2------(+)-----[=]------[=]----PC_vlan20            [=]-d--a-[=]                     [=]-d---r[=]----PC_vlan20
-                  SW2       |                          SW2       |                       SW2
-                            PC_vlan10                            PC_vlan10              root-B
-
-SW1(config)#spanning-tree vlan 10 root primary              //Set switch's BID as 24576 by default, or less than current-lowest BID by 4096.
-SW1(config)#spanning-tree vlan 20 root secondary            //Set switch's BID as 28672 by default.
-
-SW2(config)#spanning-tree vlan 20 root primary
-SW2(config)#spanning-tree vlan 10 root secondary
-```
-
----
-
 # 🌲Features
 
  Features | Purposes | Implementations | Practically Enable on Ports
@@ -194,7 +171,30 @@ SW2(config)#spanning-tree vlan 10 root secondary
 > - _Uplinks_: (aka. uplink group) On a given bridge, it consists of the root port and all blocked ports that are not self-looped, like non-designated port & alter port.
 > - _RLQ PDU_: Root Link Query Protocol Data Unit. RLQ achieves a kind of ping for the root on a non-designated port and allowed to quickly confirm if the BPDU stored on a port is still valid or needs to be discarded.
 
-# 🌲Commands
+---
+
+# 🌲Configuration
+
+### Load-Balancing
+PVST/PVST+ stands for Per-VLAN Spanning Tree which can be used to balance layer 2 traffic by implying different STP setting on each VLAN.
+```
+                            PC_vlan10                 root-B     PC_vlan10
+                  SW1       |                          SW1       |                      SW1       
+ISP1------(+)-----[=]------[=]----PC_vlan20            [=]-d--r-[=]                     [=]-d--a-[=]----PC_vlan20
+           |       | \    /                            d| \d   /a                       r| \d   /r 
+           |       |   \/                               |   \/                           |   \/
+           |       |   /\                               |   /\                           |   /\
+           |       | /    \                            r| /d   \r                       d| /d   \a
+ISP2------(+)-----[=]------[=]----PC_vlan20            [=]-d--a-[=]                     [=]-d---r[=]----PC_vlan20
+                  SW2       |                          SW2       |                       SW2
+                            PC_vlan10                            PC_vlan10              root-B
+
+SW1(config)#spanning-tree vlan 10 root primary              !Set switch's BID as 24576 by default, or less than current-lowest BID by 4096.
+SW1(config)#spanning-tree vlan 20 root secondary            !Set switch's BID as 28672 by default.
+
+SW2(config)#spanning-tree vlan 20 root primary
+SW2(config)#spanning-tree vlan 10 root secondary
+```
 
 ### **Q: What dose the command `spanning-tree vlan 1 root primary` do?**  
 __primary__ = set priority to 24576, or 4096 lower than the current Root Bridge (if setting the priority to 24576 wouldn't make this switch the Root).  
