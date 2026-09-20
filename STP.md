@@ -93,12 +93,12 @@ Timer | N/A | 15s | N/A |
         SW1-BID_24577                             SW2-BID_28673         
     ------[=]-g0/0----------------------------g1/0-[=]------            d: designated port
       f1/0 |   d                                r   | g0/0              r: root port
-       d   |                                        |   d               al: alternate port
+       d   |                                        |   d               a: alternate port
            |                                        |                   b: backup port
        r   |                                        |   r                           
-      f1/1 |   al                               d   | g0/0              UplinkFast: al-port move to forwarding immediately.
+      f1/1 |   a                                d   | g0/0              UplinkFast: al-port move to forwarding immediately.
     ------[=]-f1/2------------[Hub]-----------f1/1-[=]------            
-         al| f2/2              | |             f1/2 | b
+         a | f2/2              | |             f1/2 | b
            `-------------------` `------------------`   
          SW3-BID_32769                           SW4-BID_32769
          MAC_c.c.c                               MAC_d.d.d
