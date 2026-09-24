@@ -22,13 +22,13 @@ D      10.0.24.0/30 [90/3072] via 10.0.12.2, 00:06:35, GigabitEthernet0/0
 
 # Dynamic Routing Protocols
 ## Overview
-Class|Names|Algorithm      | Metric       |Admin-Distance  | Advertising-IP                   |Protocol-NO|ADs-Timer         |Balance-path|Route-table
------|-----|---------------|--------------|----------------|----------------------------------|-----------|------------------|------------|-----------
-IGP  |RIP  |Distance-vector|Hops(Max15)   |120             |255.255.255.255(v1); 224.0.0.9(v2)|           | 30s              |1-32(4)     |Only neighbors'
-IGP  |EIGRP|Distance-vector|Bandwith&delay|5-S; 90-I; 170-E| 224.0.0.10                       |0x58(88)   |                  |1-32(4)     |Only neighbors'
-IGP  |OSPF |Link-state(LSR)|Cost(100M/BW) |110             | 224.0.0.5(Hello); 224.0.0.6(DR)  |0x59(89)   |Hello-10s,Dead-40s|1-32(4)     |Whole network
-IGP  |IS-IS|Link-state(LSR)|Cost          |115             |                                  |0x7C(124)  |
-EGP  |BGP  |Path-vector    |              |20-e; 200-i     |
+Class|Names|Algorithm Type |ALgorithm Name| Metric       |Admin-Distance  | Advertising-IP                   |Protocol-NO|ADs-Timer         |Balance-path|Route-table
+---|---|---|---|---|---|---|---|---|---|---
+IGP  |RIP  |Distance-vector| |Hops(Max15)   |120             |255.255.255.255(v1); 224.0.0.9(v2)|           | 30s              |1-32(4)     |Only neighbors'
+IGP  |EIGRP|Distance-vector| Deffusing Update|Bandwith&delay |5-S; 90-I; 170-E| 224.0.0.10                       |0x58(88)   |                  |1-32(4)     |Only neighbors'
+IGP  |OSPF |Link-state(LSR)| Dijkstra's Shortest Path First (SPF) |Cost(100M/BW) |110             | 224.0.0.5(Hello); 224.0.0.6(DR)  |0x59(89)   |Hello-10s,Dead-40s|1-32(4)     |Whole network
+IGP  |IS-IS|Link-state(LSR)| |Cost          |115             |                                  |0x7C(124)  |
+EGP  |BGP  |Path-vector    | |              |20-e; 200-i     |
 
 **Important**: For RIP, EIGRP, and OSPF, `network` cmd doen't tell the router which networks to **advertise**, instead of which interfaces to **activate** routing-protocol on, and then the router will advertise the network prefix of those interfaces.
 *****
