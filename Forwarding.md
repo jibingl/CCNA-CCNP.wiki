@@ -100,7 +100,7 @@ Hybrid         | Separate                    | CPU           | NP (Network Proce
 ## CEF
 Cisco Express Forwarding uses an FIB to make forwarding decisions.
 
-**Example Network Topolgy**
+**Example Network Topology**
 
 ![image](https://github.com/user-attachments/assets/d1095427-14a5-4378-8da6-1dc11f26f36c)
 
