@@ -36,4 +36,12 @@ Code| Facility | Description| Example|
 - Strictly maps to YANG data models in the backend.
 - Data format is limited to JSON and XML.
 
+## RESTCONF vs NETCONF
 
+Dimension | NETCONF (RFC 6241) | RESTCONF (RFC 8040)
+---|---|---
+Transport | SSH (typically port 830) or TLS | HTTP / HTTPS (typically port 443)
+Data Encoding | XML only | JSON or XML
+Interaction Model | Stateful, session-based Remote Procedure Calls (RPCs) | Stateless, resource-oriented REST operations
+Operations | `<get>`, `<get-config>`, `<edit-config>`, `<commit>`, `<lock>` | `GET`, `POST`, `PUT`, `PATCH`, `DELETE`
+Transaction Style | Multi-step transaction (Lock → Edit → Validate → Commit → Unlock) | Single-step request (Immediate execution upon HTTP request receipt)
