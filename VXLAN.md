@@ -7,5 +7,5 @@ VXLAN is a network encapsulation technique to extend VLAN over layer 3 network. 
 |       New       |    New    |   UDP  | VXLAN  |    Original    |
 | Ethernet Header | IP Header | Header | Header | Ethernet Frame |
 +-----------------+
-       18             40                  24        
+       18             20           8       24        
 ```
