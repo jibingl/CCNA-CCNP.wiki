@@ -30,3 +30,10 @@ Code| Facility | Description| Example|
 3xx |redirection | Further action need to be taken in order to complete the request |**301 Moved Permanently** |
 4xx | client error| The request contains bad syntax or can't be fulfilled |**403 Unauthorized**; **404 Not Found** the resource |
 5xx | server error| The server failed to fulfill an apparently valid request |**500 Internal Server Error** can't handle the request |
+
+## RESTCONF
+- RESTCONF is a specific, standardized implementation of REST principles designed exclusively for network configuration and device management.
+- Strictly maps to YANG data models in the backend.
+- Data format is limited to JSON and XML.
+
+
