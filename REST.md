@@ -1,4 +1,4 @@
-# REST (Representational State Transfer)
+# Representational State Transfer
 REST or RESTful is a framework for APIs.
 
 ## CRUD
@@ -9,6 +9,10 @@ Create | Create new variable| POST|
 Read | Retrieve values of variable| GET|
 Update | Change the value of variable| PUT, PATCH| 
 Delete | Delete variable | DELETE|
+
+## REST APIs
+For REST APIs to instruct applications to communicate over network, networking protocol must be used to facilitate the communications. HTTP(s) is the most common choice.  
+> Note: REST APIs and HTTP are both stateless.
 
 ## HTTP
 URI Unified Resource Identifier: indicates the resource it is trying to access.  
@@ -26,7 +30,3 @@ Code| Facility | Description| Example|
 3xx |redirection | Further action need to be taken in order to complete the request |**301 Moved Permanently** |
 4xx | client error| The request contains bad syntax or can't be fulfilled |**403 Unauthorized**; **404 Not Found** the resource |
 5xx | server error| The server failed to fulfill an apparently valid request |**500 Internal Server Error** can't handle the request |
-
-## REST APIs
-For REST APIs to instruct applications to communicate over network, networking protocol must be used to facilitate the communications. HTTP(s) is the most common choice.  
-Note: REST APIs and HTTP are both stateless.
