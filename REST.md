@@ -37,6 +37,7 @@ Code| Facility | Description| Example|
 - Data format is limited to JSON and XML.
 
 ## RESTCONF vs NETCONF
+NETCONF and RESTCONF are both model-driven network management protocols that use YANG schemas to configure and monitor devices.
 
 Dimension | NETCONF (RFC 6241) | RESTCONF (RFC 8040)
 ---|---|---
