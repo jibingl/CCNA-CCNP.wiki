@@ -8,5 +8,5 @@ VXLAN is a network encapsulation technique to extend VLAN over layer 3 network. 
            |  Header  |    Header   | Header |  Header  |      Ethernet Frame      |     |
            +----------+-------------+--------+----------+--------------------------+-----+
 Bytes           14          20           8        24                                  4
-About          VTEP        VTEP        4798       VNI             Original
+About          VTEP        VTEP        4798       VNI          Original VLAN
 ```
