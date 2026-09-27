@@ -8,8 +8,8 @@ Internetwork control | 224.0.1.0/24
 Ad hoc | 224.0.2.0 - 224.0.255.255<br>224.3.0.0 - 224.4.255.255<br>233.252.0.0 - 233.255.255.255
 Source Specific Multicast | 232.0.0.0/8
 GLOP | 233.0.0.0 - 233.251.255.255
-Administratively scoped | 239.0.0.0/8
-
+Private range | 239.0.0.0/8
+> Private range is like private IPv4 address, 192.168.0.0/16.
 
 ## Well-known Addresses
 
