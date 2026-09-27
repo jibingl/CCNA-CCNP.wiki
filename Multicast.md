@@ -16,6 +16,82 @@ Private usage | 239.0.0.0/8
 
 ## Well-known Addresses
 
+<table>
+  <tr>
+    <th colspan=2>Multicast IP</th>
+    <th colspan=2>Multicast MAC</th>
+    <th>Multicast Group</th>
+  </tr>
+  <tr>
+    <td rowspan=10>224.0.0</td>
+    <td>.1</td>
+    <td rowspan=13>01:00:5E</td>
+    <td>00:00:01</td>
+    <td>All hosts</td>
+  </tr>
+  <tr>
+    <td>.2</td>
+    <td>00:00:02</td>
+    <td>All routers</td>
+  </tr>
+  <tr>
+    <td>.5</td>
+    <td>00:00:05</td>
+    <td>All OSPF routers</td>
+  </tr>
+  <tr>
+    <td>.6</td>
+    <td>00:00:06</td>
+    <td>All OSPF DRs</td>
+  </tr>
+  <tr>
+    <td>.9</td>
+    <td>00:00:09</td>
+    <td>All RIPv2 routers</td>
+  </tr>
+  <tr>
+    <td>.10</td>
+    <td>00:00:10</td>
+    <td>All EIGRP routers</td>
+  </tr>
+  <tr>
+    <td>.13</td>
+    <td>00:00:13</td>
+    <td>All PIM routers</td>
+  </tr>
+  <tr>
+    <td>.18</td>
+    <td>00:00:18</td>
+    <td>VRRP</td>
+  </tr>
+  <tr>
+    <td>.22</td>
+    <td>00:00:22</td>
+    <td>IGMPv3</td>
+  </tr>
+  <tr>
+    <td>.102</td>
+    <td>00:00:102</td>
+    <td>HSRPv2 and GLBP</td>
+  </tr>
+  <tr>
+    <td rowspan=3>224.0.1</td>
+    <td>.1</td>
+    <td>00:00:1</td>
+    <td>NTP</td>
+  </tr>
+  <tr>
+    <td>.39</td>
+    <td>00:00:39</td>
+    <td>Cisco-RP-Announce</td>
+  </tr>
+  <tr>
+    <td>.40</td>
+    <td>00:00:40</td>
+    <td>Cisco-RP-Discovery</td>
+  </tr>
+</table>
+
 Multicast IP | Multicast MAC | Description
 ---|---|---
 224.0.0.1 | 01:00:5E:00:00:01 | All hosts
