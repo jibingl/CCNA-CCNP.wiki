@@ -15,6 +15,7 @@ Private usage | 239.0.0.0/8
 > Private usage is like private IPv4 addresses, 192.168.0.0/16.
 
 ## Well-known Addresses
+A multicast IP maps to a multicast MAC: The lower 23 bits of multicast MAC address are copied from the lower 23 bits of multicast IP.
 
 <table>
   <tr>
@@ -91,5 +92,3 @@ Private usage | 239.0.0.0/8
     <td>Cisco-RP-Discovery</td>
   </tr>
 </table>
-
-> The lower 23 bits of multicast MAC address are copied from the lower 23 bits of multicast IP.
