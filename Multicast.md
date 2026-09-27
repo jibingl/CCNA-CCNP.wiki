@@ -1,8 +1,8 @@
 ## Range
 Layer | Address Range | Notes
 ---|---|---
-IPv4 | 224.0.0.0 - 239.255.255.255 | The first 4-bit is 1110.
-MAC | 01:00:5E:00:00:00 - 01:00:5E:7F:FF:FF | The lower 4-bit of the first byte is 1;<br>The 25th bit is 0.
+Layer 3 | 224.0.0.0 - 239.255.255.255 | The first 4-bit is 1110.
+Layer 2 | 01:00:5E:00:00:00 - 01:00:5E:7F:FF:FF | The lower 4-bit of the first byte is 1;<br>The 25th bit is 0.
 
 Designation | Multicast Address Range
 ---|---
