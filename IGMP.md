@@ -1,2 +1,8 @@
 # Internet Group Management Protocol
 IGMP is designed to manage multicast traffic, like video streams, between end devices and local multicast routers within a LAN.
+
+Version | Key Features
+---|---
+v1 | Request to join a multicast group
+v2 | Request to join or leave a multicast group
+v3 | Request specific multicast sources
