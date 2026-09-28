@@ -7,6 +7,4 @@ v1 | Request to join a multicast group
 v2 | Request to join or leave a multicast group
 v3 | Request specific multicast sources
 
-239.255.1.1
-
-01:00:5E:7F:01:01
+- Host sends a join message to 239.255.1.1, and add 01:00:5E:7F:01:01 as its MAC address.
