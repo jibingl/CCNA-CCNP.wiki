@@ -8,3 +8,6 @@ v2 | Request to join or leave a multicast group
 v3 | Request specific multicast sources
 
 - Host sends a join message to 239.255.1.1, and add 01:00:5E:7F:01:01 as its MAC address.
+
+## ICMP Snooping
+It is configured on a switch connecting local end hosts to reduce multicast traffic on the switch.
