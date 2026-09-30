@@ -31,8 +31,9 @@ IGP  |IS-IS|Link-state(LSR)| |Cost          |115             |                  
 EGP  |BGP  |Path-vector    | |              |20-e; 200-i     |
 
 **Important**: For RIP, EIGRP, and OSPF, `network` command doesn't tell the router which networks to **advertise**; instead, which interface to **activate** routing protocol, and then the router advertises the network prefix of the interface.
-*****
-## RIP (Route Information Protocol) & EIGRP (Enhanced Interior Gateway Routing Protocol)
+
+
+## RIP & EIGRP
 ```
 172.16.1.0/28                192.168.2.0/24
   .14|g2/0     10.0.12.0/30        |       
@@ -46,7 +47,7 @@ EGP  |BGP  |Path-vector    | |              |20-e; 200-i     |
      |         10.0.34.0/30        |       
 192.168.3.0/25               192.168.4.0/24
 ```
-#### _RIP (RIPv1, RIPv2, RIPng)_
+### RIP (Route Information Protocol) (RIPv1, RIPv2, RIPng)
 RIPv1 dosn't support classless/CIDR IP, it means that 10.1.1.0/24 will be become 10.0.0.0  
 One router = One hop  
 Routing ads Messages: request and response.
@@ -59,7 +60,7 @@ R1(config-router)#network 172.16.0.0                //Activate RIP on the interf
 R1(config-router)#passive-interface g2/0            //Stop sending RIP ads out of the specified interface (g2/0)
 R1(config-router)#defualt-information originate     //Ad default gateway out to other RIP adjacent routers
 ```
-#### _EIGRP_
+### EIGRP (Enhanced Interior Gateway Routing Protocol)
 EIGRP is a Hybrid distance-vector routing protocol.  
 Metric calculates bandwith(K1) and delay(K3) by default.
 ```
