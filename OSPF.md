@@ -85,9 +85,9 @@ R2#show ip ospf database
 ```
 > Cost = Reference Bandwidth / Exit-Interface Bandwidth  
 > Routes cost calculation (Reference bandwidth 100000):
-> 1. Form R1 to 192.168.20 costs 200 - R1 g1/1 (100) + R2 g1/1 (100)
-> 2. From R1 to R2 costs 101 - R1 g1/1 (100) + R2 loopback (1)
-> 3. From R1 to 192.168.3.0 costs 1200 - R1 g1/1 (100) + R2 f1/0 (1000) + R3 g1/1 (100)
+> 1. Form R1 to 192.168.2.0 costs 200 = R1 g1/1 (100) + R2 g1/1 (100)
+> 2. From R1 to R2 costs 101 = R1 g1/1 (100) + R2 loopback (1)
+> 3. From R1 to 192.168.3.0 costs 1200 = R1 g1/1 (100) + R2 f1/0 (1000) + R3 g1/1 (100)
 
 
 CLI configuration example:
