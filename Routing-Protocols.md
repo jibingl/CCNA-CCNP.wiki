@@ -1,11 +1,11 @@
 # Static Routing
-## Syntax
 ```
-Router(config)#ip route <dest-address> <dest-mask> {<next-hop-IP | exit-interface>} [distance-metric<1-255>]
+Router(config)#ip route DST_NET_IP DST_NET_MASK {NEXT_HOP_IP | EXIT_INTERFACE} [ADMIN_DISTANCE<1-255>]
 ```
 
 ## Floating Static Routes
-By chaning the AD of a static route, make it less preferred than routes learned by a dynamic routing protocol to the same destination (make sure the AD is higher than the dynamic routing protocol's AD)  
+By changing the AD of a static route, make it less preferred than routes learned by a dynamic routing protocol to the same destination (make sure the AD is higher than the dynamic routing protocol's AD)  
+
 Example:
 ```
 R1(config)#ip route 10.0.0.0 255.0.0.0 10.0.13.2 100
@@ -18,10 +18,10 @@ S      10.0.0.0/8 [100/0] via 10.0.13.2
 D      10.0.24.0/30 [90/3072] via 10.0.12.2, 00:06:35, GigabitEthernet0/0
 ```
 
+---
 
+# Dynamic Routing
 
-# Dynamic Routing Protocols
-## Overview
 Class|Names|Algorithm Type |ALgorithm Name| Metric       |Admin-Distance  | Advertising-IP                   |Protocol-NO|ADs-Timer         |Balance-path|Route-table
 ---|---|---|---|---|---|---|---|---|---|---
 IGP  |RIP  |Distance-vector| |Hops(Max15)   |120             |255.255.255.255(v1); 224.0.0.9(v2)|           | 30s              |1-32(4)     |Only neighbors'
@@ -30,7 +30,7 @@ IGP  |OSPF |Link-state(LSR)| Dijkstra's Shortest Path First (SPF) |Cost(100M/BW)
 IGP  |IS-IS|Link-state(LSR)| |Cost          |115             |                                  |0x7C(124)  |
 EGP  |BGP  |Path-vector    | |              |20-e; 200-i     |
 
-**Important**: For RIP, EIGRP, and OSPF, `network` cmd doen't tell the router which networks to **advertise**, instead of which interfaces to **activate** routing-protocol on, and then the router will advertise the network prefix of those interfaces.
+**Important**: For RIP, EIGRP, and OSPF, `network` command doesn't tell the router which networks to **advertise**; instead, which interface to **activate** routing protocol, and then the router advertises the network prefix of the interface.
 *****
 ## RIP (Route Information Protocol) & EIGRP (Enhanced Interior Gateway Routing Protocol)
 ```
