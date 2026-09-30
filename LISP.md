@@ -1,9 +1,14 @@
 # Locator/Identifier Separation Protocol
+[RFC 9299](https://www.rfc-editor.org/info/rfc9299/#section-3.2-9.6)
 
-In traditional IP networking, an IP address acts as both an identifier (who the device is) and a locator (where the device is physically connected to the network).  
-LISP splits those functions into two separate namespaces:
-- Endpoint Identifier (EID): The IP address assigned to local hosts and devices. These are used for end-to-end connections and sockets, remaining unchanged even if the device moves to a different network.
-- Routing Locator (RLOC): The globally routable IP address assigned to routers (specifically Egress Tunnel Routers, or ETRs). RLOCs are used to route and forward packets across the core network infrastructure.
+In traditional IP networking, an IP address acts as both an identifier (who the device is) and a locator (where the device is physically connected to the network).
+
+LISP creates two separate namespaces, Endpoint Identifiers (EIDs) and Routing Locators (RLOCs). Both are syntactically identical to the current IPv4 and IPv6 addresses. However, 
+- EIDs are used to uniquely identify nodes irrespective of their topological location and are typically routed intra-domain. 
+- RLOCs are assigned topologically to network attachment points and are typically routed inter-domain. 
+
+With LISP, the edge of the Internet (where the nodes are connected) and the core (where inter-domain routing occurs) can be logically separated. LISP-capable routers interconnect the two logical spaces. LISP also introduces a database, called the Mapping System, to store and retrieve mappings between identity and location. LISP-capable routers exchange packets over the Internet core by encapsulating them to the appropriate location.
+
 
 ### Architecture and Traffic Flow
 ```
