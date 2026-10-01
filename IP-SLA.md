@@ -1,6 +1,6 @@
 # IP Service Level Agreement
 
-To setup an IP SLA, configure its operation number, operation type, and schedule (start and stop).
+To setup an IP SLA, configure its **operation number**, **operation type**, and **schedule** (start and stop).
 
 Output of `show ip sla application`
 
