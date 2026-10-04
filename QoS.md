@@ -15,11 +15,11 @@ TRUST_BOUNDARY           CLASSIFICATION  POLICING    QUEUING          SCHEDULING
 ## Classification
 Classification gives **priority** to certain types of traffic over others.  
 
-#### 1. Identify traffic   
+#### 1. Identifying traffic   
 - ACLs 
 - NBAR (Network Based Application Recognition) inspects layer 3, layer 4, and up to layer 7.  
 
-#### 2. Priority
+#### 2. Prioritizing
 - **PCP/CoS** (Priority Code Point/Class of Service) of 802.1q tag (layer 2).  
 
     PCP Value | Priority | Traffic Types
