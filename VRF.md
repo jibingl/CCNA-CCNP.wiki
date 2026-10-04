@@ -13,33 +13,32 @@ In this topology, **VRF** separates network traffic for customer Gym and School.
 
 #### ISP-1
 ```
-ip vrf GYM                                                //Create a virtual router instance named GYM
-ip vrf SCHOOL                                             //Create a virtual router instance named SCHOOL
+! Create virtual router instances for Gym and School
+ip vrf GYM
+ip vrf SCHOOL
 
+! Assign the interface to virtual router instance GYM
 interface Ethernet 0/1
  description GYM
- ip vrf forwarding GYM                                    //Assign this interface to virtual router GYM
+ ip vrf forwarding GYM
  ip address 61.201.1.1 255.255.255.248
+ ip ospf 11 area 1
 
+! Assign a sub-interface to virtual router GYM
 interface Ethernet 0/0.11
  description GYM
  encapsulation dot1q 11
- ip vrf forwarding GYM                                    //Assign this sub-interface to virtual router GYM
+ ip vrf forwarding GYM
  ip address 10.1.1.1 255.255.255.252
+ ip ospf 11 area 1
 
+! Assign a sub-interface to virtual router SCHOOL
 interface Ethernet 0/0.12
  description SCHOOL
  encapsulation dot1q 12
- ip vrf forwarding SCHOOL                                 //Assign this sub-interface to virtual router SCHOOL
+ ip vrf forwarding SCHOOL
  ip address 10.1.1.1 255.255.255.252
-
-router ospf 11 vrf GYM                                    //An OSPF process 11 for virtual router GYM
- network 10.1.1.0 0.0.0.255 area 1
- network 61.201.1.0 0.0.0.255 area 1
-
-router ospf 22 vrf SCHOOL                                 //An OSPF process 22 for virtual router SCHOOL
- network 10.1.1.0 0.0.0.255 area 1
- network 61.201.1.0 0.0.0.255 area 1
+ ip ospf 22 area 1
 ```
 
 #### ISP-2
