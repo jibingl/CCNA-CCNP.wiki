@@ -2,7 +2,7 @@
 
 ```
 TRUST_BOUNDARY           CLASSIFICATION  POLICING    QUEUING          SCHEDULING                SHAPING
-     ┆                                   ┌─rate─┐     (FIFO)
+                                         ┌─rate─┐     (FIFO)
      ┆                .─ Vo Vo Vo Vo Vo  │      │ -- Vo3 Vo2 Vo1 -----LLQ/SPQ--10%--------.
      ┆               / ─ Vi Vi Vi Vi Vi  │ Drop │ -- Vi3 Vi2 Vi1 -----CBWFQ----20%---|--\  \    ┌───rate───┐
   Ingress--Routing---- ─ Vis Vis Vis Vis │  or  │ -- Vis3 Vis2 Vis1 --CBWFQ----15%---|----------│Buffering │---Egress
