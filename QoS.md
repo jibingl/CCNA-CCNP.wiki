@@ -19,34 +19,34 @@ Ways to classifying traffic:
 - #2 NBAR (Network Based Application Recognition) inspects layer 3, layer 4, and up to layer 7.  
 - #3 **PCP/CoS** (Priority Code Point/Class of Service) of 802.1q tag (layer 2).  
 
-    PCP-value | Traffic-types
-    ----------|--------------
-    0 (000)   | Best effort (default)
-    1 (001)   | Backgroud
-    2 (002)   | Excellent effort
-    3 (003)   | Critical applications
-    4 (004)   | Video
-    5 (005)   | Voice
-    6 (006)   | Internetwork control
-    7 (007)   | Network control
+    PCP Value | Priority | Traffic Types
+    ----------|----------|----
+    0 (000)   | 1 (default) |Best effort (default)
+    1 (001)   | 0 (lowest) |Background
+    2 (002)   | 2 |Excellent effort
+    3 (003)   | 3 |Critical applications
+    4 (004)   | 4 |Video
+    5 (005)   | 5 |Voice
+    6 (006)   | 6 |Internetwork control
+    7 (007)   | 7 (highest) |Network control
 
 - #4 **DSCP** (Differentiated Service Code Point) of IP header (layer 3).  
 
     Traffic-types |DSCP-value |Description
     --------------|-----------|-----------
-    DF(Defualt Forwarding)  |  0 (000000)        |  Best effort
+    DF(Default Forwarding)  |  0 (000000)        |  Best effort
     EF(Expedited Forwarding)|  46 (101110)       |  Low loss/latency/jitter; Voice traffic
-    AF(Assured Forwarding)  |  12-values (bbbbb0)|  4-classe with 3-level drop-precedences; Interactive video AF4x; Streaming video AF3x; High priority data AF2x
+    AF(Assured Forwarding)  |  12-values (bbbbb0)|  4-class priority with 3-level drop-precedence; Interactive video AF4x; Streaming video AF3x; High priority data AF2x
     CS(Class Selector)      |  8-values (bbb000) |  Backward compatible to IPP
 
-                       Lowest---drop_precedence--Highest       Value-Converting Diagrams
+                       Lowest---DROP_PRECEDENCE--Highest       Value-Converting Diagrams
               Highest  ---------------------------------       0d-  32 16 8  4  2  1   (DSCP-cal-values)
                  |       AF41(34)   AF42(36)   AF43(38)            +--+--+--+--+--+--+        |
-              priority   AF31(26)   AF32(28)   AF33(30)        0b- |x  x  x |y  y  0 | (formula 8x + 2y)
+              PRIORITY   AF31(26)   AF32(28)   AF33(30)        0b- |x  x  x |y  y  0 | (formula 8x + 2y)
                  |       AF21(18)   AF22(20)   AF23(22)            +--+--+--+--+--+--+        |
               Lowest     AF11(10)   AF12(12)   AF13(14)        0d-  4  2  1  2  1      (AF-cal-values)
 
-                       Lowest-----precedence-----Highest
+                       Lowest-----PRECEDENCE-----Highest
               -----    ---------------------------------       0d-  32 16 8  4  2  1 (DSCP-cal-values)
               IPP       0   1   2   3   4   5   6   7          0b-  x  x  x  0  0  0 (formula 8x)
               CS        CS0 CS1 CS2 CS3 CS4 CS5 CS6 CS7        0d-  4  2  1          (CS-cal-values)
