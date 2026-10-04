@@ -38,7 +38,7 @@ interface Ethernet 0/0.12
  encapsulation dot1q 12
  ip vrf forwarding SCHOOL
  ip address 10.1.1.1 255.255.255.252
- ip ospf 22 area 1
+ ip ospf 12 area 1
 ```
 
 #### ISP-2
@@ -72,7 +72,7 @@ router ospf 11 vrf GYM
  network 10.1.1.0 0.0.0.255 area 1
  network 61.202.2.0 0.0.0.255 area 1
 
-router ospf 22 vrf SCHOOL
+router ospf 12 vrf SCHOOL
  network 10.1.1.0 0.0.0.255 area 1
  network 61.202.2.0 0.0.0.255 area 1
 ```
