@@ -21,7 +21,7 @@ Ways to classifying traffic:
 
     PCP Value | Priority | Traffic Types
     ----------|----------|----
-    0 (000)   | 1 (default) |Best effort (default)
+    0 (000)   | 1 (default) |Best effort
     1 (001)   | 0 (lowest) |Background
     2 (002)   | 2 |Excellent effort
     3 (003)   | 3 |Critical applications
