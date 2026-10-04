@@ -19,7 +19,7 @@ Classification gives **priority** to certain types of traffic over others.
 - ACLs 
 - NBAR (Network Based Application Recognition) inspects layer 3, layer 4, and up to layer 7.  
 
-#### 2. Prioritizing
+#### 2. Prioritizing traffic
 - **PCP/CoS** (Priority Code Point/Class of Service) of 802.1q tag (layer 2).  
 
     PCP Value | Priority | Traffic Types
