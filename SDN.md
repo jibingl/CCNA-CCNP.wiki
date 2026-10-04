@@ -1,41 +1,39 @@
 # Software-Defined Networking
 An networking approach that centralizes the _control plane_ into an application called a _controller_.
 
-SDN Architecture & Network Automation
+### SDN Architecture
 ```
-   SDN Architecture                                             Network Automation
-                                   +------------+
-                                   |    Apps    |
-                                   +------------+
-   Application Layer                   |     |                   Management Plane
-   ---------------------------------( REST API )---------------------------------
-                                       | NBI |
-                                +------+-----+-----+
-                                |     Controller   |
-                                | .--------------. |
-                                | |Control Plane | |
-                                | `--------------` |
-                                +------------------+
-   Control Layer                   |    SBI     |                    Control Plane
-   --------------------------------|--( API )---|---------------------------------
-   Infrastructure Layer           /              \                      Data Plane
-                         +---(+)---+            +---(+)---+
-                         |   R1    |            |   R2    |
-                         | .-----. |            | .-----. |
-                         | |Data | |            | |Data | |
-           ---(packet)---| |Plane| |--(packet)--| |Plane| |---(packet)---
-                         | `-----` |            | `-----` |
-                         +---------+            +---------+
+                                         +----------------+
+                                         |   Application  |
+   Application Layer                     | (Python, Apps) |
+   (Management Plane)                    +-----^-----^----+
+                                               |     |
+   -----------------                        ( REST API )
+                                               | NBI |
+                                        +------v-----v-----+
+                                        |     Controller   |
+   Control Layer                        | .--------------. |
+   (Control Plane)                      | |   Cisco DNA  | |
+                                        | `--------------` |
+                                        +--^------------^--+
+                                           |    SBI     |
+   -----------------                       |   ( API )  |
+                                          /              \
+   Infrastructure Layer          +---(+)---+            +---(+)---+
+   (Data Plane)                  |   R1    |            |   R2    |
+                                 | .-----. |            | .-----. |
+                                 | |Data | |            | |Data | |
+                   ---(packet)---| |Plane| |--(packet)--| |Plane| |---(packet)---
+                                 | `-----` |            | `-----` |
+                                 +---------+            +---------+
 ```
-> NBI (Northbound Interface) - human/apps-to-controller;
-> SBI (Southbound Interface) - controller-to-devices.  
-> **SBI** traffics can be OpenFlow, onePK, OpFlex, NETCONF, RESTCONF.
+> **NBI** (Northbound Interface) - human/apps-to-controller;  
+> **SBI** (Southbound Interface) - controller-to-devices. **SBI** API can be OpenFlow, onePK, OpFlex, NETCONF or RESTCONF.  
 
  Notes | Data Plane | Control Plane | Management Plane |
--------|------------|----------------|------------------|
-Functions | Data forwarding | How to forward data | Manage Devices |
-If effect forwarding? | Yes | Yes | No |
-Examples | routing (match to routing-table), forwarding (match to MAC-table), de- & re-encapsulation, add & remove 802.1q tags, VPN (add new IP), NAT (changing IPs), dropping due to ACLs or port-security| maintain routing table, ARP table, MAC address table, STP | SSH, Telnet, Syslog, SNMP, NTP |
+-------|------------|----------------|-----------------|
+Functions | Data forwarding | Generating tables | Admins configure |
+Examples | routing (match to routing-table), forwarding (match to MAC-table), de- & re-encapsulation, add & remove 802.1q tags, VPN (add new IP), NAT (changing IPs), dropping due to ACLs or port-security| Maintain routing table, ARP table, MAC address table, STP | SSH, Telnet, Syslog, SNMP, NTP, configuring commands |
 
 
 ## [Cisco DNA Center](https://github.com/jibingl/CCNA-CCNP/wiki/DNA)
