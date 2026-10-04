@@ -3,10 +3,10 @@ An networking approach that centralizes the _control plane_ into an application 
 
 ### SDN Architecture
 ```
-                                         +----------------+
+                                         ┌────────────────┐
                                          |   Application  |
    Application Layer                     | (Python, Apps) |
-   (Management Plane)                    +-----^-----^----+
+   (Management Plane)                    +─────^─────^────+
                                                |     |
    -----------------                        ( REST API )
                                                | NBI |
