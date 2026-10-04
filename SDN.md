@@ -6,26 +6,23 @@ An networking approach that centralizes the _control plane_ into an application 
                                          ┌────────────────┐
                                          |   Application  |
    Application Layer                     | (Python, Apps) |
-   (Management Plane)                    └─────┬─────┬────┘ └───────────────────────────┬────────────────────────────┘
+   (Management Plane)                    └─────┬─────┬────┘
                                                |     |
    -----------------                        ( REST API )
                                                | NBI |
-                                        ┌──────────────────┐
+                                        ┌──────┴─────┴─────┐
                                         |     Controller   |
    Control Layer                        | .--------------. |
    (Control Plane)                      | |   Cisco DNA  | |
                                         | `--------------` |
-                                        └──┬────────────┬──┘
-                                           |     SBI    |
-   -----------------                       |   ( API )  |
-                                          /              \
-   Infrastructure Layer          +---(+)---+            +---(+)---+
-   (Data Plane)                  |   R1    |            |   R2    |
-                                 | .-----. |            | .-----. |
-                                 | |Data | |            | |Data | |
-                   ---(packet)---| |Plane| |--(packet)--| |Plane| |---(packet)---
-                                 | `-----` |            | `-----` |
-                                 +---------+            +---------+
+                                        └───┬──────────┬───┘
+                                            |    SBI   |
+   -----------------                        |  ( API ) |
+                                           /            \
+   Infrastructure Layer           ┌────(+)────┐      ┌────[=]────┐
+   (Data Plane)                   |   Router  |      |  Switch   |
+                                  | Data Flow |      | Data Flow |
+                                  └───────────┘      └───────────┘
 ```
 > **NBI** (Northbound Interface) - human/apps-to-controller;  
 > **SBI** (Southbound Interface) - controller-to-devices. **SBI** API can be OpenFlow, onePK, OpFlex, NETCONF or RESTCONF.  
