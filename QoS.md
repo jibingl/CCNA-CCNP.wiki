@@ -2,13 +2,13 @@
 
 ```
 TRUST BOUNDARY                CLASSIFICATION  POLICING    QUEUING          SCHEDULING                SHAPING
-     |                                        +-rate-+     (FIFO)
-     |                      - Vo Vo Vo Vo Vo  |      | -- Vo3 Vo2 Vo1 -----LLQ/SPQ--10%--------.
-     |                    / - Vi Vi Vi Vi Vi  | Drop | -- Vi3 Vi2 Vi1 -----CBWFQ----20%---|--\  \    +---rate---+
-     | Ingress--Routing---- - Vis Vis Vis Vis |  or  | -- Vis3 Vis2 Vis1 --CBWFQ----15%---|----------|Buffering |---Egress
-     |                    \ - Hd Hd Hd Hd Hd  |Remark| -- Hd3 Hd2 Hd1 -----CBWFQ----15%---|--/       +----------+
-     |                      - Da Da Da Da Da  |      | -- Da3 Da2 Da1 -----CBWFQ----40%---|/  
-                                              +------+     (WRED)                        round-robin
+     |                                        ┌─rate─┐     (FIFO)
+     |                      - Vo Vo Vo Vo Vo  │      │ -- Vo3 Vo2 Vo1 -----LLQ/SPQ--10%--------.
+     |                    / - Vi Vi Vi Vi Vi  │ Drop │ -- Vi3 Vi2 Vi1 -----CBWFQ----20%---|--\  \    ┌───rate───┐
+     | Ingress--Routing---- - Vis Vis Vis Vis │  or  │ -- Vis3 Vis2 Vis1 --CBWFQ----15%---|----------│Buffering │---Egress
+     |                    \ - Hd Hd Hd Hd Hd  │Remark│ -- Hd3 Hd2 Hd1 -----CBWFQ----15%---|--/       └──────────┘
+     |                      - Da Da Da Da Da  │      │ -- Da3 Da2 Da1 -----CBWFQ----40%---|/  
+                                              └──────┘     (WRED)                        round-robin
 ```
 - Any packets arriving from outside the _trust boundary_ should have any QoS marking ignored and cleared.
 
@@ -58,15 +58,15 @@ Classified packets are queued in different queues.
 By default, queued messages will be forwarded in **_FIFO (First In First Out)_** manner.  
 When a queue is full, new arriving packets will be dropped. This is called **_tail drop_**.  
 
-                         Queue (FIFO)
-               Dropped   +----(queue is full)-+
-              +--+ +--+  | +--+--+--+--+--+--+|
-              |Pa| |Pa|  | |Pa|Pa|Pa|Pa|Pa|Pa||
-              |ck| |ck|  | |ck|ck|ck|ck|ck|ck||
-              |et| |et|  | |et|et|et|et|et|et||
-              +--+ +--+  | +--+--+--+--+--+--+|
-                         +--------------------+
-                      (Tail Drop)
+                              QUEUE (FIFO)
+               Dropped   ┌───(queue is full)───┐
+              ┌--┐ ┌--┐  │ ┌--┬--┬--┬--┬--┬--┐ │
+              |Pa| |Pa|  │ |Pa|Pa|Pa|Pa|Pa|Pa| │
+              |ck| |ck|  │ |ck|ck|ck|ck|ck|ck| │
+              |et| |et|  │ |et|et|et|et|et|et| │
+              └--┘ └--┘  │ └--┴--┴--┴--┴--┴--┘ │
+                         └─────────────────────┘
+                    (Tail Drop)
                       
 **_Tail drop_** is harmful because it can lead to TCP global synchronization.  
 **RED (Random Early Detection)** is introduced to prevent tail drop and TCP global synchronization.  
