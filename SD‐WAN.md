@@ -30,3 +30,5 @@ Management | SD-WAN Manager (formerly vManage) | GUI of configure, monitor, and 
 Control | SD-WAN Controller (formerly vSmart) | Distributing routing information, encryption keys, and security parameters to Edge devices;<br>Using the Overlay Management Protocol (OMP) to communicate across the network fabric;
 Orchestration | SD-WAN Validator (formerly vBond) | Authenticating and authorizing controllers and edge routers; 
 Data | SD-WAN Edge Routers | 
+
+## Overlay and Underlay
