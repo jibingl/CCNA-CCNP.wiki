@@ -1,7 +1,7 @@
 # Quality of Service
 
 ```
-TRUST_BOUNDARY           CLASSIFICATION  POLICING    QUEUING          SCHEDULING                SHAPING
+TRUST_BOUNDARY           CLASSIFICATION  POLICING     QUEUING          SCHEDULING                SHAPING
                                          ┌─rate─┐     (FIFO)          (round-robin)
      ┆                .─ Vo Vo Vo Vo Vo  │      │ -- Vo3 Vo2 Vo1 -----LLQ/SPQ--10%--------.
      ┆               / ─ Vi Vi Vi Vi Vi  │ Drop │ -- Vi3 Vi2 Vi1 -----CBWFQ----20%---|--\  \    ┌───rate───┐
