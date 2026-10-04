@@ -30,10 +30,10 @@ An networking approach that centralizes the _control plane_ into an application 
 > **NBI** (Northbound Interface) - human/apps-to-controller;  
 > **SBI** (Southbound Interface) - controller-to-devices. **SBI** API can be OpenFlow, onePK, OpFlex, NETCONF or RESTCONF.  
 
- Notes | Data Plane | Control Plane | Management Plane |
--------|------------|----------------|-----------------|
-Functions | Data forwarding | Generating tables | Admins configure |
-Examples | routing (match to routing-table), forwarding (match to MAC-table), de- & re-encapsulation, add & remove 802.1q tags, VPN (add new IP), NAT (changing IPs), dropping due to ACLs or port-security| Maintain routing table, ARP table, MAC address table, STP | SSH, Telnet, Syslog, SNMP, NTP, configuring commands |
+ Notes | Data Plane | Control Plane | Management Plane
+-------|------------|---------------|----------------
+Functions | Data forwarding | Generating tables | Admins configuration
+Examples | routing (match to routing-table), forwarding (match to MAC-table), de- & re-encapsulation, add & remove 802.1q tags, VPN (add new IP), NAT (changing IPs), dropping due to ACLs or port-security| Maintain routing table, ARP table, MAC address table, STP | SSH, Telnet, Syslog, SNMP, NTP, configuring commands
 
 
 ## [Cisco DNA Center](https://github.com/jibingl/CCNA-CCNP/wiki/DNA)
