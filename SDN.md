@@ -38,6 +38,6 @@ Examples | routing (match to routing-table), forwarding (match to MAC-table), de
 
 ### [Cisco DNA Center](https://github.com/jibingl/CCNA-CCNP/wiki/DNA)
 
-### [SD-WAN](https://github.com/jibingl/CCNA-CCNP/wiki/SD-WAN)
+### [SD-WAN](https://github.com/jibingl/CCNA-CCNP/wiki/SD%E2%80%90WAN)
 
-### [SD-Access](https://github.com/jibingl/CCNA-CCNP/wiki/SD-Access)
+### [SD-Access](https://github.com/jibingl/CCNA-CCNP/wiki/SD%E2%80%90Access)
