@@ -2,14 +2,17 @@ Cisco
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│               MANAGEMENT & CONTROL LANE                │
-│                                                        │
-│                 Cisco DNA Center, ISE                  │
+│                   MANAGEMENT PLANE                     │
+│                   Cisco DNA Center                     │
+└───────────────────────────┬────────────────────────────┘
+                            │ 
+┌───────────────────────────▼────────────────────────────┐
+│                    CONTROL PLANE                       │
+│                 Cisco DNA Center & ISE                 │
 └───────────────────────────┬────────────────────────────┘
                             │ LISP (Overlay Management Protocol)
 ┌───────────────────────────▼────────────────────────────┐
 │                     DATA PLANE                         │
 │       Infrastructure Routers, Switches, WLCs & APs     │
 └────────────────────────────────────────────────────────┘
-
 ```
