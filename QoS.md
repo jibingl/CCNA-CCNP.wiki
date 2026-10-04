@@ -80,10 +80,10 @@ Theoretically, a scheduler decides which queue traffic is forwarded next.
 
 Method of Scheduling | Description
 ---|---
-Round-robin | Packets are taken from each queue in order cyclically;  
-Weighted Round-robin | More data is taken from high priority queues each time the scheduler reaches that queue;  
-CBWFQ | Class-Based Weighted Fair Queuing, guaranteeing each queue a certain percentage of the interface's bandwidth. <br>Not ideal for voice/video because even the highest priority queues have to wait their turn in the scheduler, which adds delay & jitter.
-LLQ | Low Latency Queue, designating one or more queues as strict priority queues (SPQ); <br>SPQ queues will be always taken the next packet until it is empty. <br>Best for voice/video traffic.  
+**Round-robin** | Packets are taken from each queue in order cyclically;  
+**Weighted Round-robin** | More data is taken from high priority queues each time the scheduler reaches that queue;  
+**CBWFQ** | Class-Based Weighted Fair Queuing, guaranteeing each queue a certain percentage of the interface's bandwidth. <br>Not ideal for voice/video because even the highest priority queues have to wait their turn in the scheduler, which adds delay & jitter.
+**LLQ** | Low Latency Queue, designating one or more queues as s**trict priority queues (SPQ)**; <br>SPQ queues will be always taken the next packet until it is empty. <br>Best for voice/video traffic.  
                   
 ## Policing
 Drops or remark packets if the traffic rate goes over the configured rate.   
@@ -108,3 +108,55 @@ Platinum| Voice   |
 Golden  | Video   |
 Silver  | Best effort (default)|
 Bronze  | Background|
+
+-------
+
+## Configuration
+
+1. Identifying traffic via **Class Map**
+```
+! Create an Access List to identify VoIP traffic
+Router(config)# ip access-list extended VOIP_TRAFFIC
+Router(config-ext-nacl)# permit udp any any range 16384 32767
+Router(config-ext-nacl)# exit
+
+! Map the VoIP traffic inside a Class Map
+Router(config)# class-map match-all CLASS_VOIP
+Router(config-cmap)# match access-group name VOIP_TRAFFIC
+Router(config-cmap)# exit
+
+! Create another Class Map for web traffic using built-in protocol recognition
+Router(config)# class-map match-any CLASS_WEB
+Router(config-cmap)# match protocol http
+Router(config-cmap)# match protocol https
+Router(config-cmap)# exit
+```
+
+2. Prioritizing traffic and guaranteeing a bandwidth via **Policy Map**
+```
+Router(config)# policy-map WAN_QOS_POLICY
+
+! Assign strict priority (SPQ) 10% bandwidth and mark voice traffic with DSCP EF (Expedited Forwarding)
+Router(config-pmap)# class CLASS_VOIP
+Router(config-pmap-c)# priority percent 10
+Router(config-pmap-c)# set ip dscp ef
+Router(config-pmap-c)# exit
+
+! Assign standard bandwidth (CBWFQ) 20% and mark web traffic with DSCP AF21
+Router(config-pmap)# class CLASS_WEB
+Router(config-pmap-c)# bandwidth percent 20
+Router(config-pmap-c)# set ip dscp af21
+Router(config-pmap-c)# exit
+
+! All remaining traffic falls into class-default and assign 70% remaining bandwidth (CBWFQ)
+Router(config-pmap)# class class-default
+Router(config-pmap-c)# bandwidth percent 70
+Router(config-pmap-c)# exit
+Router(config-pmap)# exit
+```
+
+3. Applying on an interface for outbound/inbound traffic via **Service Policy**
+```
+Router(config)# interface GigabitEthernet0/0/0
+Router(config-if)# service-policy output WAN_QOS_POLICY
+```
