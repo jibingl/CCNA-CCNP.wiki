@@ -6,16 +6,16 @@ An networking approach that centralizes the _control plane_ into an application 
                                          ┌────────────────┐
                                          |   Application  |
    Application Layer                     | (Python, Apps) |
-   (Management Plane)                    +─────^─────^────+
+   (Management Plane)                    └─────┬─────┬────┘ └───────────────────────────┬────────────────────────────┘
                                                |     |
    -----------------                        ( REST API )
                                                | NBI |
-                                        +------v-----v-----+
+                                        ┌──────────────────┐
                                         |     Controller   |
    Control Layer                        | .--------------. |
    (Control Plane)                      | |   Cisco DNA  | |
                                         | `--------------` |
-                                        +--^------------^--+
+                                        └──┬────────────┬──┘
                                            |     SBI    |
    -----------------                       |   ( API )  |
                                           /              \
