@@ -92,11 +92,11 @@ ISPs use policing to comply a rate/speed with a WAN service contract.
     
 ## Shaping
 Buffers traffic in a queue if the traffic rate goes over the configured rate.  
-Shapping optimize delay of some traffic by delaying others.   
-Companies may deploy shaping on source traffic (custmor-edge-router) to ensure the traffic they send complies with a contract (limited service rate/speed) which may be enfoced in ISPs network by traffic polcing. 
+Shaping optimize delay of some traffic by delaying others.   
+Companies may deploy shaping on source traffic (customer-edge-router) to ensure the traffic they send complies with a contract (limited service rate/speed) which may be enforced in ISPs network by traffic policing. 
 
-## Qaulity Measurement
-Acceptable qaulity| Bandwidth| Delay| Jitter| Loss|
+## Quality Measurement
+Acceptable quality| Bandwidth| Delay| Jitter| Loss|
 ------------------|----------|------|-------|-----|
 Audio | 30-128Kbps| one-way delay =< 150ms| jitter =< 30ms| loss =< 1%|
 Video | 384K-20Mbps| one-way delay =< 200-400ms| jitter =< 30-50ms| loss =< 0.1-1%|
