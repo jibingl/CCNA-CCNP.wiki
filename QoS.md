@@ -73,9 +73,9 @@ When a queue is full, new arriving packets will be dropped. This is called **_ta
 **WRED (Weighted Random Early Detection)** is an improved version, allows to control which packets are dropped depending on the traffic class.  
         
 ## Scheduling
-Theoritecally, a scheduler decides which queue traffic is forwarded from next. A popular scheduling method is _Wieghted Round-Robin_ combining with _**CBWFQ**_.  
+Theoretically, a scheduler decides which queue traffic is forwarded next. A popular scheduling method is _Weighted Round-Robin_ combining with _**CBWFQ**_.  
 
-    Round-robin - Pakets are taken fom each queue in order cyclically;  
+    Round-robin - Packets are taken fom each queue in order cyclically;  
     Weighted    - More data is taken from high priority queues each time the scheduler reaches that queue;  
     CBWFQ       - Class-Based Weighted Fair Queuing, guaranteeing each queuw a certain percentage of the interface's bandwidth.  
                   Not ideal for voice/video because even the highest priority queues have to wait their turn in the scheduler, which adds delay & jitter.
