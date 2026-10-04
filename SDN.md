@@ -16,7 +16,7 @@ An networking approach that centralizes the _control plane_ into an application 
    (Control Plane)                      | |   Cisco DNA  | |
                                         | `--------------` |
                                         +--^------------^--+
-                                           |    SBI     |
+                                           |     SBI    |
    -----------------                       |   ( API )  |
                                           /              \
    Infrastructure Layer          +---(+)---+            +---(+)---+
