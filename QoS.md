@@ -13,14 +13,17 @@ TRUST_BOUNDARY           CLASSIFICATION  POLICING    QUEUING          SCHEDULING
 - Any packets arriving from outside the _trust boundary_ should have any QoS marking ignored and cleared.
 
 ## Classification
-Classification gives priority to certain types of traffic over others.  
-Ways to classifying traffic:   
-- #1 ACLs  
-- #2 NBAR (Network Based Application Recognition) inspects layer 3, layer 4, and up to layer 7.  
-- #3 **PCP/CoS** (Priority Code Point/Class of Service) of 802.1q tag (layer 2).  
+Classification gives **priority** to certain types of traffic over others.  
+
+#### 1. Identify traffic   
+- ACLs 
+- NBAR (Network Based Application Recognition) inspects layer 3, layer 4, and up to layer 7.  
+
+#### 2. Priority
+- **PCP/CoS** (Priority Code Point/Class of Service) of 802.1q tag (layer 2).  
 
     PCP Value | Priority | Traffic Types
-    ----------|----------|----
+    ---|---|---
     0 (000)   | 1 (default) |Best effort
     1 (001)   | 0 (lowest) |Background
     2 (002)   | 2 |Excellent effort
@@ -30,10 +33,10 @@ Ways to classifying traffic:
     6 (006)   | 6 |Internetwork control
     7 (007)   | 7 (highest) |Network control
 
-- #4 **DSCP** (Differentiated Service Code Point) of IP header (layer 3).  
+- **DSCP** (Differentiated Service Code Point) of IP header (layer 3).  
 
     Traffic-types |DSCP-value |Description
-    --------------|-----------|-----------
+    ---|---|---
     DF(Default Forwarding)  |  0 (000000)        |  Best effort
     EF(Expedited Forwarding)|  46 (101110)       |  Low loss/latency/jitter; Voice traffic
     AF(Assured Forwarding)  |  12-values (bbbbb0)|  4-class priority with 3-level drop-precedence; Interactive video AF4x; Streaming video AF3x; High priority data AF2x
