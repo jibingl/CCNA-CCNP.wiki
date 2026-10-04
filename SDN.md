@@ -3,24 +3,25 @@ An networking approach that centralizes the _control plane_ into an application 
 
 ### SDN Architecture
 ```
-                               ┌──────────────────┐
-                               | Management Plane |
-Application Layer              |  (Apps/Scripts)  |
-                               └──────┬─────┬─────┘                            ┌──────────────────┐
------------------                   ( REST API )                               |                  |
-                                      | NBI |                                  |  .------------.  |
-                               ┌──────┴─────┴─────┐                            |  | Cisco DNA  |  |
-                               |  Control Plane   |                            |  +------------+  |
-Control Layer                  |  .------------.  |                            └───┬──────────┬───┘
-(Control Plane)                |  | Controller |  |                                |          |
-                               |  +------------+  |                                |          |
-                               └───┬──────────┬───┘                                |          |
------------------                  |    SBI   |                                    |  OpFlex  |
-                                  /   ( API )  \                                  /            \
-Infrastructure Layer     ┌─────(+)────┐    ┌────[=]─────┐                ┌─────(+)────┐    ┌────[=]─────┐
-                         |   Router   |    |   Switch   |                |   Router   |    |   Switch   |
-                         | Data Plane |    | Data Plane |                |  IOS-XE/XR |    |   NX-OS    |
-                         └────────────┘    └────────────┘                └────────────┘    └────────────┘
+                SDN Architecture                                             Cisco SDN Solutions
+                             ┌──────────────────┐
+                             | Management Plane |
+Application Layer            |  (Apps/Scripts)  |
+                             └──────┬─────┬─────┘                            ┌──────────────────┐
+-----------------                 ( REST API )                               |  .------------.  |
+                                    | NBI |                                  |  | DNA Center |  |
+                             ┌──────┴─────┴─────┐                            |  |     or     |  |
+                             |  Control Plane   |                            |  | Cisco APIC |  |
+Control Layer                |  .------------.  |                            |  `------------`  |
+(Control Plane)              |  | Controller |  |                            └───┬──────────┬───┘
+                             |  `------------`  |                                |          |
+                             └───┬──────────┬───┘                                |          |
+-----------------                |    SBI   |                                    |  OpFlex  |
+                                /   ( API )  \                                  /            \
+Infrastructure Layer   ┌─────(+)────┐    ┌────[=]─────┐                ┌─────(+)────┐    ┌────[=]─────┐
+                       |   Router   |    |   Switch   |                |   Router   |    |   Switch   |
+                       | Data Plane |    | Data Plane |                |  IOS-XE/XR |    |   NX-OS    |
+                       └────────────┘    └────────────┘                └────────────┘    └────────────┘
 ```
 > **NBI** (Northbound Interface) - human/apps-to-controller;  
 > **SBI** (Southbound Interface) - controller-to-devices. **SBI** API can be OpenFlow, onePK, OpFlex, NETCONF or RESTCONF.  
