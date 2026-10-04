@@ -76,15 +76,14 @@ When a queue is full, new arriving packets will be dropped. This is called **_ta
 **WRED (Weighted Random Early Detection)** is an improved version, allows to control which packets are dropped depending on the traffic class.  
         
 ## Scheduling
-Theoretically, a scheduler decides which queue traffic is forwarded next. A popular scheduling method is _Weighted Round-Robin_ combining with _**CBWFQ**_.  
+Theoretically, a scheduler decides which queue traffic is forwarded next.   
 
-    Round-robin - Packets are taken fom each queue in order cyclically;  
-    Weighted    - More data is taken from high priority queues each time the scheduler reaches that queue;  
-    CBWFQ       - Class-Based Weighted Fair Queuing, guaranteeing each queuw a certain percentage of the interface's bandwidth.  
-                  Not ideal for voice/video because even the highest priority queues have to wait their turn in the scheduler, which adds delay & jitter.
-    LLQ         - Low Latency Queue, designating one or more queues as strict priority queues (SPQ);  
-                  SPQ queues will be always taken the next packet until it is empty.  
-                  Best for voice/video traffic.  
+Method of Scheduling | Description
+---|---
+Round-robin | Packets are taken from each queue in order cyclically;  
+Weighted Round-robin | More data is taken from high priority queues each time the scheduler reaches that queue;  
+CBWFQ | Class-Based Weighted Fair Queuing, guaranteeing each queue a certain percentage of the interface's bandwidth. <br>Not ideal for voice/video because even the highest priority queues have to wait their turn in the scheduler, which adds delay & jitter.
+LLQ | Low Latency Queue, designating one or more queues as strict priority queues (SPQ); <br>SPQ queues will be always taken the next packet until it is empty. <br>Best for voice/video traffic.  
                   
 ## Policing
 Drops or remark packets if the traffic rate goes over the configured rate.   
