@@ -13,7 +13,7 @@ Application Layer            |  (Apps/Scripts)  |
                              ┌──────┴─────┴─────┐                            |  |     or     |  |
                              |  Control Plane   |                            |  | Cisco APIC |  |
 Control Layer                |  .------------.  |                            |  `------------`  |
-(Control Plane)              |  | Controller |  |                            └───┬──────────┬───┘
+                             |  | Controller |  |                            └───┬──────────┬───┘
                              |  `------------`  |                                |          |
                              └───┬──────────┬───┘                                |          |
 -----------------                |    SBI   |                                    |  OpFlex  |
