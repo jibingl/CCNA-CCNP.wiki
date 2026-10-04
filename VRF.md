@@ -76,7 +76,7 @@ router ospf 12 vrf SCHOOL
  network 10.1.1.0 0.0.0.255 area 1
  network 61.202.2.0 0.0.0.255 area 1
 ```
-`show ip ospf neighbor`  
+`show ip ospf neighbor` - ISP-1 has two neighbors pointing to the same router ISP-2
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/3e3758b7-8578-49be-bd53-b42d910cf0e9" />
 
 `show ip route vrf GYM`  
