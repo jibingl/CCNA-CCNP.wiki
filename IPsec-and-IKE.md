@@ -48,17 +48,3 @@ Tunnel | `new-ip-header`:`ESP-header`:`ip-header`:`Payload`:`ESP-tail`:`ESP-auth
 
 > 1. Only when `new-ip-header` and `ip-header` are the same, it is ***transport mode***.  
 > 2. `ESP-auth` is HMAC hash algorithm against the part from `ESP-header` to `ESP-tail`.
-
---------
-
-## GRE over IPsec
-IPsec doesn't support multicast and broadcast, so it can't be used on some protocols (like OSPF).  
-GRE tunnel supports multicast/broadcast transmission, but no encryption for original packets.  
-GRE-over-IPsec combines the GRE's flexibility and IPsec's security.
-```
-     ┌───────────────┬────────────┬──────── Encrypted ────────────────────┐
-     │               │            │┌───────────┬────────────┬────────────┐│
-     │ New IP Header │IPsec Header││ IP Header │ GRE Header │  IP Packet ││
-     │               │            │└───────────┴────────────┴────────────┘│
-     └───────────────┴────────────┴───────────────────────────────────────┘
-```
