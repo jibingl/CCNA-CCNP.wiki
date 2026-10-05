@@ -36,9 +36,9 @@ Next Generation Ciphers Support | Yes | No
 ### Operation Protocols
 |                  | ESP (Encapsulating Security Payload) | AH (Authentication Header)
 -------------------|-----|---
-**Best Practice**  | Acceptable | Avoid
-**Cryptography**   | Encryption, Integrity, and Authentication | Integrity and Authentication
-**Hashing Packet** | Exclude new IP header | Include new IP header (Whole IP packet)
+Best Practice  | Acceptable | Avoid
+Cryptography   | Encryption, Integrity, and Authentication | Integrity and Authentication
+Hashing Packet | Exclude new IP header | Include new IP header (Whole IP packet)
 
 ### Encapsulation Modes
 Mode | ESP Encapsulation
