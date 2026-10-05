@@ -57,8 +57,8 @@ GRE tunnel supports multicast/broadcast transmission, but no encryption for orig
 GRE-over-IPsec combines the GRE's flexibility and IPsec's security.
 ```
      ┌───────────────┬────────────┬──────── Encrypted ────────────────────┐
-     |               |            |┌───────────┬────────────┬────────────┐|
-     | New IP Header |IPsec Header|| IP Header | GRE Header |  IP Packet ||
-     |               |            |└───────────┴────────────┴────────────┘|
+     │               │            │┌───────────┬────────────┬────────────┐│
+     │ New IP Header │IPsec Header││ IP Header │ GRE Header │  IP Packet ││
+     │               │            │└───────────┴────────────┴────────────┘│
      └───────────────┴────────────┴───────────────────────────────────────┘
 ```
