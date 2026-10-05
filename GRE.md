@@ -31,3 +31,24 @@ A GRE header are 4 to 16 bytes.
    |                 Sequence Number (Optional)                    |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
+
+---
+
+## Configuration
+Example: R1 and R2 are two routers connecting to Internet. Below are configurations on R1 to form a GRE tunnel with R2.
+```
+! Create a tunnel interface, assign an interface number and an IP address
+R1(config)# interface Tunnel0
+R1(config-int)# ip address 192.168.100.1 255.255.255.0
+
+! Define the source physical interface or source IP address
+R1(config-int)#tunnel source GigabitEthernet0/0
+
+! Define the destination public IP address of the remote router
+R1(config-int)# tunnel destination 203.0.13.2
+
+! Adjust MTU and TCP MSS
+R1(config-int)# mtu 1460
+R1(config-int)# ip tcp adjust-mss 1420
+```
+> MTU = Standard MTU (1500) - New IP Header (20) - GRE Header (16) - VLAN Tag (4)
