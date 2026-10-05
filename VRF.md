@@ -50,31 +50,27 @@ interface Ethernet 0/1
  description GYM
  ip vrf forwarding GYM
  ip address 61.202.2.1 255.255.255.248
+ ip ospf 11 area 1
 
 interface Ethernet 0/2
  description SCHOOL
  ip vrf forwarding SCHOOL
  ip address 61.202.2.1 255.255.255.248
+ ip ospf 12 area 1
 
 interface Ethernet 0/0.11
  description GYM
  encapsulation dot1q 11
  ip vrf forwarding GYM
  ip address 10.1.1.2 255.255.255.252
+ ip ospf 11 area 1
 
 interface Ethernet 0/0.12
  description SCHOOL
  encapsulation dot1q 12
  ip vrf forwarding SCHOOL
  ip address 10.1.1.2 255.255.255.252
-
-router ospf 11 vrf GYM
- network 10.1.1.0 0.0.0.255 area 1
- network 61.202.2.0 0.0.0.255 area 1
-
-router ospf 12 vrf SCHOOL
- network 10.1.1.0 0.0.0.255 area 1
- network 61.202.2.0 0.0.0.255 area 1
+ ip ospf 12 area 1
 ```
 `show ip ospf neighbor` - ISP-1 has two neighbors pointing to the same router ISP-2
 
