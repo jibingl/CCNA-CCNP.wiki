@@ -52,3 +52,7 @@ R1(config-int)# mtu 1460
 R1(config-int)# ip tcp adjust-mss 1420
 ```
 > MTU = Standard MTU (1500) - New IP Header (20) - GRE Header (16) - VLAN Tag (4)
+
+---
+
+## [GRE over IPsec](https://github.com/jibingl/CCNA-CCNP/wiki/IPsec-and-IKE#gre-over-ipsec)
