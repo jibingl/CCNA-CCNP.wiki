@@ -11,11 +11,11 @@ Feature | IPsec (Internet Protocol Security) | IKE (Internet Key Exchange)
 
 IKE protocol formerly is referred to as ISAKMP/Oakley. It negotiates IPsec parameters (aka. security associations (SAs)) between devices.
 
-|     | RFC Doc | Full Names |
-------|---------|------------|
-**IKEv1** | [RFC 2409](https://datatracker.ietf.org/doc/html/rfc2409) | Internet Key Exchange |
-**IKEv2** | [RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296) | Internet Key Exchange Version 2 |
-**ISAKMP**| [RFC 2408](https://datatracker.ietf.org/doc/html/rfc2408) | Internet Security Association and Key Management Protocol |
+|     | RFC Doc | Full Names
+------|---------|-----------
+**IKEv1** | [RFC 2409](https://datatracker.ietf.org/doc/html/rfc2409) | Internet Key Exchange
+**IKEv2** | [RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296) | Internet Key Exchange Version 2
+**ISAKMP**| [RFC 2408](https://datatracker.ietf.org/doc/html/rfc2408) | Internet Security Association and Key Management Protocol
 
 
 |  |IKEv2 | IKEv1
@@ -34,17 +34,17 @@ Next Generation Ciphers Support | Yes | No
 # IPsec
 
 ### Operation Protocols
-|                  | ESP | AH |
--------------------|-----|----|
-**Best Practice**  | Acceptable | Avoid |
-**Cryptography**   | Encryption, Integrity, and Authentication | Integrity and Authentication |
-**Hashing Packet** | exclude new IP header | include new IP header (Whole IP packet) |
+|                  | ESP | AH
+-------------------|-----|---
+**Best Practice**  | Acceptable | Avoid
+**Cryptography**   | Encryption, Integrity, and Authentication | Integrity and Authentication
+**Hashing Packet** | exclude new IP header | include new IP header (Whole IP packet)
 
 ### Encapsulation Modes
-Mode | ESP Encapsulation |
------|-------------------|
-Transport | `ip-header`:`ESP-header`:`Payload`:`ESP-tail`:`ESP-auth` |
-Tunnel | `new-ip-header`:`ESP-header`:`ip-header`:`Payload`:`ESP-tail`:`ESP-auth` |
+Mode | ESP Encapsulation
+-----|------
+Transport | `ip-header`:`ESP-header`:`Payload`:`ESP-tail`:`ESP-auth`
+Tunnel | `new-ip-header`:`ESP-header`:`ip-header`:`Payload`:`ESP-tail`:`ESP-auth`
 
 > 1. Only when `new-ip-header` and `ip-header` are the same, it is ***transport mode***.  
 > 2. `ESP-auth` is HMAC hash algorithm against the part from `ESP-header` to `ESP-tail`.
