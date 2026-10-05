@@ -34,7 +34,7 @@ A GRE header are 4 to 16 bytes.
 
 ---
 
-## Configuration
+## Configure GRE Tunnel
 Example: R1 and R2 are two routers connecting to Internet. Below are configurations on R1 to form a GRE tunnel with R2.
 ```
 ! Create a tunnel interface, assign an interface number and an IP address
@@ -55,4 +55,4 @@ R1(config-int)# ip tcp adjust-mss 1420
 
 ---
 
-## [GRE over IPsec](https://github.com/jibingl/CCNA-CCNP/wiki/IPsec-and-IKE#gre-over-ipsec)
+## Configure [GRE over IPsec](https://github.com/jibingl/CCNA-CCNP/wiki/IPsec-and-IKE#gre-over-ipsec)
