@@ -1,6 +1,4 @@
-# Configuration of IPsec VPN
-
-## General Steps
+## Summary of Steps
 
 | | Step | IKEv1 | IKEv2 |
 |---|---|---|---
@@ -17,7 +15,7 @@
 
 --------------
 
-## Example 1: Site-to-Site Topology
+## Site-to-Site VPN
 
 ![image](https://github.com/user-attachments/assets/17f73dff-d3a1-4697-992f-32e4269f68b1)
 
@@ -71,7 +69,7 @@
 
 ---------
 
-## Example 2: Stateful Failover on Cisco ASA
+## Stateful Failover on Cisco ASA
 
 Configuring **stateful failover for IPsec VPN** on a **Cisco ASA (Adaptive Security Appliance)** ensures that VPN connections remain active when a failover occurs between primary and secondary ASAs in an **Active/Standby High Availability (HA) setup**.
 
