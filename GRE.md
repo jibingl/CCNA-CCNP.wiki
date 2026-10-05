@@ -55,4 +55,16 @@ R1(config-int)# ip tcp adjust-mss 1420
 
 ---
 
-## Configure [GRE over IPsec](https://github.com/jibingl/CCNA-CCNP/wiki/IPsec-and-IKE#gre-over-ipsec)
+# GRE over IPsec
+IPsec doesn't support multicast and broadcast, so it can't be used on some protocols (like OSPF).  
+GRE tunnel supports multicast/broadcast transmission, but no encryption for original packets.  
+GRE-over-IPsec combines the GRE's flexibility and IPsec's security.
+```
+     ┌───────────────┬────────────┬──────── Encrypted ────────────────────┐
+     │               │            │┌───────────┬────────────┬────────────┐│
+     │ New IP Header │IPsec Header││ IP Header │ GRE Header │  IP Packet ││
+     │               │            │└───────────┴────────────┴────────────┘│
+     └───────────────┴────────────┴───────────────────────────────────────┘
+```
+
+## Configure GRE over IPsec
