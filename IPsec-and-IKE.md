@@ -3,7 +3,7 @@ Feature | IPsec (Internet Protocol Security) | IKE (Internet Key Exchange)
 ---|---|---
 **Primary Role** | Protects data packets | Negotiates management tunnel
 **Operation Layer** | Layer 3 to encrypt data | Application layer to facilitate SAs setup
-**Main Protocols** | AH or ESP | IKEv1 or IKEv2
+**Protocols** | AH or ESP | IKEv1 or IKEv2
 
 ----------------
 
