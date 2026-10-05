@@ -68,3 +68,15 @@ GRE-over-IPsec combines the GRE's flexibility and IPsec's security.
 ```
 
 ## Configure GRE over IPsec
+
+```
+R1(config)# interface Tunnel0
+R1(config-int)# ip address 192.168.100.1 255.255.255.0
+R1(config-int)#tunnel source GigabitEthernet0/0
+R1(config-int)# tunnel destination 203.0.13.2
+R1(config-int)# mtu 1400
+R1(config-int)# ip tcp adjust-mss 1360
+
+! Apply an IPsec encryption directly to the GRE tunnel
+R1(config-int)# tunnel protection ipsec profile IPSEC_TUNNEL_PROFILE
+```
