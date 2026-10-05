@@ -34,7 +34,7 @@ Next Generation Ciphers Support | Yes | No
 # IPsec
 
 ### Operation Protocols
-|                  | ESP | AH
+|                  | ESP (Encapsulating Security Payload) | AH (Authentication Header)
 -------------------|-----|---
 **Best Practice**  | Acceptable | Avoid
 **Cryptography**   | Encryption, Integrity, and Authentication | Integrity and Authentication
