@@ -38,7 +38,7 @@ Next Generation Ciphers Support | Yes | No
 -------------------|-----|---
 **Best Practice**  | Acceptable | Avoid
 **Cryptography**   | Encryption, Integrity, and Authentication | Integrity and Authentication
-**Hashing Packet** | exclude new IP header | include new IP header (Whole IP packet)
+**Hashing Packet** | Exclude new IP header | Include new IP header (Whole IP packet)
 
 ### Encapsulation Modes
 Mode | ESP Encapsulation
