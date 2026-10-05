@@ -7,7 +7,7 @@ GRE is a tunnelling protocol which encapsulate original IP package with a GRE he
 └────────────┴───────────────┴────────────┴───────────┴─────────┴────────────┘
      14             20            4-16         20                      4          Bytes
 ```
-A GRE header is a 4-to-16-byte.
+A GRE header are 4 to 16 bytes.
 
 [RFC 2784](https://www.rfc-editor.org/info/rfc2784/)
 ```
