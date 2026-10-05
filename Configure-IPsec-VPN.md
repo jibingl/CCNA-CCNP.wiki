@@ -21,7 +21,7 @@
 
 ![image](https://github.com/user-attachments/assets/17f73dff-d3a1-4697-992f-32e4269f68b1)
 
-### Configurations on R1
+### Configurations on Site-A
 
 1. Configure IKE Phase 1 for ISAKMP SA to establish a management tunnel for both peers.
    ```
