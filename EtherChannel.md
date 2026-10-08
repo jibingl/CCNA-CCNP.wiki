@@ -8,20 +8,21 @@ Static| Static EtherChannel| | 8|
 
 ## Syntax
 ```
-SW1(config)#interface [range] {interface | interface-range}
-SW1(config-if-range)#channel-group <number> mode <eth-channel-mode>     //channel-group number locally significant in the switch.
-                                    1-255         auto|desirable        //For PAgP.
-                                                  active|passive        //For LACP.
-                                                  on                    //Static.
+SW1(config)#interface {IF-NUMBER | IF-RANGE}
+SW1(config-if-range)#channel-group NUMBER mode CHANNEL-MODE         //channel-group number locally significant
+                                   1-255       auto|desirable       //PAgP
+                                               active|passive       //LACP
+                                               on                   //Static
 ```
 
 ## EtherChannel Forming Table
 Modes         |     auto/passive |  desirable/active |  on
----|---|---|---|
+---|---|---|---
 **auto/passive**    |   X           |   Eth-channel    |    X
-**desirable/active**  | Eth-channel  |  Eth-channel     |   X    
-**on**               |  X            |  X                |  Eth-channel 
-## Configuration Requiements
+**desirable/active**  | Eth-channel  |  Eth-channel    |   X    
+**on**               |  X            |  X              |  Eth-channel 
+
+## Configuration Requirements
 All member-interfaces must have matching configurations:
   - Same duplex (full/half);
   - Same speed;
@@ -30,7 +31,7 @@ All member-interfaces must have matching configurations:
 
 If not matching, the mis-config interface will be excluded while EtherChannel still works with other member-interfaces matching the requirements.
 
-## Load Banlance Methods
+## Load Balance Methods
 Methods used to calculate in EtherChannel load balancing can be configured as one of `dst-ip, dst-mac, src-dst-ip, src-dst-mac, src-ip, src-mac`.
 Example:
 ```
@@ -44,7 +45,7 @@ Non-IP: Source XOR Destination MAC address
 
 SW1#conf t
 SW1(config)#port-channel load-balance sc-dst-mac
-SW1(config)#do show etherchannel load-blalance
+SW1(config)#do show etherchannel load-balance
 EtherChannel Load-Balancing Configuration:
       src-dst-mac
 EtherChannel Load-Balancing Addresses Used Per-Protocol:
