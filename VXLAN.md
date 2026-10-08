@@ -17,8 +17,8 @@ About          VTEP        VTEP        4798       VNI          Original VLAN
            +-----------+-----------+-----------+-----------+
 Bits             8          24          24           8
 ```
-> VNI - VXLAN Network Identifier (or VXLAN Segment ID) functions like a VLAN ID.  
-> VTEP - VXLAN Tunnel End Point. A device acts as an NVE (Network Virtualization Edge) to provide connectivity between overlay network and underlay networks for a VXLAN Segment.
+> **VNI** - VXLAN Network Identifier (or VXLAN Segment ID) functions like a VLAN ID.  
+> **VTEP** - VXLAN Tunnel End Point. A device acts as an **NVE** (Network Virtualization Edge) to provide connectivity between overlay network and underlay networks for a VXLAN Segment.
 
 ## BGP EVPN VXLAN
 
