@@ -31,7 +31,7 @@ All member-interfaces must have matching configurations:
 
 If not matching, the mis-config interface will be excluded while EtherChannel still works with other member-interfaces matching the requirements.
 
-## Load Balance Methods
+## Load Balance
 Methods used to calculate in EtherChannel load balancing can be configured as one of `dst-ip`, `dst-mac`, `src-dst-ip`, `src-dst-mac`, `src-ip`, `src-mac`.
 Example:
 ```
