@@ -48,7 +48,9 @@ Load balancing among different subnets/VLANs. Assign different router as the act
 ---
 
 ## VRRP
+
 Load balancing among different subnets/VLANs. Assign different router as the master router for each subnet/VLAN.
+
 ---
 
 ## GLBP Load Balancing
