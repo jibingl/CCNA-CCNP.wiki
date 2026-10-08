@@ -6,7 +6,7 @@
 - `switchport mode access` will disables DTP (Negotiation of Trunking) on the interface.
 - To ensure DTP negotiation working, two switches' interfaces must send and receive DTP frames. It means either of interfaces with DTP (Negotiation of Trunking) off will result in misconfiguration.
 
-## DTP Negotiation (Switchport Mode)
+## Negotiation of Switchport Mode
 Switchport Modes | access |  auto  | desirable | trunk |
 :---------------:|:------:|:------:|:---------:|:-----:|
 **access**       | access | access | access    | X     |
@@ -14,7 +14,7 @@ Switchport Modes | access |  auto  | desirable | trunk |
 **desirable**    | access | trunk  | trunk     | trunk |
 **trunk**        |  X     | trunk  | trunk     | trunk |
 
-## DTP Negotiation (Encapsulation)
+## Negotiation of Trunking Encapsulation
 Encap Modes     | Negotiate |  802.1Q  | ISL |
 :--------------:|:---------:|:--------:|:---:|
 **Negotiate**   | ISL       | 802.1Q   | ISL |
@@ -23,7 +23,7 @@ Encap Modes     | Negotiate |  802.1Q  | ISL |
 
 ## Commands & Syntax
 ```
-SW1(config-if)#switchport mode dynamic {auto | desirable}                    //Defualt is 'auto'
+SW1(config-if)#switchport mode dynamic {auto | desirable}                    //Default is 'auto'
 SW1(config-if)#switchport mode nonegotiate                                   //prevent DTP (negotiation) packets from being sent out the interface
-SW1(config-if)#switchport trunk encapsulation {negotiate | isl | dot1q}      //Configue DTP encapsulation method. By defualt, 'negotiate' is enabled and ISL is favored.
+SW1(config-if)#switchport trunk encapsulation {negotiate | isl | dot1q}      //Configure DTP encapsulation method. By default, 'negotiate' is enabled and ISL is favored.
 ```
