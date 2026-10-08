@@ -7,7 +7,7 @@ LISP creates two separate namespaces, Endpoint Identifiers (EIDs) and Routing Lo
 - EIDs are used to uniquely identify nodes irrespective of their topological location and are typically routed intra-domain. 
 - RLOCs are assigned topologically to network attachment points and are typically routed inter-domain. 
 
-With LISP, the edge of the Internet (where the nodes are connected) and the core (where inter-domain routing occurs) can be logically separated. LISP-capable routers interconnect the two logical spaces. LISP also introduces a database, called the Mapping System, to store and retrieve mappings between identity and location. LISP-capable routers exchange packets over the Internet core by encapsulating them to the appropriate location.
+With LISP, the edge of the Internet (where the nodes are connected) and the core (where inter-domain routing occurs) can be logically separated. LISP-capable routers interconnect the two logical spaces. LISP also introduces a database, called the **Mapping System**, to store and retrieve mappings between identity and location. LISP-capable routers exchange packets over the Internet core by encapsulating them to the appropriate location.
 
 
 ### Architecture and Traffic Flow
