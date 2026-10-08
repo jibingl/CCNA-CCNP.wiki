@@ -73,4 +73,4 @@ R1(config-router)#eigrp router-id 1.1.1.1           //Router-id priority: manual
 R1(config-router)#defualt-information originate     //Ad default gateway out to other RIP adjacent routers
 ```
 *******
-## OSPF (Open Shortest Path First)
+## [OSPF](https://github.com/jibingl/CCNA-CCNP/wiki/OSPF) (Open Shortest Path First)
