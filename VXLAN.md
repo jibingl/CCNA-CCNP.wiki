@@ -1,6 +1,6 @@
 # Virtual eXtensible LAN (VXLAN)
 
-VXLAN is a network encapsulation technique to extend VLAN over layer 3 network. It encapsulates an original layer 2 Ethernet frame within an UDP packet (over UDP port 4789, by default).
+VXLAN is a network encapsulation technique to extend VLAN over layer 3 network. It encapsulates an original layer 2 Ethernet frame within an UDP packet (MAC-in-UDP, over UDP port 4789) that runs as a virtual overlay on an existing Layer 3 network. VXLAN provides the same Ethernet Layer 2 network services as VLANs do.
 
 ```
            +----------+-------------+--------+----------+--------------------------+-----+
