@@ -1,4 +1,6 @@
-## Range
+## Addresses
+
+### Range
 Layer | Address Range | Notes
 ---|---|---
 Layer 3 | 224.0.0.0 - 239.255.255.255 | The first 4-bit is 1110.
@@ -14,7 +16,7 @@ GLOP | 233.0.0.0 - 233.251.255.255
 Private usage | 239.0.0.0/8
 > Private usage is like private IPv4 addresses, 192.168.0.0/16.
 
-## Well-known Addresses
+### Well-known Addresses
 A multicast IP maps to a multicast MAC: The lower 23 bits of multicast MAC address are copied from the lower 23 bits of multicast IP.
 
 <table>
@@ -92,3 +94,7 @@ A multicast IP maps to a multicast MAC: The lower 23 bits of multicast MAC addre
     <td>Cisco-RP-Discovery</td>
   </tr>
 </table>
+
+----
+
+## Protocols
