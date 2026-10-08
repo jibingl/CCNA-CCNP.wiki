@@ -27,7 +27,8 @@ ISP1------(+)-g0/0_.252--------[=]----------[=]-------.4--PC4
 ISP2------(+)-g0/0_.253--------[=]----------[=]--------.1--PC1
            R1             SW1          SW3 
 ```
-After configuration, HSRP will generates a _virtual MAC_, and then broadcast this vMAC out to keep SWs' arp table up tp date when failure occured. The routers membered of HSRP use reserved multicast IP address to keeep communicating by sendding send Hello msg.  
+After configuration, HSRP will generates a _virtual MAC_, and then broadcast this vMAC out to keep SWs' ARP table updated when failure occurred. The routers membered of HSRP use reserved multicast IP address to keep communicating by sending send Hello msg.
+
 ### Configuration Example
 ```
 R1(config)#interface g0/0
@@ -39,16 +40,16 @@ R1(config-if)#standby 1 preempt                    //Take over back the active r
 R2(config-if)#standby version 2                    //Routers MUST match the same version
 R2(config-if)#standby 1 ip 172.16.0.254
 ```
+> Configurations of VRRP and GLBP are the same as HSRP, replace `standby` with `vrrp` or `glbp`.
+
 ### HSRP Load Balancing
-Load balancing among different subnets/vlans. Configure each router to be different active/standby mode for each subnet/vlan.
+Load balancing among different subnets/VLANs. Assign different router as the active router for each subnet/VLAN.
 
 ---
 
 ## VRRP
-
-### Configuration
-
+Load balancing among different subnets/VLANs. Assign different router as the master router for each subnet/VLAN.
 ---
 
 ## GLBP Load Balancing
-Load balancing among different partial addresses within **ONE** subnet/VLAN.
+Load balancing across multiple routers within **ONE** subnet/VLAN.
