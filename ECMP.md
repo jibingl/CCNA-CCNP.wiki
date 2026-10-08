@@ -1,4 +1,4 @@
-# ECMP (Equal Cost Multi-Path)
+# Equal Cost Multi-Path
 ECMP loads routing balancing for either dynamic or static routes.
 
 Example 1:
