@@ -1,6 +1,7 @@
-# NAT (Network Address Translation)
+# Network Address Translation
+
 ## Static NAT
-_one private IP <--> one public IP_ 
+**one private IP** <--> **one public IP** 
 ```
 192.168.1.10--[=]-------------------------g1---(+)---g0------------------------{ISP}----8.8.8.8
                                          .1     R1    .2     122.11.11.0/30   .1 
@@ -12,20 +13,21 @@ _one private IP <--> one public IP_
 ```
 Static NAT cmd
 ```
-R1(config)#int g0/1
+R1(config)#int g1
 R1(config-if)#ip nat inside
-R1(config-if)#int g0/0
+R1(config-if)#int g0
 R1(config-if)#ip nat outside
 R1(config-if)#exit
 
 R1(config)#ip nat inside source static 192.168.1.10 122.11.11.2
-//Syntax: ip nat inside source static <inside-local> <inside-global>
+! Syntax: ip nat inside source static INSIDE-LOCAL INSIDE-GLOBAL
 ```
+
 ## Dynamic NAT
-_one or more private subnets <--> multiple public IPs_
+**one or more private subnets** <--> **multiple public IPs**
 ```
-192.168.1.0/24--[=]--------------------------g1/0---(+)---g0/0----------------------{ISP}----{Internet}
-                                              .1     R1    .2      122.11.11.0/29   .1 
+192.168.1.0/24--[=]-------------------------g1---(+)---g0------------------------{ISP}----{Internet}
+                                           .1     R1    .2     122.11.11.0/29   .1 
  
                                          Translations Table
 .-Pro---Inside global----------Inside local----------|--Outside local--------Outside global------.
@@ -36,20 +38,21 @@ _one or more private subnets <--> multiple public IPs_
 | tcp   122.11.11.6:61616      192.168.1.102:61616   |  140.82.113.4:443     140.82.113.4:443    |
 `---------------dynamic(24h)/permanent---------------|--------------dynamic/temporary------------`
 ```
-Dynamic NAT configuration requires an _**access-list**_ for _inside local_ IPs and a _**ip nat pool**_ for _inside global_.
+Dynamic NAT configuration requires an **access-list** for **inside local** IPs and a **ip nat pool** for **inside global**.
+
 ```
-//...Omitc configuration of inside and outside interfaces
+! Omit inside and outside interfaces configuration
 R1(config)#access-list 1 permit 192.168.1.0 0.0.0.255
-R1(config)#ip nat pool POOL-1 122.11.11.2 122.11.11.6 netmask 255.255.255.248        //Or type 'prefix-length 29'
+R1(config)#ip nat pool POOL-1 122.11.11.2 122.11.11.6 netmask 255.255.255.248
 
 R1(config)#ip nat inside source list 1 pool POOL-1
-//Syntax: ip nat inside source <acl-for-inside-local-ips> <nat-pool-for-inside-global-ips>
 ```
-## PAT (aka NAT overload)
-_one or more private subnets <--> one or more public IPs_
+
+## PAT (NAT overload)
+**one or more private subnets** <--> **one or more public IPs**
 ```
-192.168.1.0/24--[=]--------------------------g1/0---(+)---g0/0----------------------{ISP}----{Internet}
-                                              .1     R1    .2       122.11.0/29   .1 
+192.168.1.0/24--[=]-------------------------g1---(+)---g0------------------------{ISP}----{Internet}
+                                           .1     R1    .2       122.11.0/29    .1 
  
                                          Translations Table
 .-Pro---Inside global----------Inside local----------|--Outside local--------Outside global------.
@@ -60,24 +63,26 @@ _one or more private subnets <--> one or more public IPs_
 | tcp   122.11.11.3:61616      192.168.1.22:61616    |  140.82.113.4:443     140.82.113.4:443    |
 `---------------dynamic(24h)/permanent---------------|--------------dynamic/temporary------------`
 ```
-PAT configuring cmds are the same as _dynamic NAT_ but only append `overload`.
+PAT configurATION are the same as dynamic NAT but only append `overload`.
+
 ```
-//...Omitc configuration of inside and outside interfaces
 R1(config)#access-list 1 permit 192.168.1.0 0.0.0.255
-R1(config)#ip nat pool POOL-1 122.11.11.2 122.11.11.3 prefix-length 29        //Prefix is not really impact the IP range
+R1(config)#ip nat pool POOL-1 122.11.11.2 122.11.11.3 prefix-length 29
 
 R1(config)#ip nat inside source list 1 pool POOL-1 overload
-//Syntax: ip nat inside source <acl-for-inside-local-ips> <nat-pool-for-inside-global-ips> overload
 
-R1(config)#ip nat inside source list 1 interface g0/0 overload                //Use single public IP for PAT
+! Use single public IP for PAT
+R1(config)#ip nat inside source list 1 interface g0/0 overload
 ```
-### Other NAT cmds
+
+### Other NAT Commands
 ```
 clear ip nat translation *
 show ip nat translations
 show ip nat statistics
 ```
 
+---
 
 # NAT Traversal
 
