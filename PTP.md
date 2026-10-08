@@ -23,7 +23,7 @@ Modes | Description
 
 ```
 Router(config)# interface INTERFACE-ID
-Router(config-if)# ptp {announce {interval value | timeout value} | delay-req interval value | enable | sync {interval value| limit value}}
+Router(config-if)# ptp {announce {interval VALUE | timeout VALUE} | delay-req interval VALUE | enable | sync {interval VALUE | limit VALUE}}
 ```
 
 Settings | Description | Values
