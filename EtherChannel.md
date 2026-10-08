@@ -8,7 +8,7 @@ Static| Static EtherChannel| | 8
 
 ## Syntax
 ```
-SW1(config)#interface {IF-NUMBER | IF-RANGE}
+SW1(config)#interface range START-IF - END-IF
 SW1(config-if-range)#channel-group NUMBER mode CHANNEL-MODE         //channel-group number locally significant
                                    1-255       auto|desirable       //PAgP
                                                active|passive       //LACP
