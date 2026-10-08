@@ -4,7 +4,6 @@
 
 (learningnetwork.cisco.com)
 
-
 Terminology | Description
 ---|---
 Source (SPAN) port | A port that is monitored by SPAN feature.
@@ -14,3 +13,5 @@ Reflector Port | A port that copies monitored packages to a designated RSPAN VLA
 Monitor port | A monitor port is also a destination SPAN port in Catalyst 2900XL/3500XL/2950 terminology.
 Local SPAN | The SPAN feature is local when the monitored source ports are all located on the same switch as the destination port.
 Remote SPAN (RSPAN) | Some source ports are not located on the same switch as the destination port.
+
+## Configuration
