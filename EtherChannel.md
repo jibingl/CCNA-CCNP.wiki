@@ -18,9 +18,9 @@ SW1(config-if-range)#channel-group NUMBER mode CHANNEL-MODE         //channel-gr
 ## EtherChannel Forming Table
 Modes         |     auto/passive |  desirable/active |  on
 ---|---|---|---
-**auto/passive**    |   X           |   Eth-channel    |    X
-**desirable/active**  | Eth-channel  |  Eth-channel    |   X    
-**on**               |  X            |  X              |  Eth-channel 
+**auto/passive**    |   X           |   EtherChannel   |    X
+**desirable/active**  | EtherChannel  |  EtherChannel   |   X    
+**on**               |  X            |  X              |  EtherChannel 
 
 ## Configuration Requirements
 All member-interfaces must have matching configurations:
