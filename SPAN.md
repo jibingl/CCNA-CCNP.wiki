@@ -12,5 +12,5 @@ Source (SPAN) VLAN | A VLAN whose traffic is monitored by SPAN feature.
 Destination (SPAN) port | A port which monitored traffic destine to, usually where a network analyzer is connected.
 Reflector Port | A port that copies monitored packages to a designated RSPAN VLAN which then transfers the traffic to the remote destination port.
 Monitor port | A monitor port is also a destination SPAN port in Catalyst 2900XL/3500XL/2950 terminology.
-Local SPAN | The SPAN feature is local when the monitored ports are all located on the same switch as the destination port.
+Local SPAN | The SPAN feature is local when the monitored source ports are all located on the same switch as the destination port.
 Remote SPAN (RSPAN) | Some source ports are not located on the same switch as the destination port.
