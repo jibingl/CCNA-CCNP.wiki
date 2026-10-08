@@ -46,6 +46,8 @@ Load balancing among different subnets/vlans. Configure each router to be differ
 
 ## VRRP
 
+### Configuration
+
 ---
 
 ## GLBP Load Balancing
