@@ -22,7 +22,7 @@ Bits             8          24          24           8
 
 ## BGP EVPN VXLAN
 
-**Q**: Why is BGP EVPN needed for VXLAN?
+**Q: Why is BGP EVPN needed for VXLAN?**
 
 VXLAN by itself does not provide optimal switching and routing capabilities in a network because it uses a “**flood and learn**” mechanism that limits scalability. "Flood and learn" mechanism is where the host’s information is flooded across the network for it to be reachable. To provide optimal switching and routing capabilities, a VXLAN overlay requires:
 
