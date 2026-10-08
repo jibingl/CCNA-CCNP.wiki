@@ -83,16 +83,16 @@ Example of 4 switches:
 
 ### **Q: How does a BID format look like?**
 
-`Bridge ID` = `Bridge Priority (4-bit)` + `Extended System ID (VLAN #) (12-bit)` + `MAC Address (32-bit)`  
+`Bridge ID` = `Bridge Priority (4-bit)` : `Extended System ID (VLAN #) (12-bit)` : `MAC Address (32-bit)`  
 
-Value of BP = [ 32768|0 ] + [ 16384|0 ] + [ 8192|0 ] + [ 4096|0 ]  
-> Example: If BP sets to 1001, value of BP is (32768+0+0+4096).
 ```
        Bridge Priority      |         Extended System ID (VLAN #)
 +------+------+------+------+------+------+------+------+------+------+------+------+------+------+------+------+
 |32768 |16384 |8192  |4096  | 2048 | 1024 |  512 |  256 |  128 |  64  |  32  |  16  |   8  |   4  |   2  |   1  |
 ```
 
+Value of BP = [ 32768|0 ] + [ 16384|0 ] + [ 8192|0 ] + [ 4096|0 ]  
+> Example: If BP sets to 1001, value of BP is (32768+0+0+4096).
 ---
 
 # 🌲RSTP (802.1W)
