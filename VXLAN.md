@@ -19,3 +19,15 @@ Bits             8          24          24           8
 ```
 > VNI - VXLAN Network Identifier (or VXLAN Segment ID)  
 > VTEP - VXLAN Tunnel End Point.  An entity that originates and/or terminates VXLAN tunnels
+
+## BGP EVPN VXLAN
+
+**Q**: Why is BGP EVPN needed for VXLAN?
+
+VXLAN by itself does not provide optimal switching and routing capabilities in a network because it uses a “**flood and learn**” mechanism that limits scalability. "Flood and learn" mechanism is where the host’s information is flooded across the network for it to be reachable. To provide optimal switching and routing capabilities, a VXLAN overlay requires:
+
+- An **underlying transport network** that performs data plane forwarding to allow unicast communication between end points connected to the fabric.
+
+- A **control plane** that is capable of distributing Layer 2 and Layer 3 host reachability information across the network.
+
+MP-BGP is a solutions to carry Layer 2 MAC and Layer 3 IP information. EVPN is the extension that allows BGP to transport Layer 2 MAC and Layer 3 IP information. This deployment is called a **BGP EVPN VXLAN** fabric.
