@@ -1,10 +1,10 @@
 
 Aka _Port Channel_ or _Link Aggregation Croup (LAG)_  
-Class |Full-name |Property |Up to Interfaces|
----|---|---|---|
-PAgP| Port Aggregation Protocol| Cisco| 8|
-LACP| Link Aggregation Control Protocol| Public| 8/16|
-Static| Static EtherChannel| | 8|
+Class |Full-name |Property |Up to Interfaces
+---|---|---|---
+PAgP| Port Aggregation Protocol| Cisco| 8
+LACP| Link Aggregation Control Protocol| Public| 8/16
+Static| Static EtherChannel| | 8
 
 ## Syntax
 ```
@@ -17,7 +17,7 @@ SW1(config-if-range)#channel-group NUMBER mode CHANNEL-MODE         //channel-gr
 
 ## EtherChannel Forming Table
 Modes         |     auto/passive |  desirable/active |  on
----|---|---|---
+---|:---:|:---:|:---:
 **auto/passive**    |   X           |   EtherChannel   |    X
 **desirable/active**  | EtherChannel  |  EtherChannel   |   X    
 **on**               |  X            |  X              |  EtherChannel 
