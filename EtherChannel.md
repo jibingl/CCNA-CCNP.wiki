@@ -44,7 +44,7 @@ Non-IP: Source XOR Destination MAC address
   IPv6: Source XOR Destination IP address
 
 SW1#conf t
-SW1(config)#port-channel load-balance sc-dst-mac
+SW1(config)#port-channel load-balance src-dst-mac
 SW1(config)#do show etherchannel load-balance
 EtherChannel Load-Balancing Configuration:
       src-dst-mac
