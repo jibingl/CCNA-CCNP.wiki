@@ -11,6 +11,8 @@ GLBP | Gateway Load Balancing Protocol | Cisco | AVG/AVF | 224.0.0.102 | 0007.b4
  > _vMAC_ is used for updating switches' MAC address-table.  
  > The 'X' of vMAC is the _group number_ of associated protocol, and the 'Y' is the _AVF number_.  
 
+---
+
 ## HSRP
 Typicial Topology
 ```
@@ -40,5 +42,11 @@ R2(config-if)#standby 1 ip 172.16.0.254
 ### HSRP Load Balancing
 Load balancing among different subnets/vlans. Configure each router to be different active/standby mode for each subnet/vlan.
 
+---
+
+## VRRP
+
+---
+
 ## GLBP Load Balancing
-Load balancing among different partial addresses within **ONE** subnet/vlan.
+Load balancing among different partial addresses within **ONE** subnet/VLAN.
