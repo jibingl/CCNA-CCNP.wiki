@@ -1,6 +1,6 @@
 
 Aka _Port Channel_ or _Link Aggregation Croup (LAG)_  
-Class |Full-name |Property |Up to Interfaces
+Protocol |Full-name |Property |Up to Interfaces
 ---|---|---|---
 PAgP| Port Aggregation Protocol| Cisco| 8
 LACP| Link Aggregation Control Protocol| Public| 8/16
