@@ -31,12 +31,3 @@ VXLAN by itself does not provide optimal switching and routing capabilities in a
 - A **control plane** that is capable of distributing Layer 2 and Layer 3 host reachability information across the network.
 
 MP-BGP is a solutions to carry Layer 2 MAC and Layer 3 IP information. EVPN is the extension that allows BGP to transport Layer 2 MAC and Layer 3 IP information. This deployment is called a **BGP EVPN VXLAN** fabric.
-
-
-```
-+---+
-|[=]|
-|(x)|
-
-
-```
