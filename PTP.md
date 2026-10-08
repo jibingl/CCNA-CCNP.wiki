@@ -8,7 +8,7 @@
 1. Set the synchronization clock
 
 ```
-ptp {mode {boundary | e2etransparent | forward} | priority1 VALUE | priority2 VALUE}
+Router(config)# ptp {mode {boundary | e2etransparent | forward} | priority1 VALUE | priority2 VALUE}
                                                             128/0-255         128/0-255
 ```
 > The `priority` are for best master clock selection. Lower values take precedence.
@@ -22,9 +22,8 @@ Modes | Description
 2. Specify the settings for the timing messages. These options are only available when the switch is in boundary mode.
 
 ```
-interface INTERFACE-ID
-ptp {announce {interval value | timeout value} | delay-req interval value | enable | sync {interval value| limit value}}
-                0-4/1
+Router(config)# interface INTERFACE-ID
+Router(config-if)# ptp {announce {interval value | timeout value} | delay-req interval value | enable | sync {interval value| limit value}}
 ```
 
 Settings | Description | Values
