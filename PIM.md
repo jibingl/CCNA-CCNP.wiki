@@ -47,3 +47,7 @@ to receivers.
 The logic behind requiring an **exact interface match** comes down to a fundamental law of IP networks: unicast routing tables only calculate the single best path back to a destination.
 
 If a multicast packet arrives on any interface other than that single best path, it means the packet took a detour, a backup route, or is caught in a routing loop.
+
+## MSDP
+
+The Multicast Source Discovery Protocol (MSDP) is an inter-domain routing protocol defined in [RFC 3618](https://www.rfc-editor.org/info/rfc3618/) that connects multiple Protocol Independent Multicast Sparse-Mode (PIM-SM) domains.
