@@ -27,6 +27,14 @@ Routers use the AS_PATH attribute to detect and prevent loops. For example, a ro
 
 Private ASNs are not globally unique, hence, they cannot be leaked to the Internet. To achieve this goal, routers must strip the private ASNs from the AS_PATH attribute list before the routes are advertised to the Internet.
 
+```
+(config)# route-map prepend_out permit 10
+(config-route-map)# set as-path prepend 100 100
+(config-route-map)# exit
+(config)# router bgp 100
+(config-router)# neighbor 192.168.45.2 route-map prepend_out out
+```
+
 ### LOCAL_PREF
 A router sending iBGP update packets will include the LOCAL_PREF attribute. This attribute indicates the degree of preference for one BGP route over the others when an AS has multiple routes to another AS. The LOCAL_PREF attribute is always advertised to iBGP neighbors and never advertised to eBGP peers, hence, it is exchanged only among routers within the same AS. The BGP route with the highest LOCAL_PREF value is preferred.
 ```
@@ -60,23 +68,12 @@ The MED is sent to eBGP peers; those peer routers propagate the MED attribute wi
 (config-router)# neighbor 192.168.13.1 route-map secondary_med_inbound out
 ```
 
-## AS_PATH Prepending
-The BGP AS_PATH attribute is a well-known mandatory attribute that is present for all prefixes exchanged between BGP neighbors. When a BGP router sends a BGP advertisement to an EBGP peer, it adds its own AS number to the front of the AS_PATH.   
-AS_PATH prepending is the process of adding one or more AS Number (ASN) to the front of the AS_PATH when advertising a BGP prefix.
-```
-(config)# route-map prepend_out permit 10
-(config-route-map)# set as-path prepend 100 100
-(config-route-map)# exit
-(config)# router bgp 100
-(config-router)# neighbor 192.168.45.2 route-map prepend_out out
-```
-
-## Neighbors Forming
+## BGP Neighbors
 Kevin Wallace Training, LLC  
 ![image](https://github.com/jibingl/CCNA-CCNP/assets/84643474/0b551eaa-1b90-48cb-be75-27f096dd4499)
 
 
-## Commands
+## Configurations
 ```
 AS100-CBR(config)# router bgp 100                                                 //ASN is 100
 AS100-CBR(config-router)# bgp router-id 1.1.1.1
