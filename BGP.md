@@ -6,7 +6,7 @@ BGP is an exterior gateway protocol (EGP) designed to exchange routing and reach
 Each AS is identified by an ASN that is either public or private. A public ASN is globally unique and can be advertised across the Internet; however, a private ASN is not globally unique and should not be advertised to external networks. Private ASNs range from 64512 to 65534, and from 4,200,000,000 to 4,294,967,294. All other ASNs are public and available for use on the Internet except for a few reserved numbers.  
 
 ## Attributes
-There are many attributes used to decide BGP path selection of routers. Below are some.  
+There are many attributes used to decide BGP path selection. Below are some.  
 Attribute Name | Value | About Path Selection | Preference | Attribute category
 ---|---|---|---|---
 Weight      | 0 - 65535 | A locally significant, Cisco-specific param that can be manually set. Default is 0. | Higher
