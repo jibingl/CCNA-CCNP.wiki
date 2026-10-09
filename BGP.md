@@ -5,6 +5,51 @@ BGP is an exterior gateway protocol (EGP) designed to exchange routing and reach
 
 Each AS is identified by an ASN that is either public or private. A public ASN is globally unique and can be advertised across the Internet; however, a private ASN is not globally unique and should not be advertised to external networks. Private ASNs range from 64512 to 65534, and from 4,200,000,000 to 4,294,967,294. All other ASNs are public and available for use on the Internet except for a few reserved numbers.  
 
+|  | eBGP | iBGP
+---|---|---
+Use case | Between ASs | Within an AS
+`AD` value| 20 | 200
+How a BGP router handles `next_hop` value when **received** a BGP advertisement | Update to neighbor (another AS) router's IP | No update at all
+How a BGP router handles `as_path` info when **sending** a BGP advertisement | Prepend its own AS number | No changes
+
+## Example 1
+
+### Topology
+<img width="1001" height="182" alt="image" src="https://github.com/user-attachments/assets/ba44270f-fff9-4242-907e-a7cf0cfc7793" />
+
+### Configurations
+On ISP
+```
+ISP(config)# router bgp 65000
+ISP(config-router)# neighbor 61.203.1.2 remote-as 65001
+```
+
+On R1
+```
+R1(config)# router bgp 65001
+R1(config-router)# neighbor 61.203.1.1 remote-as 65000
+R1(config-router)# network 10.0.0.0 mask 255.255.255.0
+R1(config-router)# network 192.168.1.0 mask 255.255.255.0
+```
+
+`show ip route` on ISP
+
+<img width="723" height="128" alt="image" src="https://github.com/user-attachments/assets/6b673fef-7c90-4c30-8cf9-36f60cb305ea" />
+
+`show ip bgp` on ISP
+
+<img width="734" height="227" alt="image" src="https://github.com/user-attachments/assets/8a00ec3e-831c-4bef-ac6d-9e09f2454cab" />
+
+
+`show ip route` on R1
+
+<img width="719" height="171" alt="image" src="https://github.com/user-attachments/assets/5df010b3-a321-4c1e-a965-eea1238dd105" />
+
+`show ip bgp` on R1
+
+<img width="735" height="79" alt="image" src="https://github.com/user-attachments/assets/d94543a0-3d1b-48af-9a15-6594de648525" />
+
+
 ## Attributes
 There are many attributes used to decide BGP path selection. Below are some.  
 Attribute Name | Value | About Path Selection | Preference | Attribute category
@@ -72,39 +117,16 @@ The MED is sent to eBGP peers; those peer routers propagate the MED attribute wi
 Kevin Wallace Training, LLC  
 ![image](https://github.com/jibingl/CCNA-CCNP/assets/84643474/0b551eaa-1b90-48cb-be75-27f096dd4499)
 
-
-## Configurations
-```
-AS100-CBR(config)# router bgp 100                                                 //ASN is 100
-AS100-CBR(config-router)# bgp router-id 1.1.1.1
-AS100-CBR(config-router)# neighbor 192.168.12.2 remote-as 200                     //Explicitly config a neighbor with ASN 200
-AS100-CBR(config-router)# network 192.168.1.0/24                                  //The network we want to advertise out via BGP
-
-AS200-CBR(config)# access-list 10 permit 192.168.2.0 255.255.255.0 
-AS200-CBR(config-router)# router bgp 200
-AS200-CBR(config-router)# bgp router-id 2.2.2.2
-AS200-CBR(config-router)# neighbor 192.168.12.1 remote-as 100
-AS200-CBR(config-router)# neighbor 192.168.23.1 remote-as 200                     //The same ASN refers to an iBGP neighbor
-AS200-CBR(config-router)# network 192.168.2.0/24
-AS200-CBR(config-router)# neighbor 192.168.12.1 password cisco                    //BGP peers authentication
-AS200-CBR(config-router)# neighbor 192.168.12.1 distribute-list 10 out            //Filter routing advertisement
-AS200-CBR(config-router)# neighbor 192.168.12.1 default-originate                 //Advertise default route out via BGP
-
-AS300-ISP-BR1(config)#
-AS300-ISP-BR1(config-router)#
-
-AS300-ISP-BR2(config)#
-AS300-ISP-BR2(config-router)# neighbor 192.168.23.2 remove-private-AS            //Remove private ASN information from AS_PATH attributes that received from a neighbor
-AS300-ISP-BR2(config)# bgp as-path access-list 1 deny ^100$                      //Matches only AS_PATHs that are sourced from AS 100
-AS300-ISP-BR2(config)# bgp as-path access-list 1 permit .*                       //Matches any AS_PATH that has not been denied by the previous ACL statement
-AS300-ISP-BR2(config-router)# neighbor 192.168.23.2 filter-list 1 out
-```
+---
 
 ## Multiprotocol and Redistributing Routing Protocols
 
+---
 
 ## Full Mesh IBGP topology
 A topology is called full mesh (fully meshed topology) when there is an IBGP peering relationship between any two routers in the AS. All BGP routers within a single AS must be fully meshed so that any external routing information must be re-distributed to all other routers within that AS.
+
+---
 
 ## BGP Route Reflection
 A BGP route reflector is an IBGP router (R1) that repeats routes learned from IBGP peers (R2 and R3) to some of its other IBGP peers, its clients (R4, R5, and R6).
@@ -112,13 +134,3 @@ A BGP route reflector is an IBGP router (R1) that repeats routes learned from IB
 neighbor 192.168.23.1 route-reflector-client
 neighbor 192.168.34.2 route-reflector-client
 ```
-
-
--------------
-
-|  | eBGP | iBGP
----|---|---
-Use case | Between ASs | Within an AS
-`AD` value| 20 | 200
-How a BGP router handles `next_hop` value when **received** a BGP advertisement | Update to neighbor (another AS) router's IP | No update at all
-How a BGP router handles `as_path` info when **sending** a BGP advertisement | Prepend its own AS number | No changes
