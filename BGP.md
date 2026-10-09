@@ -49,8 +49,9 @@ R1(config-router)# network 192.168.1.0 mask 255.255.255.0
 
 <img width="735" height="79" alt="image" src="https://github.com/user-attachments/assets/d94543a0-3d1b-48af-9a15-6594de648525" />
 
+---
 
-## Attributes
+## BGP Attributes
 There are many attributes used to decide BGP path selection. Below are some.  
 Attribute Name | Value | About Path Selection | Preference | Attribute category
 ---|---|---|---|---
