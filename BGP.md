@@ -12,7 +12,7 @@ Use case | Between ASs | Within an AS
 How a BGP router handles `next_hop` value when **received** a BGP advertisement | Update to neighbor (another AS) router's IP | No update at all
 How a BGP router handles `as_path` info when **sending** a BGP advertisement | Prepend its own AS number | No changes
 
-## Example 1
+## Example - eBGP Basic
 
 ### Topology
 <img width="1001" height="182" alt="image" src="https://github.com/user-attachments/assets/ba44270f-fff9-4242-907e-a7cf0cfc7793" />
