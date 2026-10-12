@@ -46,3 +46,15 @@ Data Encoding | XML only | JSON or XML
 Interaction Model | Stateful, session-based Remote Procedure Calls (RPCs) | Stateless, resource-oriented REST operations
 Operations | `<get>`, `<get-config>`, `<edit-config>`, `<commit>`, `<lock>` | `GET`, `POST`, `PUT`, `PATCH`, `DELETE`
 Transaction Style | Multi-step transaction (Lock → Edit → Validate → Commit → Unlock) | Single-step request (Immediate execution upon HTTP request receipt)
+
+### Enable On Cisco Devices
+```
+! Enable NETCONF-YANG service (runs on default TCP port 830 via SSH)
+netconf-yang
+
+
+! Enable the RESTCONF service
+restconf
+! Enable the global HTTPS server (RESTCONF runs over HTTPS)
+ip http secure-server
+```
