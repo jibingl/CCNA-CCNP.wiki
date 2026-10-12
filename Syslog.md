@@ -1,7 +1,7 @@
 
   Structure
   ---------
-    seq:time-stamp: %facility-serverity-MNENONIC:description
+    seq: time-stamp: %facility-serverity-MNEMONIC: description
                                 |
                               0 emergency
                               1 alert
