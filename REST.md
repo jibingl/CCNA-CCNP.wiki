@@ -59,7 +59,7 @@ restconf
 ip http secure-server
 ```
 
-## Secure API
+## Securing API
 - IAM - Authentication and authorization
 - Secure protocols - HTTPs v1.2 or higher, HSTS, SSH
 - Limit request rate
