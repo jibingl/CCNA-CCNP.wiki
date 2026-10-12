@@ -127,8 +127,8 @@ flow exporter lab-ipv4                                   //Configure a Flow Expo
 flow monitor lab-ipv4                                    //Create a Flow Monitor to bind/map the Flow Record & Flow Exporter
  record lab-ipv4
  exporter lab-ipv4
- cache timeout inactive 20
- cache timeout active 60
+ cache timeout inactive 20                               //If no packets are seen for 20s, age out and prepare to export
+ cache timeout active 60                                 //For a continuous flow, break it into chunks and export data every 60 seconds
 !
 sampler lab-ipv4                                         //Configure a Sampler to reduce the CPU and memory load
  mode random 1 out-of 100                                //Pick a random packet from 100 packets
