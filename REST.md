@@ -58,3 +58,10 @@ restconf
 ! Enable the global HTTPS server (RESTCONF runs over HTTPS)
 ip http secure-server
 ```
+
+## Secure API
+- IAM - Authentication and authorization
+- Secure protocols - HTTPs v1.2 or higher, HSTS, SSH
+- Limit request rate
+- Input validation and parameterization
+- Logging and auditing
