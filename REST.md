@@ -3,11 +3,11 @@ REST or RESTful is a framework for APIs.
 
 ## CRUD
 Table 1 - REST **CRUD** Operations
-CRUD |Purpose |HTTP Verb |
------|--------|----------|
+CRUD |Purpose |HTTP Verb | Notes
+-----|--------|----------|---
 Create | Create new variable| POST|
 Read | Retrieve values of variable| GET|
-Update | Change the value of variable| PUT, PATCH| 
+Update | Change the value of variable| PUT, PATCH| PATCH updates only the fields you provide and leaves all other fields intact, while PUT replace every field of the resource
 Delete | Delete variable | DELETE|
 
 ## REST APIs
