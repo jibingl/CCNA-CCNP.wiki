@@ -4,6 +4,15 @@ v1 | community-string match | No
 v2c | community-string match | No
 v3 | HMAC-MD5 or HMAC-SHA | AES, 3DES or DES
 
+
+SNMPv3 uses a framework called the User-based Security Model (USM), which offers three levels of security.
+
+Level | Description
+---|---
+noAuthNoPriv | No authentication and no privacy (encryption). Messages are sent in plain text with no identity verification.
+authNoPriv | Authentication is required (verifies identity), but no privacy (encryption). Messages are still sent in plain text.
+authPriv | Authentication is required, and privacy (encryption) is applied.
+
 ## SNMP Framework and Components
 ```
                            NMS(SRV1)
