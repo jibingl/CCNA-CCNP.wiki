@@ -53,3 +53,22 @@ monitor session 1 destination remote vlan 900
 monitor session 1 source remote vlan 900
 monitor session 1 destination interface FastEthernet 0/5
 ```
+
+### ERSPAN
+```
+! On the Source Switch
+monitor session 1 type erspan-source
+ source interface Gig 0/1 both
+ source erspan-id 10
+ destination
+  ip address 192.168.20.50
+  origin ip address 192.168.10.10
+
+
+! On the Destination Switch
+monitor session 1 type erspan-source
+ destination interface Gig 1/1
+ destination erspan-id 10
+ source
+  ip address 192.168.10.10
+```
