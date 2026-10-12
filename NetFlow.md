@@ -120,7 +120,7 @@ flow record lab-ipv4                                     //(Optional) Create a F
  collect timestamp absolute first
 !
 flow exporter lab-ipv4                                   //Configure a Flow Exporter
- destination 172.31.100.10                               //IP of the Flow Exporter
+ destination 172.31.100.10                               //IP of the Flow Collector
  source GigabitEthernet26                                //The interface enable NetFlow monitor
  transport udp 2055                                      //NetFlow UDP port
 !
