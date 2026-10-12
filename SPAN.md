@@ -15,3 +15,41 @@ Local SPAN | The SPAN feature is local when the monitored source ports are all l
 Remote SPAN (RSPAN) | Some source ports are not located on the same switch as the destination port.
 
 ## Configuration
+
+### SPAN
+
+```
+! Configure the destination port
+interface FastEthernet 4/15
+ switchport mode access
+ no shutdown
+!
+! Create SPAN session 1
+monitor session 1 source interface FastEthernet 4/10 both
+monitor session 1 destination interface FastEthernet 4/15
+```
+
+### RSPAN
+
+You must create the exact same VLAN on all switches in the path and explicitly define it as an RSPAN VLAN.
+```
+! Run this on BOTH switches
+configure terminal
+vlan 900
+ name RSPAN_VLAN
+ remote-span
+exit
+```
+
+Source switch captures traffic from a local port and sends it into the remote VLAN.  
+Destination switch receives the traffic from the remote VLAN and forwards it out a local port to your packet analyzer.
+```
+! On the Source Switch
+monitor session 1 source interface FastEthernet 0/1 both
+monitor session 1 destination remote vlan 900
+
+
+! On the Destination Switch
+monitor session 1 source remote vlan 900
+monitor session 1 destination interface FastEthernet 0/5
+```
