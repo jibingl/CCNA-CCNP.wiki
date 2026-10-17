@@ -24,7 +24,7 @@ class-map match-all CM-COPP-ICMP
  match access-group name ACL-COPP-ICMP
 ```
 
-Step 3: Define the Actions (Policy Map)
+Step 3: Act on Traffic (Policy Map)
 ```
 policy-map PM-COPP-POLICY
  
