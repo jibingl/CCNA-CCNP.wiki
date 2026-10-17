@@ -18,6 +18,7 @@ ip sla schedule 1 life forever start-time now
 ---
 
 ## Practical Use of IPSLA
+Tracking an IPSLA (ping 1.1.1.1) state to log internet connectivity via syslog.
 
 ```
 ! Define a track of the IP SLA of ping 1.1.1.1
