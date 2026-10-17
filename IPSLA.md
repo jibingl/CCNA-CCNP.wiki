@@ -1,10 +1,6 @@
 # IP Service Level Agreement
 
-To setup an IP SLA, configure **operation number**, **operation type**, and **schedule** (start and stop).
-
-Output of `show ip sla application`
-
-<img width="503" height="363" alt="image" src="https://github.com/user-attachments/assets/064d9964-172f-41be-a14f-beaa4b1df6ef" />
+To setup an IP SLA, define an **operation number** and an **operation type** (applications), and configure a **schedule** (start and stop) to activate.
 
 ```
 ! Create an IPSLA with operation # 1 and type of ICMP Echo
