@@ -17,4 +17,19 @@ ip sla schedule 1 life forever start-time now
 
 ---
 
-## Track IPSLA
+## Practical Use of IPSLA
+
+```
+! Define a track of the IP SLA of ping 1.1.1.1
+track 1 sla 1 reachability
+
+! Configure an EEM applet to log internet connectivity via monitoring the track 1 state
+event manager applet Monitor_Internet_Down
+ event track 1 state down
+ action 1 syslog priority critical msg "Critical: Tracking of internet access is down. Loss of internet connectivity."
+event manager applet Monitor_Internet_Up
+ event track 1 state up
+ action 1 syslog priority notifications msg "Notification: Tracking of internet access is UP. Recovery of internet connectivity."
+```
+<img width="1388" height="111" alt="image" src="https://github.com/user-attachments/assets/60cdd4d3-c075-4a6a-a17d-f6b6bdb6eb7c" />
+
