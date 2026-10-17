@@ -3,11 +3,11 @@
 To setup an IP SLA, define an **operation number** and an **operation type** (applications), and configure a **schedule** (start and stop) to activate.
 
 ```
-! Create an IPSLA with operation # 1 and type of ICMP Echo
+! Define an IPSLA with operation # 1 and type of ICMP Echo
 ip sla 1
  icmp-echo 1.1.1.1 source-interface Gig1
 
-! Define start time and lifetime
+! Activate by configuring start time and lifetime
 ip sla schedule 1 life forever start-time now
 ```
 <img width="826" height="234" alt="image" src="https://github.com/user-attachments/assets/938d9d77-6d85-4d73-bb8e-dc0a3c4bed30" />
