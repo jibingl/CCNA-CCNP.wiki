@@ -32,5 +32,11 @@ event manager applet Monitor_Internet_Up
  event track 1 state up
  action 1 syslog priority notifications msg "Notification: Tracking of internet access is UP. Recovery of internet connectivity."
 ```
+`show event manager registered`
+
+<img width="1294" height="250" alt="image" src="https://github.com/user-attachments/assets/65092da0-d7f1-43e7-96e9-6729414bd7d5" />
+
+A syslog displayed on console
+
 <img width="1388" height="111" alt="image" src="https://github.com/user-attachments/assets/60cdd4d3-c075-4a6a-a17d-f6b6bdb6eb7c" />
 
