@@ -112,30 +112,36 @@ Packet FlowSet Format
 ### Configuration Example
 Cisco c8000v
 ```
-flow record lab-ipv4                                     //(Optional) Create a Flow Record with custom fields
- match ipv4 source address                               //Custom field - source ipv4 address
- match ipv4 destination address                          //Custom field - destination ipv4 address
+! 1. Define a FLOW RECORD - define fields and collection params
+flow record lab-ipv4
+ match ipv4 source address
+ match ipv4 destination address
  match ipv4 protocol
  collect counter bytes
  collect timestamp absolute first
-!
-flow exporter lab-ipv4                                   //Configure a Flow Exporter
- destination 172.31.100.10                               //IP of the Flow Collector
- source GigabitEthernet26                                //The interface enable NetFlow monitor
- transport udp 2055                                      //NetFlow UDP port
-!
-flow monitor lab-ipv4                                    //Create a Flow Monitor to bind/map the Flow Record & Flow Exporter
+
+! 2. Configure a FLOW EXPORTER - source interface being monitored, destination of a COLLECTOR, and a UDP port
+flow exporter lab-ipv4
+ destination 172.31.100.10
+ source GigabitEthernet26
+ transport udp 2055
+
+! 3. Set a FLOW MONITOR - include the RECORD and EXPORTER
+flow monitor lab-ipv4
  record lab-ipv4
  exporter lab-ipv4
- cache timeout inactive 20                               //If no packets are seen for 20s, age out and prepare to export
- cache timeout active 60                                 //For a continuous flow, break it into chunks and export data every 60 seconds
-!
-sampler lab-ipv4                                         //Configure a Sampler to reduce the CPU and memory load
- mode random 1 out-of 100                                //Pick a random packet from 100 packets
-!
-!
+ ! If no packets are seen for 20s, age out and prepare to export
+ cache timeout inactive 20
+ ! For a continuous flow, break it into chunks and export data every 60 seconds
+ cache timeout active 60
+
+! 4. (Optional) Configure a Sampler to reduce the CPU and memory load - Pick a random packet from 100 packets
+sampler lab-ipv4
+ mode random 1 out-of 100
+
+! 5. Apply the Flow Monitor & Sampler to the monitored (source) interface
 interface GigabitEthernet26
- ip flow monitor lab-ipv4 sampler lab-ipv4 output        //Apply the Flow Monitor & Sampler to the monitored (source) interface
+ ip flow monitor lab-ipv4 sampler lab-ipv4 output
  ip address 172.31.100.21 255.255.255.0
  negotiation auto
 ```
