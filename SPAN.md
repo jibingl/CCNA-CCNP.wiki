@@ -31,9 +31,9 @@ monitor session 1 destination interface FastEthernet 4/15
 
 ### RSPAN
 
-You must create the exact same VLAN on all switches in the path and explicitly define it as an RSPAN VLAN.
+You must create the exact same VLAN on all switches in the path and explicitly define it as an RSPAN VLAN. (e.g., two switches)
 ```
-! Run this on BOTH switches
+! Run this on two switches 
 configure terminal
 vlan 900
  name RSPAN_VLAN
@@ -66,7 +66,7 @@ monitor session 1 type erspan-source
 
 
 ! On the Destination Switch
-monitor session 1 type erspan-source
+monitor session 1 type erspan-destination
  destination interface Gig 1/1
  destination erspan-id 10
  source
