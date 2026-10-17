@@ -11,7 +11,11 @@ ip sla 1
 ! Activate by configuring start time and lifetime
 ip sla schedule 1 life forever start-time now
 ```
+`show ip sla sumarry`
+
 <img width="826" height="234" alt="image" src="https://github.com/user-attachments/assets/938d9d77-6d85-4d73-bb8e-dc0a3c4bed30" />
+
+`show ip sla configuration 1`
 
 <img width="816" height="663" alt="image" src="https://github.com/user-attachments/assets/9285b8bb-a12e-4db6-a85a-5d59173dc211" />
 
@@ -22,7 +26,7 @@ Tracking an IPSLA (ping 1.1.1.1) state to log internet connectivity via syslog.
 
 ```
 ! Define a track of the IP SLA of ping 1.1.1.1
-track 1 sla 1 reachability
+track 1 ip sla 1 reachability
 
 ! Configure an EEM applet to log internet connectivity via monitoring the track 1 state
 event manager applet Monitor_Internet_Down
@@ -32,6 +36,10 @@ event manager applet Monitor_Internet_Up
  event track 1 state up
  action 1 syslog priority notifications msg "Notification: Tracking of internet access is UP. Recovery of internet connectivity."
 ```
+`show track`
+
+<img width="519" height="236" alt="image" src="https://github.com/user-attachments/assets/d67e7f40-7b96-4375-8cf9-48712988ea14" />
+
 `show event manager registered`
 
 <img width="1294" height="250" alt="image" src="https://github.com/user-attachments/assets/65092da0-d7f1-43e7-96e9-6729414bd7d5" />
