@@ -58,6 +58,7 @@ Commands `restconf` and `ip http secure-server` to enable RESTCONF service (REST
 
 <img width="1581" height="479" alt="image" src="https://github.com/user-attachments/assets/13687d69-f10b-4534-93a0-1d2d3015c366" />
 
+> As NETCONF enabled, changes of running-configuration will be synced to NETCONF database.
 
 ## Securing API
 - IAM - Authentication and authorization
