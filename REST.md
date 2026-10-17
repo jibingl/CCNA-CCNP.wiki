@@ -47,17 +47,17 @@ Interaction Model | Stateful, session-based Remote Procedure Calls (RPCs) | Stat
 Operations | `<get>`, `<get-config>`, `<edit-config>`, `<commit>`, `<lock>` | `GET`, `POST`, `PUT`, `PATCH`, `DELETE`
 Transaction Style | Multi-step transaction (Lock → Edit → Validate → Commit → Unlock) | Single-step request (Immediate execution upon HTTP request receipt)
 
-### Enable On Cisco Devices
-```
-! Enable NETCONF-YANG service (runs on default TCP port 830 via SSH)
-netconf-yang
+### Enable NETCONF
+Command `netconf-yang` to enable NETCONF service (runs on default TCP port 830 via SSH)
+
+<img width="1404" height="234" alt="image" src="https://github.com/user-attachments/assets/16a995c9-d676-4b64-9de6-9aeacebe24f7" />
 
 
-! Enable the RESTCONF service
-restconf
-! Enable the global HTTPS server (RESTCONF runs over HTTPS)
-ip http secure-server
-```
+### Enable RESTCONF
+Commands `restconf` and `ip http secure-server` to enable RESTCONF service (RESTCONF runs over HTTPS)
+
+<img width="1581" height="479" alt="image" src="https://github.com/user-attachments/assets/13687d69-f10b-4534-93a0-1d2d3015c366" />
+
 
 ## Securing API
 - IAM - Authentication and authorization
