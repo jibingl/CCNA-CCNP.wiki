@@ -2,7 +2,7 @@
 CoPP is a network security and Quality of Service (QoS) feature used on routers and switches (commonly Cisco devices) to protect the device's control plane CPU from excessive or malicious traffic.
 
 ## Configuration
-Step 1: Define the Traffic (Access Control Lists)
+Step 1: Identify the Traffic (Access Control Lists)
 ```
 ! Match SSH management traffic
 ip access-list extended ACL-COPP-SSH
