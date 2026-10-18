@@ -1,4 +1,4 @@
-# Media Access Control Security
+# 802.1AE
 MACsec is an IEEE standard (**802.1AE**) that provides hardware-based, hop-by-hop encryption and security at the Layer 2.
 
 ## MACsec Key Agreement
