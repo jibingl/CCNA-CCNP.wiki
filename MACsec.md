@@ -36,3 +36,5 @@ KS | Key Server<br>• responsible for selecting and advertising a cipher suite<
 
 ## MACsec Key Agreement
 The MACsec Key Agreement (MKA) Protocol provides the required session keys and manages the required encryption keys. 
+
+<img width="916" height="441" alt="image" src="https://github.com/user-attachments/assets/60c8d85f-141f-4688-af49-8dd1823c4628" />
