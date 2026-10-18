@@ -11,6 +11,7 @@ Secure communication | Communication on each link between devices secured with e
 ### Security Group ACL
 - SGACLs provide a stateless access control mechanism, relying on security group tags rather than traditional IP addresses and filters.
 - There are three primary ways to provision SGACL policies:
+
 Provisioning | Description
 ---|---
 Static Policy | Administrators manually define SGACL policies using the cts role-based permission command.
