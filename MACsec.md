@@ -23,10 +23,16 @@ MACsec is an IEEE standard (**802.1AE**) that provides hardware-based, hop-by-ho
 ```
 > MACsec Ethertype is 0x88e5
 
+## MACsec Terminology
 
-
-<img width="927" height="454" alt="image" src="https://github.com/user-attachments/assets/4212f1e5-29ed-4903-98d1-8a28aea63449" />
-
+Acronym | Definition
+---|---
+MKA | MACsec Key Agreement – defined in IEEE 802.1XREV-2010 is a key agreement protocol for discovering MACsec peers and negotiating keys
+MSK | Master Session Key, generated during EAP exchange. Supplicant and authentication server use the MSK to generate the CAK.
+CAK | Connectivity Association Key is derived from MSK. CAK is a long-lived master key used to generate all other keys used for MACsec.
+CKN | Connectivity Association Key Name – identifies the CAK
+SAK | Secure Association Key is derived from the CAK and is the key used by supplicant and switch to encrypt traffic for a given session.
+KS | Key Server<br>• responsible for selecting and advertising a cipher suite<br>• responsible for generating the SAK from the CAK. 
 
 ## MACsec Key Agreement
 The MACsec Key Agreement (MKA) Protocol provides the required session keys and manages the required encryption keys. 
