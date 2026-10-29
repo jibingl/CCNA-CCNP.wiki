@@ -4,7 +4,7 @@
 | | Description | Inner Auth | Use Case
 --|--|--|--
 **Light EAP** | Password-based mutual authentication for WLANs | n/a | Cisco wireless environment
-**EPA-TLS** | Mutual authentication based on certificates only | n/a | Eliminate username/password & PKI infrastructure
+**EPA-TLS** | Mutual authentication based on certificates only | n/a | No username/password & Require PKI infrastructure
 **PEAP** | Require a second auth method within a TLS tunnel established via SA certificate | EAP-MSCHAPv2, EAP-GTC, EAP-TLS | Lack of PKI infrastructure
 **EAP-FAST** | Require a second auth method within a TLS tunnel established via a pre-shared key | EAP-MSCHAPv2, EAP-GTC, EAP-TLS | Cisco environment
 **EAP-TTLS** | Allow legacy password-based methods happening securely within a TLS tunnel | PAP, CHAP, MS-CHAP | Backward compatible
